@@ -77,6 +77,7 @@ on:
       - "tools/research/**"
       - "tools/items/**"
       - ".github/workflows/**"
+      - ".github/ISSUE_TEMPLATE/**"
   pull_request:
     # PRs into either integration branch get the same scans BEFORE the merge,
     # so a blocking finding is caught pre-merge rather than after it lands on
@@ -92,6 +93,7 @@ on:
       - "tools/research/**"
       - "tools/items/**"
       - ".github/workflows/**"
+      - ".github/ISSUE_TEMPLATE/**"
   schedule:
     # Weekly sweep of the setlist.fm verification. A scheduled run is on the
     # default branch, so every check is advisory here (see WHERE IT BLOCKS).
@@ -183,6 +185,14 @@ jobs:
       # context; the non-canonical map-key and past-review notices are warnings only.
       - name: Artist identity
         run: python scripts/check_identity.py
+
+      # The photo-close handler reads the show out of the issue title, and the
+      # title's shape is set by the issue template. This parses the template's
+      # own title line, so a change to either side that the other cannot follow
+      # fails here instead of on the next photo comment. Offline; a real break
+      # in any context.
+      - name: Photo issue title parser
+        run: python scripts/close_photo_issue.py --self-test
 
       - name: Evergreen scan
         shell: bash
