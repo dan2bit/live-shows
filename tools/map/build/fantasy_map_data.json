@@ -668,7 +668,7 @@
    "Tab Benoit & Anders Osborne"
   ],
   "pins_hash": "05cf85973d",
-  "overrides_hash": "a88b948dcb",
+  "overrides_hash": "486a1fc2f1",
   "decreed_capitals": {
    "delta_coast": "Shemekia Copeland",
    "outer_isles": "AJR",
@@ -710,14 +710,14 @@
    {
     "name": "Ariel Posen",
     "override": "town",
-    "auto": "village",
-    "score": 4.0,
+    "auto": "town",
+    "score": 6.1,
     "basis": {
      "size": "village",
      "score": 4,
      "at": "2026-09-25"
     },
-    "class": "unchanged"
+    "class": "redundant"
    },
    {
     "name": "Barenaked Ladies",
@@ -735,7 +735,7 @@
     "name": "Carolyn Wonderland",
     "override": "town",
     "auto": "village",
-    "score": 5.1,
+    "score": 5.3,
     "basis": {
      "size": "hamlet",
      "score": 3,
@@ -994,7 +994,7 @@
     "name": "Margaret Glaspy",
     "override": "town",
     "auto": "village",
-    "score": 5.4,
+    "score": 5.5,
     "basis": {
      "size": "hamlet",
      "score": 3,
@@ -1369,8 +1369,9 @@
    "decree": 4,
    "flipped": 1,
    "orphan": 6,
+   "redundant": 1,
    "still-promotion": 4,
-   "unchanged": 47
+   "unchanged": 46
   },
   "counts": {
    "settlements": 408,
@@ -3928,7 +3929,7 @@
    "district": "quiet_woods:d2",
    "size": "town",
    "auto_size": "town",
-   "score": 8.1,
+   "score": 8.3,
    "xy": [
     537.7,
     399.7
@@ -4018,8 +4019,8 @@
    "region": "slide_foothills",
    "district": "slide_foothills:d2",
    "size": "town",
-   "auto_size": "village",
-   "score": 4.0,
+   "auto_size": "town",
+   "score": 6.1,
    "xy": [
     606.2,
     427.5
@@ -4906,7 +4907,7 @@
    "district": "slide_foothills:override",
    "size": "town",
    "auto_size": "village",
-   "score": 5.1,
+   "score": 5.3,
    "xy": [
     666.9,
     435.1
@@ -6396,7 +6397,7 @@
    "district": "slide_foothills:outskirts",
    "size": "town",
    "auto_size": "town",
-   "score": 12.2,
+   "score": 12.4,
    "xy": [
     673.5,
     444.1
@@ -8694,7 +8695,7 @@
    "district": "quiet_woods:d6",
    "size": "town",
    "auto_size": "village",
-   "score": 5.4,
+   "score": 5.5,
    "xy": [
     336.5,
     333.3
@@ -9380,7 +9381,7 @@
    "district": "quiet_woods:outskirts",
    "size": "city",
    "auto_size": "city",
-   "score": 14.2,
+   "score": 14.4,
    "xy": [
     456.6,
     388.1
@@ -9933,7 +9934,7 @@
    "district": "delta_coast:d3",
    "size": "town",
    "auto_size": "town",
-   "score": 8.1,
+   "score": 8.4,
    "xy": [
     374.7,
     601.7
@@ -10289,9 +10290,9 @@
    "name": "Sierra Hull",
    "region": "heartland",
    "district": "heartland:d1",
-   "size": "village",
-   "auto_size": "village",
-   "score": 4.0,
+   "size": "town",
+   "auto_size": "town",
+   "score": 6.1,
    "xy": [
     381.5,
     523.4
@@ -11501,9 +11502,9 @@
    "label": "Jesse Williams",
    "region": "delta_coast",
    "district": "delta_coast:d2",
-   "size": "hamlet",
-   "auto_size": "hamlet",
-   "score": 3.0,
+   "size": "village",
+   "auto_size": "village",
+   "score": 5.1,
    "xy": [
     313.4,
     522.3
@@ -12334,7 +12335,7 @@
    "district": "quiet_woods:override",
    "size": "town",
    "auto_size": "town",
-   "score": 6.1,
+   "score": 6.3,
    "xy": [
     471.4,
     285.2
