@@ -43,12 +43,17 @@ name: Daily release refresh (spotify_cache)
 #     year, then the quiet tail. Two groups are left out entirely: artists whose
 #     album already came out this month, and artists with nothing on Spotify;
 #     the pending count excludes them too, so they never hold the window open.
-#   - Pace: WINDOW_DELAY seconds between calls, and a short 429 (a rolling-window
-#     burst throttle, Retry-After of a few minutes) is slept through up to
-#     WINDOW_MAX_BACKOFF instead of ending the run. A window day spends many
-#     more calls than the trickle, and at the default 2s spacing a run of about
-#     75 calls tripped that throttle and bailed with most of the day's budget
-#     unspent. Hour-long lockouts still bail with the checkpoint saved.
+#   - Pace: WINDOW_DELAY seconds between calls, and a 429 is slept through up
+#     to WINDOW_MAX_BACKOFF instead of ending the run. Two kinds are covered.
+#     A burst throttle asks for a few minutes: a window day spends many more
+#     calls than the trickle, and at the default 2s spacing a run of about 75
+#     calls tripped it and bailed with most of the day's budget unspent. A
+#     rolling-day wait asks for up to an hour or two: the ceiling counts the
+#     trailing 24 hours, and the cron's real start time drifts by hours, so a
+#     run that starts sooner than 24 hours after the previous one finds that
+#     day's calls still counted and is told to wait until they age out. Two
+#     hours covers that drift; the job simply idles until then. Anything
+#     longer still bails with the checkpoint saved.
 #   - Budget: RAMP_CAP every window day, never more than what is pending. No
 #     reserves are needed inside the window: the weekly new-artist resolve
 #     skips while it is open, and the portrait heal runs on the 8th, after the
@@ -150,9 +155,9 @@ jobs:
           # limit/stale-days it was given, window or no window.
           ORDER=""
           if [ "$EVENT_NAME" = "schedule" ]; then
-            RAMP_CAP=85             # most refresh requests a window day may spend
+            RAMP_CAP=90             # most refresh requests a window day may spend
             WINDOW_DELAY=4          # seconds between calls inside the window
-            WINDOW_MAX_BACKOFF=600  # longest 429 wait slept through, not bailed on
+            WINDOW_MAX_BACKOFF=7200 # longest 429 wait slept through, not bailed on
 
             # RAMP_TODAY exists so the calendar maths can be exercised for any
             # date; a real run leaves it unset and uses the UTC date.
