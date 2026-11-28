@@ -56,6 +56,19 @@ ahead of it. The two skip groups are left out of the window and out of the
 pending count; the daily trickle still reaches them, so a rare release from one
 shows up within a few weeks rather than never.
 
+EMPTY PULLS
+
+A check can come back with no releases for an artist the cache holds one for.
+spotify_cache.py keeps the cached release, leaves latest_release_checked alone
+and stamps latest_release_null_pull with the day it happened. Such an entry is
+still "checked before the anchor", so on that field alone it would be re-pulled
+at the front of every window day and hold the pending count above zero until
+the hard stop. An empty pull on or after the anchor therefore counts as this
+window's check: the entry leaves the pending count and the plan, and the ready
+mail names it so the artist can be looked at by hand. The daily trickle picks
+it up again once the window closes, and a pull that returns a release clears
+the stamp.
+
 USAGE
 
     release_window.py --env [--today YYYY-MM-DD]
@@ -67,7 +80,7 @@ USAGE
 
     release_window.py --pending --month YYYY-MM
         Resolved entries still checked before that month's anchor, skip groups
-        excluded, as a count. Local only; no API calls.
+        and empty pulls excluded, as a count. Local only; no API calls.
 
     release_window.py --plan --month YYYY-MM
         The same entries, one cache key per line, in priority order (tier, then
@@ -75,8 +88,8 @@ USAGE
 
     release_window.py --report --month YYYY-MM
         The plain-text body of the "ready" mail: coverage, any entries still
-        unchecked, and every cached release dated in the month (latest_release
-        or previous_release), oldest first.
+        unchecked, any whose check came back empty, and every cached release
+        dated in the month (latest_release or previous_release), oldest first.
 
     release_window.py --self-test
         Synthetic checks of the calendar rules over two years of dates.
@@ -165,6 +178,15 @@ def _checked(entry: dict) -> date | None:
         return None
 
 
+def _null_pulled(entry: dict) -> date | None:
+    """The day the entry's check last came back empty and kept its cached release."""
+    c = entry.get("latest_release_null_pull")
+    try:
+        return date.fromisoformat(c[:10]) if c else None
+    except ValueError:
+        return None
+
+
 def _rdate(r: dict) -> date | None:
     """A release's date, padded to the start of its period when partial."""
     parts = (r.get("date") or "").split("-")
@@ -208,9 +230,30 @@ def _uncovered(cache: dict, m: date):
             yield name, e
 
 
+def _empty_this_window(entry: dict, m: date) -> bool:
+    """True when the entry's check came back empty on or after the anchor."""
+    n = _null_pulled(entry)
+    return n is not None and n >= anchor_for(m)
+
+
+def _owed(cache: dict, m: date):
+    """(name, entry) the window still owes a check: uncovered, in a tier, and
+    not already answered by an empty pull inside this window."""
+    for n, e in _uncovered(cache, m):
+        if isinstance(tier(e, m), int) and not _empty_this_window(e, m):
+            yield n, e
+
+
 def pending(cache: dict, m: date) -> list:
-    """Uncovered entries the window still owes a check, skip groups excluded."""
-    return sorted(n for n, e in _uncovered(cache, m) if isinstance(tier(e, m), int))
+    """Uncovered entries the window still owes a check, skip groups and empty
+    pulls excluded."""
+    return sorted(n for n, _ in _owed(cache, m))
+
+
+def empty(cache: dict, m: date) -> list:
+    """Uncovered entries whose check inside this window came back empty."""
+    return sorted(n for n, e in _uncovered(cache, m)
+                  if isinstance(tier(e, m), int) and _empty_this_window(e, m))
 
 
 def skipped(cache: dict, m: date) -> dict:
@@ -226,8 +269,8 @@ def skipped(cache: dict, m: date) -> dict:
 def plan(cache: dict, m: date) -> list:
     """Pending names in check order: tier, then oldest-checked first, then name."""
     rows = [(tier(e, m), e.get("latest_release_checked") or "", n)
-            for n, e in _uncovered(cache, m)]
-    return [n for t, _, n in sorted(r for r in rows if isinstance(r[0], int))]
+            for n, e in _owed(cache, m)]
+    return [n for t, _, n in sorted(rows)]
 
 
 def releases_in(cache: dict, m: date) -> list:
@@ -271,6 +314,12 @@ def report(cache: dict, m: date) -> str:
     else:
         lines.append(f"All {resolved} resolved artists have been checked since "
                      f"{a:%a %b %d}, so the cache holds {month_name} through its last day.")
+    blank = empty(cache, m)
+    if blank:
+        lines.append(f"{len(blank)} artist(s) returned nothing when checked and kept "
+                     f"their cached release. A late release from them may be missing; "
+                     f"the daily trickle retries them:")
+        lines += [f"    {n}" for n in blank]
     if a < e:
         first = a + timedelta(days=1)
         span = f"{e:%b %d}" if first == e else f"{first:%b %d} to {e:%b %d}"
@@ -336,11 +385,22 @@ def self_test() -> int:
                      "latest_release": {"date": "2026-10-16", "type": "album", "spotify_id": "6"}},
         "Nothing": {"spotify_id": "f", "latest_release_checked": "2026-10-20",
                     "latest_release": None},
+        # an empty pull inside the window answers it; one before the anchor does not
+        "EmptyNow": {"spotify_id": "g", "latest_release_checked": "2026-10-02",
+                     "latest_release_null_pull": "2026-10-31",
+                     "latest_release": {"date": "2026-05-01", "type": "album", "spotify_id": "7"}},
+        "EmptyOld": {"spotify_id": "h", "latest_release_checked": "2026-10-03",
+                     "latest_release_null_pull": "2026-10-10",
+                     "latest_release": {"date": "2026-05-02", "type": "album", "spotify_id": "8"}},
     }
-    if pending(cache, m) != ["Early", "Quiet", "Singling"]:
+    if pending(cache, m) != ["Early", "EmptyOld", "Quiet", "Singling"]:
         print("bad pending", pending(cache, m)); fails += 1
-    if plan(cache, m) != ["Singling", "Early", "Quiet"]:
+    if plan(cache, m) != ["Singling", "EmptyOld", "Early", "Quiet"]:
         print("bad plan", plan(cache, m)); fails += 1
+    if empty(cache, m) != ["EmptyNow"]:
+        print("bad empty", empty(cache, m)); fails += 1
+    if "returned nothing" not in report(cache, m) or "    EmptyNow" not in report(cache, m):
+        print("bad report"); fails += 1
     if skipped(cache, m) != {SKIP_ALBUM: ["AlbumOut"], SKIP_NONE: ["Nothing"]}:
         print("bad skipped", skipped(cache, m)); fails += 1
     got = [(d_, n) for d_, n, _ in releases_in(cache, m)]

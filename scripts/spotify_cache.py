@@ -148,6 +148,11 @@ LATEST RELEASE
         leaves latest_release_checked untouched so the entry is retried rather
         than locked as a false null. Genuinely new artists (no prior entry) still
         store null correctly — the guard only fires when there's data to protect.
+        refresh_releases also stamps latest_release_null_pull with the day of the
+        empty pull, and clears it on the next pull that returns a release. Nothing
+        here reads the stamp; release_window.py uses it so that an entry which
+        keeps coming back empty gets one check per month-end window instead of
+        one per day.
 
     Display/badging on this date (a "NEW" badge in the show lists) and recency
     weighting in follow-tier / potentials decisions are deliberately OUT of scope
@@ -1149,6 +1154,10 @@ def refresh_releases(cache: dict, creds, args) -> None:
         # refresh instead of locking in a false null.
         if rel is None and old_rel is not None:
             kept += 1
+            if not args.dry_run:
+                # Records that the check happened without claiming it succeeded;
+                # see NULL-PRESERVE GUARD for who reads it.
+                entry["latest_release_null_pull"] = date.today().isoformat()
             print(f"[{i}/{len(todo)}] {name}  → null pull; kept {old} (not re-checked)")
             print(f"    ⚠ app-only null for {name}; preserved cached {old}", file=sys.stderr)
             continue
@@ -1167,6 +1176,7 @@ def refresh_releases(cache: dict, creds, args) -> None:
         _shift_previous(entry, old_rel, rel)
         entry["latest_release"] = rel
         entry["latest_release_checked"] = date.today().isoformat()
+        entry.pop("latest_release_null_pull", None)
         if old != new:
             updated += 1
             print(f"[{i}/{len(todo)}] {name}  → {new or '∅'}"
