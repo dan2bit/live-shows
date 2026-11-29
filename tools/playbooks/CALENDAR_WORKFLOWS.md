@@ -155,12 +155,18 @@ entry in `data/show_goals/item_signatures.tsv`.
   (`Fat Cat Silhouette CD (Oliver Wood)`). Nothing is written to the ledger.
 - **A `Bring:` line counts as a show goal.** When one is written, do not also write
   `No extra show goals.`
-- **Nothing returned, or nothing chosen:** no line.
+- **Nothing returned:** no line.
+- **Asked and declined:** write `Bring: nothing`. It records that the question was asked, so
+  the inbox triage nudge (the `live-shows-inbox` skill, Step 2d) does not raise the same show
+  again, and it also stands in for `No extra show goals.`
 - **Afterwards:** an item that came back signed is reported in the show notes and recorded
   by the `item-log` skill as a signature on the existing item. Past events are never edited.
 
 Run it at event creation (Routine 1), whenever an upcoming event is rewritten, and on request.
 `python3 tools/items/ledger.py bring` with no argument covers every upcoming show at once.
+The inbox triage snapshot runs the same check for shows inside 14 days and nudges when an
+event has no `Bring:` line yet, which catches items that entered the ledger after the ticket
+was bought.
 
 ---
 
