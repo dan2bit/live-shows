@@ -1,6 +1,6 @@
 {
 "schema_version":1,
-"generated_at":"2026-11-29T03:52:53Z",
+"generated_at":"2026-11-29T16:05:28Z",
 "aliases":{
 "albert castiglia tour schedule page":"albert castiglia",
 "allman betts family revival a decade of revival":"allman betts band",
@@ -51,7 +51,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":72
+"raw":73
 },
 "tier":null,
 "seen":{
@@ -137,11 +137,11 @@
 "genres":[
 "pop",
 "rock",
-"piano"
+"blues"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":15704
+"raw":15712
 },
 "tier":null,
 "seen":{
@@ -196,11 +196,6 @@
 "slug":"robben-ford"
 },
 {
-"name":"Southern Avenue",
-"in_tracker":true,
-"slug":"southern-avenue"
-},
-{
 "name":"Bonnie Raitt",
 "in_tracker":true,
 "slug":"bonnie-raitt"
@@ -209,6 +204,11 @@
 "name":"John Hammond",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Southern Avenue",
+"in_tracker":true,
+"slug":"southern-avenue"
 },
 {
 "name":"Taj Mahal",
@@ -282,7 +282,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":30244
+"raw":30257
 },
 "tier":null,
 "seen":{
@@ -364,7 +364,7 @@
 "slug":null
 },
 {
-"name":"Brent Cowles",
+"name":"Nina Soro",
 "in_tracker":false,
 "slug":null
 }
@@ -486,7 +486,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":88188
+"raw":88228
 },
 "tier":{
 "label":"Strong",
@@ -696,7 +696,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1286630
+"raw":1288081
 },
 "tier":{
 "label":"Strong",
@@ -784,7 +784,7 @@
 "slug":null
 },
 {
-"name":"Quinn XCII",
+"name":"half•alive",
 "in_tracker":false,
 "slug":null
 }
@@ -800,11 +800,11 @@
 "genres":[
 "folk",
 "indie",
-"usa"
+"singer-songwriter"
 ],
 "listener":{
 "tranche":"niche",
-"raw":3850
+"raw":3854
 },
 "tier":null,
 "seen":{
@@ -876,12 +876,12 @@
 "slug":null
 },
 {
-"name":"Izzy Heltai",
+"name":"Rainbow Girls",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Rainbow Girls",
+"name":"Izzy Heltai",
 "in_tracker":false,
 "slug":null
 },
@@ -911,7 +911,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1090652
+"raw":1091140
 },
 "tier":{
 "label":"Strong",
@@ -1067,7 +1067,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":2910004
+"raw":2911913
 },
 "tier":null,
 "seen":{
@@ -1220,7 +1220,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":15074
+"raw":15082
 },
 "tier":{
 "label":"Strong",
@@ -1304,11 +1304,6 @@
 },
 "similar":[
 {
-"name":"Supersonic Blues Machine",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Altered Five Blues Band",
 "in_tracker":true,
 "slug":"altered-five-blues-band"
@@ -1327,6 +1322,11 @@
 "name":"Albert Cummings",
 "in_tracker":true,
 "slug":"albert-cummings"
+},
+{
+"name":"The Rides",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -1340,11 +1340,11 @@
 "genres":[
 "blues rock",
 "blues",
-"guitar"
+"classic blues"
 ],
 "listener":{
 "tranche":"mid",
-"raw":79452
+"raw":79489
 },
 "tier":{
 "label":"Strong",
@@ -1460,7 +1460,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":123530
+"raw":123550
 },
 "tier":{
 "label":"Medium-Strong",
@@ -1556,7 +1556,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":4371115
+"raw":4375546
 },
 "tier":{
 "label":"Strong",
@@ -1632,7 +1632,7 @@
 "slug":null
 },
 {
-"name":"Monica",
+"name":"Joss Stone",
 "in_tracker":false,
 "slug":null
 }
@@ -1712,7 +1712,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":580663
+"raw":580791
 },
 "tier":{
 "label":"Lower",
@@ -1783,7 +1783,7 @@
 "slug":null
 },
 {
-"name":"Nanci Griffith",
+"name":"Jennifer Warnes",
 "in_tracker":false,
 "slug":null
 },
@@ -1859,7 +1859,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":90964
+"raw":91090
 },
 "tier":{
 "label":"Strong",
@@ -1973,14 +1973,14 @@
 "slug":"rhiannon-giddens"
 },
 {
-"name":"Brandi Carlile",
-"in_tracker":true,
-"slug":"brandi-carlile"
-},
-{
 "name":"Joy Oladokun",
 "in_tracker":true,
 "slug":"joy-oladokun"
+},
+{
+"name":"Brandi Carlile",
+"in_tracker":true,
+"slug":"brandi-carlile"
 },
 {
 "name":"Jess Williamson",
@@ -1999,11 +1999,11 @@
 "genres":[
 "southern rock",
 "blues",
-"usa"
+"blues rock"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":13336
+"raw":13349
 },
 "tier":{
 "label":"Strong",
@@ -2083,12 +2083,12 @@
 "slug":null
 },
 {
-"name":"Royal Southern Brotherhood",
+"name":"The Georgia Thunderbolts",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"The Georgia Thunderbolts",
+"name":"Royal Southern Brotherhood",
 "in_tracker":false,
 "slug":null
 }
@@ -2159,7 +2159,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":9900
+"raw":9922
 },
 "tier":{
 "label":"Strong",
@@ -2299,9 +2299,9 @@
 "slug":null
 },
 {
-"name":"Supersonic Blues Machine",
-"in_tracker":false,
-"slug":null
+"name":"Albert Cummings",
+"in_tracker":true,
+"slug":"albert-cummings"
 }
 ]
 },
@@ -2319,7 +2319,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":30183
+"raw":30207
 },
 "tier":null,
 "seen":{
@@ -2391,17 +2391,17 @@
 "slug":null
 },
 {
+"name":"Adiga Music Band",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"The Scorpions, Saif Abu Bakr",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"The Scorpios",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Mahmoud AbdulAziz",
 "in_tracker":false,
 "slug":null
 }
@@ -2417,11 +2417,11 @@
 "genres":[
 "blues",
 "guitar",
-"usa"
+"blues rock"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":8305
+"raw":8332
 },
 "tier":{
 "label":"Medium",
@@ -2492,14 +2492,14 @@
 "slug":"devon-allman"
 },
 {
+"name":"Walter Trout",
+"in_tracker":true,
+"slug":"walter-trout"
+},
+{
 "name":"Albert Cummings",
 "in_tracker":true,
 "slug":"albert-cummings"
-},
-{
-"name":"Ana Popovic",
-"in_tracker":true,
-"slug":"ana-popovic"
 }
 ]
 },
@@ -2517,7 +2517,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":53967
+"raw":53976
 },
 "tier":null,
 "seen":{
@@ -2582,14 +2582,14 @@
 "slug":"doug-macleod"
 },
 {
-"name":"Guy Davis",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Eric Bibb",
 "in_tracker":true,
 "slug":"eric-bibb"
+},
+{
+"name":"Guy Davis",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -2654,7 +2654,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":334
+"raw":336
 },
 "tier":null,
 "seen":{
@@ -2864,12 +2864,12 @@
 "slug":null
 },
 {
-"name":"The Lawsuits",
+"name":"Kimock",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Kimock",
+"name":"The Lawsuits",
 "in_tracker":false,
 "slug":null
 }
@@ -2940,7 +2940,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":82507
+"raw":82533
 },
 "tier":null,
 "seen":{
@@ -3015,12 +3015,12 @@
 "slug":null
 },
 {
-"name":"Fleurie",
+"name":"Katie Garfield",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Katie Garfield",
+"name":"Fleurie",
 "in_tracker":false,
 "slug":null
 },
@@ -3045,7 +3045,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":54378
+"raw":54405
 },
 "tier":{
 "label":"Strong",
@@ -3135,14 +3135,14 @@
 "slug":"allison-russell"
 },
 {
-"name":"Valerie June",
-"in_tracker":true,
-"slug":"valerie-june"
-},
-{
 "name":"Yasmin Williams",
 "in_tracker":true,
 "slug":"yasmin-williams"
+},
+{
+"name":"Valerie June",
+"in_tracker":true,
+"slug":"valerie-june"
 },
 {
 "name":"Shovels & Rope",
@@ -3165,7 +3165,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":1415
+"raw":1418
 },
 "tier":{
 "label":"Strong",
@@ -3269,19 +3269,19 @@
 "slug":"walter-trout"
 },
 {
-"name":"Samantha Fish / Cassie Taylor / Dani Wilde",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Joe Bonamassa",
 "in_tracker":true,
 "slug":"joe-bonamassa"
 },
 {
-"name":"Ana Popovic",
+"name":"Samantha Fish / Cassie Taylor / Dani Wilde",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Shemekia Copeland",
 "in_tracker":true,
-"slug":"ana-popovic"
+"slug":"shemekia-copeland"
 }
 ]
 },
@@ -3299,7 +3299,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":66305
+"raw":66338
 },
 "tier":{
 "label":"Medium-Strong",
@@ -3364,11 +3364,6 @@
 },
 "similar":[
 {
-"name":"Jackie Greene",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"JJ Grey & Mofro",
 "in_tracker":true,
 "slug":"jj-grey-mofro"
@@ -3382,6 +3377,11 @@
 "name":"North Mississippi Allstars",
 "in_tracker":true,
 "slug":"north-mississippi-allstars"
+},
+{
+"name":"Gov't Mule",
+"in_tracker":true,
+"slug":"gov-t-mule"
 },
 {
 "name":"Sonny Landreth",
@@ -3451,11 +3451,11 @@
 "genres":[
 "blues",
 "rock",
-"jazz"
+"female vocalist"
 ],
 "listener":{
 "tranche":"niche",
-"raw":2104
+"raw":2105
 },
 "tier":{
 "label":"Strong",
@@ -3554,7 +3554,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":145233
+"raw":145264
 },
 "tier":{
 "label":"Lower",
@@ -3650,7 +3650,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":401951
+"raw":402199
 },
 "tier":null,
 "seen":{
@@ -3727,12 +3727,12 @@
 "slug":null
 },
 {
-"name":"Scale the Summit",
+"name":"Intervals",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Intervals",
+"name":"Scale the Summit",
 "in_tracker":false,
 "slug":null
 }
@@ -3752,7 +3752,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":9097
+"raw":9100
 },
 "tier":null,
 "seen":{
@@ -3832,12 +3832,12 @@
 "slug":null
 },
 {
-"name":"Rainbow Girls",
+"name":"Jack Symes",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Jack Symes",
+"name":"Rainbow Girls",
 "in_tracker":false,
 "slug":null
 },
@@ -3927,7 +3927,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":40600
+"raw":40601
 },
 "tier":{
 "label":"Medium",
@@ -4032,7 +4032,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":40920
+"raw":40933
 },
 "tier":null,
 "seen":{
@@ -4126,7 +4126,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":329
+"raw":330
 },
 "tier":{
 "label":"Medium",
@@ -4196,14 +4196,14 @@
 "slug":null
 },
 {
-"name":"Alastair Greene",
-"in_tracker":true,
-"slug":"alastair-greene"
-},
-{
 "name":"Jason Bieler & The Baron Von Bielski Orchestra",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Alastair Greene",
+"in_tracker":true,
+"slug":"alastair-greene"
 },
 {
 "name":"Riley's L.A. Guns",
@@ -4231,7 +4231,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":177658
+"raw":177698
 },
 "tier":{
 "label":"Medium",
@@ -4297,6 +4297,11 @@
 "slug":"i-m-with-her"
 },
 {
+"name":"I’M WITH HER",
+"in_tracker":true,
+"slug":"i-m-with-her"
+},
+{
 "name":"Sara Watkins",
 "in_tracker":true,
 "slug":"sara-watkins"
@@ -4305,11 +4310,6 @@
 "name":"Foy Vance",
 "in_tracker":false,
 "slug":null
-},
-{
-"name":"I’M WITH HER",
-"in_tracker":true,
-"slug":"i-m-with-her"
 }
 ]
 },
@@ -4327,7 +4327,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":35005
+"raw":35023
 },
 "tier":{
 "label":"Medium",
@@ -4415,9 +4415,9 @@
 "slug":"gary-clark-jr"
 },
 {
-"name":"Ry Cooder",
-"in_tracker":false,
-"slug":null
+"name":"Joe Bonamassa",
+"in_tracker":true,
+"slug":"joe-bonamassa"
 }
 ]
 },
@@ -4543,11 +4543,11 @@
 "genres":[
 "blues",
 "blues rock",
-"blues brasileiro"
+"brazilian"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":5932
+"raw":5996
 },
 "tier":{
 "label":"Medium",
@@ -4811,12 +4811,12 @@
 "image_url":"https://i.scdn.co/image/ab676161000051740fbdfffa483ae3370c285faa",
 "banner_url":null,
 "genres":[
-"sxsw 2016",
-"alt-country"
+"alt-country",
+"sxsw 2016"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":24496
+"raw":24553
 },
 "tier":null,
 "seen":{
@@ -4898,9 +4898,9 @@
 "slug":null
 },
 {
-"name":"Stephen Wilson Jr.",
-"in_tracker":true,
-"slug":"stephen-wilson-jr"
+"name":"Sterling Elza",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -4914,7 +4914,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":912
+"raw":913
 },
 "tier":null,
 "seen":{
@@ -4993,12 +4993,12 @@
 "slug":null
 },
 {
-"name":"Melody Walker",
+"name":"Mya Byrne",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Mya Byrne",
+"name":"Melody Walker",
 "in_tracker":false,
 "slug":null
 }
@@ -5091,7 +5091,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":891861
+"raw":892096
 },
 "tier":{
 "label":"Strong",
@@ -5192,9 +5192,9 @@
 "slug":null
 },
 {
-"name":"Watchhouse",
-"in_tracker":false,
-"slug":null
+"name":"Josh Ritter",
+"in_tracker":true,
+"slug":"josh-ritter"
 }
 ]
 },
@@ -5212,7 +5212,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":72764
+"raw":72940
 },
 "tier":null,
 "seen":{
@@ -5267,14 +5267,14 @@
 "slug":"walter-trout"
 },
 {
-"name":"Albert Cummings",
-"in_tracker":true,
-"slug":"albert-cummings"
-},
-{
 "name":"Alvin Lee",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Albert Cummings",
+"in_tracker":true,
+"slug":"albert-cummings"
 },
 {
 "name":"Henrik Freischlader",
@@ -5502,7 +5502,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1475599
+"raw":1476174
 },
 "tier":null,
 "seen":{
@@ -5579,12 +5579,12 @@
 "slug":null
 },
 {
-"name":"Hootie & The Blowfish",
+"name":"Better Than Ezra",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Better Than Ezra",
+"name":"Hootie & The Blowfish",
 "in_tracker":false,
 "slug":null
 }
@@ -5649,9 +5649,9 @@
 "image_url":"https://i.scdn.co/image/ab6761610000517489abfa765d4b6446d6fff246",
 "banner_url":null,
 "genres":[
-"rock",
 "alt-country",
-"indie rock"
+"rock",
+"americana"
 ],
 "listener":{
 "tranche":"niche",
@@ -5717,11 +5717,6 @@
 },
 "similar":[
 {
-"name":"Oakley Hall",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Title Tracks",
 "in_tracker":false,
 "slug":null
@@ -5738,6 +5733,11 @@
 },
 {
 "name":"Jay Bennett",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"The Vulgar Boatmen",
 "in_tracker":false,
 "slug":null
 }
@@ -5811,7 +5811,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":98551
+"raw":98569
 },
 "tier":null,
 "seen":{
@@ -5913,7 +5913,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":4261603
+"raw":4263667
 },
 "tier":null,
 "seen":{
@@ -5995,9 +5995,9 @@
 "slug":null
 },
 {
-"name":"Soul Coughing",
-"in_tracker":true,
-"slug":"soul-coughing"
+"name":"R.E.M.",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -6015,7 +6015,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":138667
+"raw":138736
 },
 "tier":null,
 "seen":{
@@ -6101,7 +6101,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":88
+"raw":96
 },
 "tier":null,
 "seen":{
@@ -6305,7 +6305,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":67242
+"raw":67430
 },
 "tier":null,
 "seen":{
@@ -6407,7 +6407,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":51808
+"raw":51827
 },
 "tier":null,
 "seen":{
@@ -6474,14 +6474,9 @@
 "slug":null
 },
 {
-"name":"Davy Knowles",
+"name":"Walter Trout",
 "in_tracker":true,
-"slug":"davy-knowles"
-},
-{
-"name":"Albert Cummings",
-"in_tracker":true,
-"slug":"albert-cummings"
+"slug":"walter-trout"
 },
 {
 "name":"Joanna Connor",
@@ -6489,9 +6484,14 @@
 "slug":"joanna-connor"
 },
 {
-"name":"Walter Trout",
+"name":"Albert Cummings",
 "in_tracker":true,
-"slug":"walter-trout"
+"slug":"albert-cummings"
+},
+{
+"name":"Alvin Lee",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -6611,7 +6611,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":226039
+"raw":226162
 },
 "tier":{
 "label":"Strong",
@@ -6761,7 +6761,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":717538
+"raw":717836
 },
 "tier":null,
 "seen":{
@@ -6828,12 +6828,12 @@
 "slug":null
 },
 {
-"name":"Ludacris",
+"name":"T.I.",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"T.I.",
+"name":"Ludacris",
 "in_tracker":false,
 "slug":null
 },
@@ -6859,7 +6859,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":22
+"raw":25
 },
 "tier":null,
 "seen":{
@@ -6907,7 +6907,18 @@
 "qobuz":"https://www.qobuz.com/us-en/interpreter/big-meadow/download-streaming-albums",
 "setlistfm":"https://www.setlist.fm/search?query=Big+Meadow"
 },
-"similar":[]
+"similar":[
+{
+"name":"The Velveteers",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Cowboy Hunters",
+"in_tracker":false,
+"slug":null
+}
+]
 },
 "big sandy his fly rite boys":{
 "name":"Big Sandy & His Fly-Rite Boys",
@@ -6923,7 +6934,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":21265
+"raw":21270
 },
 "tier":null,
 "seen":{
@@ -7013,7 +7024,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":302680
+"raw":302765
 },
 "tier":null,
 "seen":{
@@ -7115,7 +7126,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":9905
+"raw":9913
 },
 "tier":null,
 "seen":{
@@ -7252,11 +7263,11 @@
 "genres":[
 "blues rock",
 "blues",
-"rock"
+"zz top"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":7900
+"raw":7903
 },
 "tier":{
 "label":"Strong",
@@ -7341,9 +7352,9 @@
 "slug":"samantha-fish"
 },
 {
-"name":"Joe Bonamassa",
+"name":"Philip Sayce",
 "in_tracker":true,
-"slug":"joe-bonamassa"
+"slug":"philip-sayce"
 }
 ]
 },
@@ -7361,7 +7372,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":25513
+"raw":25515
 },
 "tier":{
 "label":"Medium",
@@ -7457,7 +7468,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":210048
+"raw":210723
 },
 "tier":{
 "label":"Strong",
@@ -7528,14 +7539,14 @@
 "slug":null
 },
 {
-"name":"Leftover Salmon",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Daniel Donato",
 "in_tracker":true,
 "slug":"daniel-donato"
+},
+{
+"name":"Leftover Salmon",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -7709,7 +7720,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":132584
+"raw":132651
 },
 "tier":{
 "label":"Medium",
@@ -7805,7 +7816,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":40743
+"raw":40826
 },
 "tier":null,
 "seen":{
@@ -7872,22 +7883,22 @@
 "slug":null
 },
 {
-"name":"Andrew Ripp",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Micah Tyler",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Jordan Feliz",
+"name":"Andrew Ripp",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"Jordy Searcy",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Jordan Feliz",
 "in_tracker":false,
 "slug":null
 }
@@ -7958,7 +7969,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":408234
+"raw":408792
 },
 "tier":null,
 "seen":{
@@ -8060,7 +8071,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":381236
+"raw":381339
 },
 "tier":{
 "label":"Strong",
@@ -8411,7 +8422,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":87984
+"raw":88024
 },
 "tier":{
 "label":"Legacy",
@@ -8472,9 +8483,9 @@
 "slug":"cedric-burnside"
 },
 {
-"name":"Joe Louis Walker",
-"in_tracker":false,
-"slug":null
+"name":"Mike Zito",
+"in_tracker":true,
+"slug":"mike-zito"
 },
 {
 "name":"Miles Caton",
@@ -8482,14 +8493,14 @@
 "slug":null
 },
 {
-"name":"Mike Zito",
-"in_tracker":true,
-"slug":"mike-zito"
-},
-{
-"name":"James Cotton",
+"name":"Joe Louis Walker",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Altered Five Blues Band",
+"in_tracker":true,
+"slug":"altered-five-blues-band"
 }
 ]
 },
@@ -8501,13 +8512,13 @@
 "image_url":"https://i.scdn.co/image/ab67616d00001e028db4e800d02fcfe9bbc37863",
 "banner_url":null,
 "genres":[
-"jamaica",
 "dandy livingstone",
+"jamaica",
 "jolly label"
 ],
 "listener":{
 "tranche":"niche",
-"raw":1299
+"raw":1300
 },
 "tier":null,
 "seen":{
@@ -8609,7 +8620,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1470962
+"raw":1472274
 },
 "tier":null,
 "seen":{
@@ -8711,7 +8722,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":19450
+"raw":19456
 },
 "tier":null,
 "seen":{
@@ -8852,7 +8863,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":847044
+"raw":847513
 },
 "tier":{
 "label":"Strong",
@@ -8930,19 +8941,19 @@
 "slug":"shawn-colvin"
 },
 {
-"name":"Taj Mahal",
-"in_tracker":true,
-"slug":"taj-mahal"
-},
-{
 "name":"Susan Tedeschi",
 "in_tracker":true,
 "slug":"susan-tedeschi"
 },
 {
-"name":"Rickie Lee Jones",
-"in_tracker":false,
-"slug":null
+"name":"Little Feat",
+"in_tracker":true,
+"slug":"little-feat"
+},
+{
+"name":"Taj Mahal",
+"in_tracker":true,
+"slug":"taj-mahal"
 }
 ]
 },
@@ -8960,7 +8971,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1230511
+"raw":1232884
 },
 "tier":{
 "label":"Strong",
@@ -9056,7 +9067,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":906404
+"raw":906771
 },
 "tier":null,
 "seen":{
@@ -9111,14 +9122,14 @@
 "slug":"indigo-girls"
 },
 {
-"name":"Amanda Shires",
-"in_tracker":true,
-"slug":"amanda-shires"
-},
-{
 "name":"The Secret Sisters",
 "in_tracker":true,
 "slug":"secret-sisters"
+},
+{
+"name":"Amanda Shires",
+"in_tracker":true,
+"slug":"amanda-shires"
 },
 {
 "name":"Dar Williams",
@@ -9225,17 +9236,17 @@
 "slug":null
 },
 {
-"name":"Andy Lindquist",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Alastair Greene",
 "in_tracker":true,
 "slug":"alastair-greene"
 },
 {
-"name":"Eliana Cargnelutti",
+"name":"Laurence Jones",
+"in_tracker":true,
+"slug":"laurence-jones"
+},
+{
+"name":"Albany Down",
 "in_tracker":false,
 "slug":null
 },
@@ -9310,7 +9321,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":3775
+"raw":3777
 },
 "tier":null,
 "seen":{
@@ -9464,7 +9475,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":170
+"raw":171
 },
 "tier":null,
 "seen":{
@@ -9560,13 +9571,13 @@
 "image_url":"https://i.scdn.co/image/ab6761610000517423a31aad2d44b8a552683846",
 "banner_url":null,
 "genres":[
-"usa",
 "folk",
+"usa",
 "punk rock"
 ],
 "listener":{
 "tranche":"niche",
-"raw":2190
+"raw":2194
 },
 "tier":{
 "label":"Medium",
@@ -9654,7 +9665,7 @@
 "slug":null
 },
 {
-"name":"Days N’ Daze",
+"name":"The Taxpayers",
 "in_tracker":false,
 "slug":null
 }
@@ -9674,7 +9685,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":365532
+"raw":365946
 },
 "tier":{
 "label":"Strong",
@@ -9775,11 +9786,11 @@
 "genres":[
 "country",
 "folk",
-"usa"
+"americana"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":16337
+"raw":16341
 },
 "tier":null,
 "seen":{
@@ -9869,7 +9880,7 @@
 "slug":"tiera-kennedy"
 },
 {
-"name":"Hailey Whitters",
+"name":"Shaboozey",
 "in_tracker":false,
 "slug":null
 }
@@ -9987,7 +9998,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":3597
+"raw":3599
 },
 "tier":null,
 "seen":{
@@ -10057,7 +10068,7 @@
 "slug":null
 },
 {
-"name":"Abigail Rose",
+"name":"Eric Slick",
 "in_tracker":false,
 "slug":null
 }
@@ -10160,7 +10171,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":29818
+"raw":29841
 },
 "tier":{
 "label":"Medium",
@@ -10226,14 +10237,14 @@
 "slug":"little-feat"
 },
 {
-"name":"The Black Crowes",
-"in_tracker":true,
-"slug":"black-crowes"
-},
-{
 "name":"Warren Haynes",
 "in_tracker":true,
 "slug":"warren-haynes"
+},
+{
+"name":"The Black Crowes",
+"in_tracker":true,
+"slug":"black-crowes"
 },
 {
 "name":"The Red Clay Strays",
@@ -10403,13 +10414,13 @@
 "image_url":"https://i.scdn.co/image/ab676161000051743aa58d5e671d90db22ac09b4",
 "banner_url":null,
 "genres":[
-"jazz",
 "blues",
+"jazz",
 "jazz funk"
 ],
 "listener":{
 "tranche":"niche",
-"raw":3354
+"raw":3358
 },
 "tier":null,
 "seen":{
@@ -10479,7 +10490,7 @@
 "slug":null
 },
 {
-"name":"Linda Dachtyl",
+"name":"Mr. B",
 "in_tracker":false,
 "slug":null
 }
@@ -10499,7 +10510,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":757764
+"raw":758021
 },
 "tier":{
 "label":"Legacy",
@@ -10577,12 +10588,12 @@
 "slug":null
 },
 {
-"name":"Albert King",
+"name":"Buddy Guy & Junior Wells",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Buddy Guy & Junior Wells",
+"name":"Albert King",
 "in_tracker":false,
 "slug":null
 },
@@ -10663,7 +10674,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":403076
+"raw":403253
 },
 "tier":null,
 "seen":{
@@ -10745,7 +10756,7 @@
 "slug":null
 },
 {
-"name":"Polyrhythmics",
+"name":"The Poets of Rhythm",
 "in_tracker":false,
 "slug":null
 }
@@ -10761,11 +10772,11 @@
 "genres":[
 "the flourishing zoo",
 "blues",
-"blues rock"
+"singer-songwriter"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":21354
+"raw":21376
 },
 "tier":{
 "label":"Strong",
@@ -10864,14 +10875,14 @@
 "slug":"susan-tedeschi"
 },
 {
-"name":"Carolyn Wonderland",
-"in_tracker":true,
-"slug":"carolyn-wonderland"
-},
-{
 "name":"Seasick Steve",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Carolyn Wonderland",
+"in_tracker":true,
+"slug":"carolyn-wonderland"
 }
 ]
 },
@@ -10940,7 +10951,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":6306
+"raw":6317
 },
 "tier":{
 "label":"Strong",
@@ -11030,14 +11041,14 @@
 "slug":"eddie-9v"
 },
 {
+"name":"Devon Allman",
+"in_tracker":true,
+"slug":"devon-allman"
+},
+{
 "name":"Gov't Mule",
 "in_tracker":true,
 "slug":"gov-t-mule"
-},
-{
-"name":"Joe Bonamassa",
-"in_tracker":true,
-"slug":"joe-bonamassa"
 }
 ]
 },
@@ -11055,7 +11066,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":3523996
+"raw":3527935
 },
 "tier":{
 "label":"Medium",
@@ -11129,12 +11140,12 @@
 "slug":null
 },
 {
-"name":"Young the Giant",
+"name":"The Arcs",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Foster the People",
+"name":"Young the Giant",
 "in_tracker":false,
 "slug":null
 }
@@ -11148,12 +11159,12 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174d2adb5252fa367ffe5e0b290",
 "banner_url":null,
 "genres":[
-"blues rock",
-"blues"
+"blues",
+"blues rock"
 ],
 "listener":{
 "tranche":"niche",
-"raw":2761
+"raw":2768
 },
 "tier":{
 "label":"Medium",
@@ -11294,13 +11305,13 @@
 "image_url":"https://i.scdn.co/image/ab676161000051741fb1338362ecb4c8c8eb630b",
 "banner_url":null,
 "genres":[
-"jazz",
 "blues",
+"jazz",
 "soul"
 ],
 "listener":{
 "tranche":"mid",
-"raw":143624
+"raw":143839
 },
 "tier":null,
 "seen":{
@@ -11456,7 +11467,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":1387
+"raw":1388
 },
 "tier":null,
 "seen":{
@@ -11546,7 +11557,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1111086
+"raw":1111463
 },
 "tier":null,
 "seen":{
@@ -11623,12 +11634,12 @@
 "slug":"john-mayall"
 },
 {
-"name":"Steppenwolf",
+"name":"John Mayall & The Bluesbreakers",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Savoy Brown",
+"name":"Steppenwolf",
 "in_tracker":false,
 "slug":null
 }
@@ -11730,27 +11741,27 @@
 },
 "similar":[
 {
-"name":"Dean Zucchero",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Frank Bey",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Purple Avenue",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"John Smithson",
+"name":"Selwyn Birchwood",
+"in_tracker":true,
+"slug":"selwyn-birchwood"
+},
+{
+"name":"The Fabulous Bud E Love",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"The Fabulous Bud E Love",
+"name":"Le Vita, Fab",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Space Lounge Hobos",
 "in_tracker":false,
 "slug":null
 }
@@ -11770,7 +11781,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":85732
+"raw":85760
 },
 "tier":null,
 "seen":{
@@ -11835,12 +11846,12 @@
 "slug":null
 },
 {
-"name":"Charles Kelley",
+"name":"Gabe Lee",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Gabe Lee",
+"name":"Charles Kelley",
 "in_tracker":false,
 "slug":null
 }
@@ -11860,7 +11871,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":25662
+"raw":25671
 },
 "tier":null,
 "seen":{
@@ -11943,9 +11954,9 @@
 "slug":"sue-foley"
 },
 {
-"name":"Ruthie Foster",
+"name":"Samantha Fish",
 "in_tracker":true,
-"slug":"ruthie-foster"
+"slug":"samantha-fish"
 },
 {
 "name":"Shemekia Copeland",
@@ -12090,7 +12101,28 @@
 "qobuz":"https://www.qobuz.com/us-en/interpreter/cassie-maggie/download-streaming-albums",
 "setlistfm":"https://www.setlist.fm/search?query=Cassie+&+Maggie"
 },
-"similar":[]
+"similar":[
+{
+"name":"The Brian Setzer Orchestra",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Buck Owens",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Peggy Lee",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Dean Martin",
+"in_tracker":false,
+"slug":null
+}
+]
 },
 "cat power":{
 "name":"Cat Power",
@@ -12106,7 +12138,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":2263504
+"raw":2264062
 },
 "tier":null,
 "seen":{
@@ -12183,12 +12215,12 @@
 "slug":null
 },
 {
-"name":"Scout Niblett",
+"name":"PJ Harvey",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Bat for Lashes",
+"name":"Scout Niblett",
 "in_tracker":false,
 "slug":null
 }
@@ -12208,7 +12240,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1741614
+"raw":1744822
 },
 "tier":null,
 "seen":{
@@ -12285,12 +12317,12 @@
 "slug":null
 },
 {
-"name":"Ricky Montgomery",
+"name":"Madilyn Mei",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Madilyn Mei",
+"name":"Ricky Montgomery",
 "in_tracker":false,
 "slug":null
 }
@@ -12361,7 +12393,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":72678
+"raw":72731
 },
 "tier":{
 "label":"Medium",
@@ -12437,9 +12469,9 @@
 "slug":null
 },
 {
-"name":"Joanna Connor",
-"in_tracker":true,
-"slug":"joanna-connor"
+"name":"Miles Caton",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -12451,8 +12483,8 @@
 "image_url":"https://i.scdn.co/image/ab6761610000517491ddf664ca6023f058459732",
 "banner_url":null,
 "genres":[
-"rock",
 "indie",
+"rock",
 "singer-songwriter"
 ],
 "listener":{
@@ -12524,22 +12556,22 @@
 "slug":null
 },
 {
-"name":"Average Analysis",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Pete Francis",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Peter Himmelman",
+"name":"Average Analysis",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Sam & Ruby",
+"name":"Corey Crowder",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Peter Himmelman",
 "in_tracker":false,
 "slug":null
 }
@@ -12559,7 +12591,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":3919
+"raw":3920
 },
 "tier":null,
 "seen":{
@@ -12717,17 +12749,17 @@
 "slug":null
 },
 {
+"name":"Lana Dennis",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Elena Tucker",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Lorna Smith",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Lana Dennis",
+"name":"Donnie Foster",
 "in_tracker":false,
 "slug":null
 }
@@ -12747,7 +12779,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":80154
+"raw":80216
 },
 "tier":null,
 "seen":{
@@ -13204,7 +13236,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":464312
+"raw":464692
 },
 "tier":null,
 "seen":{
@@ -13500,7 +13532,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":11932
+"raw":11938
 },
 "tier":{
 "label":"Medium-Strong",
@@ -13576,9 +13608,9 @@
 "slug":null
 },
 {
-"name":"Tom Principato",
-"in_tracker":false,
-"slug":null
+"name":"Matt Schofield",
+"in_tracker":true,
+"slug":"matt-schofield"
 }
 ]
 },
@@ -13769,7 +13801,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":90336
+"raw":90368
 },
 "tier":{
 "label":"Medium-Strong",
@@ -13830,12 +13862,12 @@
 "slug":null
 },
 {
-"name":"Harry Manx",
+"name":"Kelly Joe Phelps",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Kelly Joe Phelps",
+"name":"Harry Manx",
 "in_tracker":false,
 "slug":null
 },
@@ -14092,11 +14124,6 @@
 "slug":null
 },
 {
-"name":"Burning Rope",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Taj Mahal with Keb' Mo'",
 "in_tracker":false,
 "slug":null
@@ -14108,6 +14135,11 @@
 },
 {
 "name":"Victor Wainwright & The WildRoots",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Louisiana's Le Roux",
 "in_tracker":false,
 "slug":null
 }
@@ -14127,7 +14159,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":33746
+"raw":33760
 },
 "tier":null,
 "seen":{
@@ -14211,13 +14243,13 @@
 "image_url":"https://i.scdn.co/image/ab67616d00001e02cd7009784e92c55e00b6da7f",
 "banner_url":null,
 "genres":[
-"country",
 "dobro",
+"country",
 "need to rate"
 ],
 "listener":{
 "tranche":"niche",
-"raw":2525
+"raw":2529
 },
 "tier":{
 "label":"Medium-Strong",
@@ -14307,13 +14339,13 @@
 "image_url":"https://i.scdn.co/image/ab676161000051748f3420dee3d234c5e954a5fd",
 "banner_url":null,
 "genres":[
-"uk",
 "blues",
-"texas blues"
+"uk",
+"chicago blues"
 ],
 "listener":{
 "tranche":"niche",
-"raw":2604
+"raw":2611
 },
 "tier":null,
 "seen":{
@@ -14454,7 +14486,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":82711
+"raw":82729
 },
 "tier":null,
 "seen":{
@@ -14519,14 +14551,14 @@
 "slug":"walter-trout"
 },
 {
+"name":"Julian Sas",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Tommy Castro",
 "in_tracker":true,
 "slug":"tommy-castro-the-painkillers"
-},
-{
-"name":"Michael Burks",
-"in_tracker":false,
-"slug":null
 }
 ]
 },
@@ -14544,7 +14576,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":84283
+"raw":84390
 },
 "tier":null,
 "seen":{
@@ -14604,14 +14636,14 @@
 "slug":null
 },
 {
-"name":"Kenny Wayne Shepherd Band",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Jared James Nichols",
 "in_tracker":true,
 "slug":"jared-james-nichols"
+},
+{
+"name":"Kenny Wayne Shepherd Band",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Robert Jon & the Wreck",
@@ -14697,7 +14729,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":630876
+"raw":630957
 },
 "tier":{
 "label":"-",
@@ -14773,7 +14805,7 @@
 "slug":null
 },
 {
-"name":"Lazlo Bane",
+"name":"Alexi Murdoch",
 "in_tracker":false,
 "slug":null
 }
@@ -14895,7 +14927,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":64211
+"raw":64220
 },
 "tier":null,
 "seen":{
@@ -14961,19 +14993,19 @@
 "slug":null
 },
 {
-"name":"Kenny Wayne Shepherd Band",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Rory Block",
 "in_tracker":true,
 "slug":"rory-block"
 },
 {
-"name":"Otis Rush",
-"in_tracker":false,
-"slug":null
+"name":"Alvin Youngblood Hart",
+"in_tracker":true,
+"slug":"alvin-youngblood-hart"
+},
+{
+"name":"Eric Bibb",
+"in_tracker":true,
+"slug":"eric-bibb"
 }
 ]
 },
@@ -14991,7 +15023,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":215080
+"raw":215283
 },
 "tier":{
 "label":"-",
@@ -15138,7 +15170,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":519011
+"raw":519337
 },
 "tier":null,
 "seen":{
@@ -15240,7 +15272,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":10549
+"raw":10559
 },
 "tier":{
 "label":"Medium-Strong",
@@ -15330,12 +15362,12 @@
 "image_url":"https://i.scdn.co/image/ab6761610000517461191d94ad528cbe43d3a1e4",
 "banner_url":null,
 "genres":[
-"blues rock",
-"blues"
+"blues",
+"blues rock"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":6217
+"raw":6223
 },
 "tier":null,
 "seen":{
@@ -15400,12 +15432,12 @@
 "slug":"suzanne-santo"
 },
 {
-"name":"Nether Hour",
+"name":"Jackson And The Janks",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Lonesome Shack",
+"name":"Nether Hour",
 "in_tracker":false,
 "slug":null
 }
@@ -15482,7 +15514,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":29897
+"raw":29902
 },
 "tier":null,
 "seen":{
@@ -15532,12 +15564,12 @@
 },
 "similar":[
 {
-"name":"Eddie Bo",
+"name":"Allen Toussaint",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Allen Toussaint",
+"name":"Eddie Bo",
 "in_tracker":false,
 "slug":null
 },
@@ -15552,7 +15584,7 @@
 "slug":null
 },
 {
-"name":"The Neville Brothers",
+"name":"Dr. John",
 "in_tracker":false,
 "slug":null
 }
@@ -15566,13 +15598,13 @@
 "image_url":"https://i.scdn.co/image/ab676161000051748cd549d2526d7de70f3650a1",
 "banner_url":null,
 "genres":[
-"usa",
 "blues",
+"usa",
 "united states"
 ],
 "listener":{
 "tranche":"niche",
-"raw":3571
+"raw":3582
 },
 "tier":{
 "label":"Strong",
@@ -15655,14 +15687,14 @@
 "slug":"nick-moss-band"
 },
 {
-"name":"Chris Cain",
-"in_tracker":true,
-"slug":"chris-cain"
-},
-{
 "name":"Larry McCray",
 "in_tracker":true,
 "slug":"larry-mccray"
+},
+{
+"name":"Chris Cain",
+"in_tracker":true,
+"slug":"chris-cain"
 }
 ]
 },
@@ -15676,11 +15708,11 @@
 "genres":[
 "bluegrass",
 "country",
-"cowhat hero"
+"female vocalists"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":7107
+"raw":7108
 },
 "tier":null,
 "seen":{
@@ -16010,11 +16042,11 @@
 "genres":[
 "country",
 "americana",
-"country rock"
+"cosmic country"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":20363
+"raw":20429
 },
 "tier":{
 "label":"Strong",
@@ -16153,14 +16185,14 @@
 "slug":null
 },
 {
-"name":"New Riders Of The Purple Sage",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Daniel Donato's Cosmic Country",
 "in_tracker":true,
 "slug":"daniel-donato"
+},
+{
+"name":"New Riders Of The Purple Sage",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -16229,7 +16261,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":27261
+"raw":27293
 },
 "tier":{
 "label":"Strong",
@@ -16357,7 +16389,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":71528
+"raw":71762
 },
 "tier":{
 "label":"Medium-Strong",
@@ -16462,7 +16494,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":2337
+"raw":2338
 },
 "tier":{
 "label":"Strong",
@@ -16535,6 +16567,11 @@
 "slug":null
 },
 {
+"name":"Front Country",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Unspoken Tradition",
 "in_tracker":false,
 "slug":null
@@ -16548,11 +16585,6 @@
 "name":"Dom Flemons",
 "in_tracker":true,
 "slug":"dom-flemons"
-},
-{
-"name":"Honeywagon",
-"in_tracker":false,
-"slug":null
 }
 ]
 },
@@ -16831,7 +16863,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":201875
+"raw":201924
 },
 "tier":null,
 "seen":{
@@ -16913,7 +16945,7 @@
 "slug":null
 },
 {
-"name":"John Mayer",
+"name":"Joshua Radin",
 "in_tracker":false,
 "slug":null
 }
@@ -16933,7 +16965,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":2450
+"raw":2469
 },
 "tier":null,
 "seen":{
@@ -16983,6 +17015,11 @@
 },
 "similar":[
 {
+"name":"MaximumFun.Org",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"earwolf",
 "in_tracker":false,
 "slug":null
@@ -16994,11 +17031,6 @@
 },
 {
 "name":"Michelle Biloon",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"MaximumFun.Org",
 "in_tracker":false,
 "slug":null
 },
@@ -17125,7 +17157,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":4497
+"raw":4498
 },
 "tier":null,
 "seen":{
@@ -17302,7 +17334,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":28164
+"raw":28260
 },
 "tier":null,
 "seen":{
@@ -17369,17 +17401,17 @@
 "slug":null
 },
 {
+"name":"Isabel Pine",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Barry Walker Jr.",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"Emily A. Sprague",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Isabel Pine",
 "in_tracker":false,
 "slug":null
 },
@@ -17451,11 +17483,11 @@
 "genres":[
 "blues-rock",
 "rock",
-"guitar"
+"blues rock"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":12587
+"raw":12598
 },
 "tier":null,
 "seen":{
@@ -17505,9 +17537,19 @@
 },
 "similar":[
 {
+"name":"When Rivers Meet",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Bernard Allison",
 "in_tracker":true,
 "slug":"bernard-allison"
+},
+{
+"name":"Joanne Shaw Taylor",
+"in_tracker":true,
+"slug":"joanne-shaw-taylor"
 },
 {
 "name":"Walter Trout",
@@ -17515,17 +17557,7 @@
 "slug":"walter-trout"
 },
 {
-"name":"King King",
-"in_tracker":true,
-"slug":"king-king"
-},
-{
 "name":"Danny Bryant",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Alvin Lee",
 "in_tracker":false,
 "slug":null
 }
@@ -17596,7 +17628,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1511440
+"raw":1512294
 },
 "tier":null,
 "seen":{
@@ -17663,6 +17695,11 @@
 "slug":null
 },
 {
+"name":"The Pharcyde",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Q-Tip",
 "in_tracker":false,
 "slug":null
@@ -17671,11 +17708,6 @@
 "name":"The Roots",
 "in_tracker":true,
 "slug":"roots"
-},
-{
-"name":"The Pharcyde",
-"in_tracker":false,
-"slug":null
 },
 {
 "name":"Gang Starr",
@@ -17698,7 +17730,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":4963
+"raw":4964
 },
 "tier":null,
 "seen":{
@@ -17808,7 +17840,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":31170
+"raw":31177
 },
 "tier":null,
 "seen":{
@@ -18100,7 +18132,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":925
+"raw":926
 },
 "tier":{
 "label":"Medium",
@@ -18166,19 +18198,19 @@
 "slug":"reverend-shawn-amos"
 },
 {
-"name":"Sari Schorr",
+"name":"Supersonic Blues Machine",
 "in_tracker":false,
 "slug":null
-},
-{
-"name":"Toronzo Cannon",
-"in_tracker":true,
-"slug":"toronzo-cannon"
 },
 {
 "name":"Alastair Greene",
 "in_tracker":true,
 "slug":"alastair-greene"
+},
+{
+"name":"Toronzo Cannon",
+"in_tracker":true,
+"slug":"toronzo-cannon"
 }
 ]
 },
@@ -18299,7 +18331,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":275878
+"raw":276050
 },
 "tier":{
 "label":"Strong",
@@ -18404,7 +18436,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":13398
+"raw":13407
 },
 "tier":null,
 "seen":{
@@ -18479,9 +18511,9 @@
 "slug":"altered-five-blues-band"
 },
 {
-"name":"Tommy Castro",
+"name":"Larry McCray",
 "in_tracker":true,
-"slug":"tommy-castro-the-painkillers"
+"slug":"larry-mccray"
 },
 {
 "name":"Albert Cummings",
@@ -18489,14 +18521,14 @@
 "slug":"albert-cummings"
 },
 {
+"name":"Tommy Castro",
+"in_tracker":true,
+"slug":"tommy-castro-the-painkillers"
+},
+{
 "name":"Coco Montoya",
 "in_tracker":true,
 "slug":"coco-montoya"
-},
-{
-"name":"Larry McCray",
-"in_tracker":true,
-"slug":"larry-mccray"
 }
 ]
 },
@@ -18565,7 +18597,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":88841
+"raw":88858
 },
 "tier":null,
 "seen":{
@@ -18625,17 +18657,17 @@
 "slug":null
 },
 {
-"name":"Colour Haze",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Monster Truck",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Kadavar",
+"name":"Siena Root",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Colour Haze",
 "in_tracker":false,
 "slug":null
 }
@@ -18651,7 +18683,7 @@
 "genres":[],
 "listener":{
 "tranche":"emerging",
-"raw":7193
+"raw":7462
 },
 "tier":null,
 "seen":{
@@ -18819,7 +18851,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":253199
+"raw":253323
 },
 "tier":null,
 "seen":{
@@ -18886,12 +18918,17 @@
 "slug":"lake-street-dive"
 },
 {
+"name":"Sammy Rae & The Friends",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Sir Woman",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Sammy Rae & The Friends",
+"name":"Fat Night",
 "in_tracker":false,
 "slug":null
 },
@@ -18899,11 +18936,6 @@
 "name":"St. Paul & The Broken Bones",
 "in_tracker":true,
 "slug":"st-paul-the-broken-bones"
-},
-{
-"name":"The Meltdown",
-"in_tracker":false,
-"slug":null
 }
 ]
 },
@@ -18921,7 +18953,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":80538
+"raw":80553
 },
 "tier":{
 "label":"Medium",
@@ -19006,7 +19038,7 @@
 "slug":null
 },
 {
-"name":"Jon Cleary",
+"name":"Preservation Hall Jazz Band",
 "in_tracker":false,
 "slug":null
 }
@@ -19026,7 +19058,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":191089
+"raw":191174
 },
 "tier":null,
 "seen":{
@@ -19093,7 +19125,12 @@
 "slug":null
 },
 {
-"name":"Illa J",
+"name":"DJ Jazzy Jeff & The Fresh Prince",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"People Under the Stairs",
 "in_tracker":false,
 "slug":null
 },
@@ -19104,11 +19141,6 @@
 },
 {
 "name":"Pete Rock",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"People Under the Stairs",
 "in_tracker":false,
 "slug":null
 }
@@ -19168,17 +19200,7 @@
 },
 "similar":[
 {
-"name":"Ruder Than You",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Pilfers",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"River City Rebels",
 "in_tracker":false,
 "slug":null
 },
@@ -19188,7 +19210,17 @@
 "slug":null
 },
 {
+"name":"River City Rebels",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Let's Go Bowling",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"King Django",
 "in_tracker":false,
 "slug":null
 }
@@ -19310,7 +19342,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":54185
+"raw":54296
 },
 "tier":{
 "label":"Medium-Strong",
@@ -19376,17 +19408,17 @@
 "slug":null
 },
 {
-"name":"Malia",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Youn Sun Nah",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Sara K.",
+"name":"Malia",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Musica Nuda",
 "in_tracker":false,
 "slug":null
 }
@@ -19457,7 +19489,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":14904
+"raw":14918
 },
 "tier":null,
 "seen":{
@@ -19547,7 +19579,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":29462
+"raw":29471
 },
 "tier":null,
 "seen":{
@@ -19602,11 +19634,6 @@
 "slug":"jonny-lang"
 },
 {
-"name":"Arc Angels",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Robben Ford",
 "in_tracker":true,
 "slug":"robben-ford"
@@ -19620,6 +19647,11 @@
 "name":"Charlie Sexton",
 "in_tracker":true,
 "slug":"charlie-sexton"
+},
+{
+"name":"Kenny Wayne Shepherd Band",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -19674,6 +19706,90 @@
 },
 "similar":[]
 },
+"drive by truckers":{
+"name":"Drive-By Truckers",
+"slug":"drive-by-truckers",
+"spotify_id":null,
+"mbid":null,
+"image_url":null,
+"banner_url":null,
+"genres":[
+"southern rock",
+"alt-country",
+"rock"
+],
+"listener":{
+"tranche":"popular",
+"raw":379109
+},
+"tier":null,
+"seen":{
+"count":0,
+"first":null,
+"recent":null,
+"show_log":[]
+},
+"fast_track":false,
+"affinity":null,
+"purchases":null,
+"badges":{
+"hat":"absent",
+"book":"absent",
+"book_detail":{
+"aps":{
+"in":false,
+"signed":false,
+"page":null
+},
+"rhbs":{
+"in":false,
+"signed":false
+}
+},
+"vip":0,
+"photo":0,
+"photo_album":null
+},
+"latest_release":null,
+"links":{
+"spotify":null,
+"youtube":null,
+"bandcamp":null,
+"lastfm":"https://www.last.fm/music/Drive-By+Truckers",
+"musicbrainz":null,
+"bandsintown":"https://www.bandsintown.com/Drive-By%20Truckers",
+"seated":null,
+"qobuz":"https://www.qobuz.com/us-en/interpreter/drive-by-truckers/download-streaming-albums",
+"setlistfm":"https://www.setlist.fm/search?query=Drive-By+Truckers"
+},
+"similar":[
+{
+"name":"Jason Isbell and the 400 Unit",
+"in_tracker":true,
+"slug":"jason-isbell-and-the-400-unit"
+},
+{
+"name":"Jason Isbell",
+"in_tracker":true,
+"slug":"jason-isbell"
+},
+{
+"name":"Patterson Hood",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Son Volt",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Uncle Tupelo",
+"in_tracker":false,
+"slug":null
+}
+]
+},
 "drivin n cryin":{
 "name":"Drivin N Cryin",
 "slug":"drivin-n-cryin",
@@ -19688,7 +19804,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":14845
+"raw":14849
 },
 "tier":{
 "label":"-",
@@ -19764,7 +19880,7 @@
 "slug":null
 },
 {
-"name":"BoDeans",
+"name":"Buffalo Tom",
 "in_tracker":false,
 "slug":null
 }
@@ -19780,11 +19896,11 @@
 "genres":[
 "blues",
 "rock",
-"country"
+"southern rock"
 ],
 "listener":{
 "tranche":"niche",
-"raw":4743
+"raw":4755
 },
 "tier":null,
 "seen":{
@@ -19866,9 +19982,9 @@
 "slug":null
 },
 {
-"name":"The Allman Brothers Band",
-"in_tracker":false,
-"slug":null
+"name":"The Black Crowes",
+"in_tracker":true,
+"slug":"black-crowes"
 }
 ]
 },
@@ -19886,7 +20002,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":47688
+"raw":47716
 },
 "tier":{
 "label":"Lower",
@@ -19956,12 +20072,12 @@
 "slug":"galactic"
 },
 {
-"name":"The Motet",
+"name":"Lettuce",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Lettuce",
+"name":"Orgone",
 "in_tracker":false,
 "slug":null
 },
@@ -19971,7 +20087,7 @@
 "slug":null
 },
 {
-"name":"Orgone",
+"name":"The Motet",
 "in_tracker":false,
 "slug":null
 }
@@ -20168,14 +20284,14 @@
 "slug":null
 },
 {
-"name":"John Németh",
-"in_tracker":true,
-"slug":"john-nemeth"
-},
-{
 "name":"Connor Selby",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"John Németh",
+"in_tracker":true,
+"slug":"john-nemeth"
 },
 {
 "name":"Federico Verteramo",
@@ -20194,11 +20310,11 @@
 "genres":[
 "ska",
 "ska-jazz",
-"traditional ska"
+"jazz"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":15168
+"raw":15171
 },
 "tier":null,
 "seen":{
@@ -20300,7 +20416,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":57170
+"raw":57306
 },
 "tier":{
 "label":"Medium",
@@ -20376,9 +20492,9 @@
 "slug":"marcus-king"
 },
 {
-"name":"The Dip",
+"name":"GA-20",
 "in_tracker":true,
-"slug":"dip"
+"slug":"ga-20"
 }
 ]
 },
@@ -20545,11 +20661,11 @@
 "genres":[
 "country",
 "blues",
-"americana"
+"folk"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":26842
+"raw":26850
 },
 "tier":{
 "label":"-",
@@ -20605,14 +20721,14 @@
 },
 "similar":[
 {
-"name":"Jim Lauderdale",
-"in_tracker":true,
-"slug":"jim-lauderdale"
-},
-{
 "name":"Buddy & Julie Miller",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Jim Lauderdale",
+"in_tracker":true,
+"slug":"jim-lauderdale"
 },
 {
 "name":"Buddy Miller",
@@ -20620,14 +20736,14 @@
 "slug":"buddy-miller"
 },
 {
+"name":"Kelly Willis",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Rodney Crowell",
 "in_tracker":true,
 "slug":"rodney-crowell"
-},
-{
-"name":"Allison Moorer",
-"in_tracker":true,
-"slug":"allison-moorer"
 }
 ]
 },
@@ -20645,7 +20761,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":58188
+"raw":58201
 },
 "tier":null,
 "seen":{
@@ -20747,7 +20863,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":639960
+"raw":640236
 },
 "tier":{
 "label":"Legacy",
@@ -20812,12 +20928,12 @@
 },
 "similar":[
 {
-"name":"Gram Parsons",
+"name":"Nanci Griffith",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Nanci Griffith",
+"name":"Gram Parsons",
 "in_tracker":false,
 "slug":null
 },
@@ -20832,9 +20948,9 @@
 "slug":null
 },
 {
-"name":"Mark Knopfler & Emmylou Harris",
-"in_tracker":false,
-"slug":null
+"name":"Lucinda Williams",
+"in_tracker":true,
+"slug":"lucinda-williams"
 }
 ]
 },
@@ -20852,7 +20968,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":63766
+"raw":63783
 },
 "tier":null,
 "seen":{
@@ -20983,7 +21099,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":126578
+"raw":126627
 },
 "tier":{
 "label":"Medium",
@@ -21079,7 +21195,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":3481631
+"raw":3483466
 },
 "tier":{
 "label":"Legacy",
@@ -21145,17 +21261,17 @@
 "slug":null
 },
 {
-"name":"J.J. Cale & Eric Clapton",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Jeff Beck",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"John Mayall & The Bluesbreakers",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Dire Straits",
 "in_tracker":false,
 "slug":null
 }
@@ -21175,7 +21291,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":57234
+"raw":57268
 },
 "tier":{
 "label":"Strong",
@@ -21277,19 +21393,19 @@
 "slug":"joe-bonamassa"
 },
 {
-"name":"Philip Sayce",
-"in_tracker":true,
-"slug":"philip-sayce"
-},
-{
 "name":"Kenny Wayne Shepherd Band",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Tinsley Ellis",
+"name":"Philip Sayce",
 "in_tracker":true,
-"slug":"tinsley-ellis"
+"slug":"philip-sayce"
+},
+{
+"name":"Kirk Fletcher",
+"in_tracker":true,
+"slug":"kirk-fletcher"
 }
 ]
 },
@@ -21303,11 +21419,11 @@
 "genres":[
 "blues rock",
 "blues",
-"electric blues"
+"emptyself"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":7066
+"raw":7089
 },
 "tier":{
 "label":"Strong",
@@ -21396,6 +21512,11 @@
 "slug":"alastair-greene"
 },
 {
+"name":"Laurence Jones",
+"in_tracker":true,
+"slug":"laurence-jones"
+},
+{
 "name":"Hollow souls",
 "in_tracker":false,
 "slug":null
@@ -21409,11 +21530,6 @@
 "name":"The Reverend Shawn Amos",
 "in_tracker":true,
 "slug":"reverend-shawn-amos"
-},
-{
-"name":"Vanja Sky",
-"in_tracker":false,
-"slug":null
 }
 ]
 },
@@ -21431,7 +21547,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":478993
+"raw":479207
 },
 "tier":null,
 "seen":{
@@ -21533,7 +21649,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":46614
+"raw":46625
 },
 "tier":null,
 "seen":{
@@ -21623,7 +21739,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1386443
+"raw":1389717
 },
 "tier":null,
 "seen":{
@@ -21711,7 +21827,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":1069
+"raw":1070
 },
 "tier":{
 "label":"Medium-Strong",
@@ -21806,7 +21922,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":4569
+"raw":4570
 },
 "tier":null,
 "seen":{
@@ -21909,12 +22025,12 @@
 "slug":null
 },
 {
-"name":"Billie Jean",
+"name":"I Want To Know What Love Is",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"I Want To Know What Love Is",
+"name":"♫ Pink Floyd",
 "in_tracker":false,
 "slug":null
 }
@@ -21985,7 +22101,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":156625
+"raw":156690
 },
 "tier":{
 "label":"Medium-Strong",
@@ -22046,9 +22162,9 @@
 "slug":"jimmie-vaughan"
 },
 {
-"name":"Tommy Castro",
-"in_tracker":true,
-"slug":"tommy-castro-the-painkillers"
+"name":"Freddie King",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"The Vaughan Brothers",
@@ -22056,12 +22172,12 @@
 "slug":null
 },
 {
-"name":"Freddie King",
+"name":"Albert Collins",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Albert Collins",
+"name":"Johnny Winter",
 "in_tracker":false,
 "slug":null
 }
@@ -22081,7 +22197,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":120916
+"raw":121141
 },
 "tier":null,
 "seen":{
@@ -22158,17 +22274,17 @@
 "slug":null
 },
 {
-"name":"The Amazing Devil",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Rabbitology",
 "in_tracker":true,
 "slug":"rabbitology"
 },
 {
-"name":"The Oh Hellos",
+"name":"The Amazing Devil",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Marah in the Mainsail",
 "in_tracker":false,
 "slug":null
 }
@@ -22184,11 +22300,11 @@
 "genres":[
 "usa",
 "pop",
-"pop rock"
+"seen live x2"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":27471
+"raw":27495
 },
 "tier":null,
 "seen":{
@@ -22270,9 +22386,9 @@
 "slug":null
 },
 {
-"name":"Conner Smith",
-"in_tracker":false,
-"slug":null
+"name":"Brittney Spencer",
+"in_tracker":true,
+"slug":"brittney-spencer"
 }
 ]
 },
@@ -22290,7 +22406,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":219720
+"raw":219832
 },
 "tier":{
 "label":"Medium",
@@ -22351,11 +22467,6 @@
 "slug":"gary-clark-jr"
 },
 {
-"name":"Seasick Steve",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Larkin Poe",
 "in_tracker":true,
 "slug":"larkin-poe"
@@ -22364,6 +22475,11 @@
 "name":"Samantha Fish",
 "in_tracker":true,
 "slug":"samantha-fish"
+},
+{
+"name":"Seasick Steve",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Marcus King",
@@ -22386,7 +22502,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":619449
+"raw":619755
 },
 "tier":null,
 "seen":{
@@ -22458,17 +22574,17 @@
 "slug":null
 },
 {
+"name":"Better Than Ezra",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Tonic",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Semisonic",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Better Than Ezra",
+"name":"EVE 6",
 "in_tracker":false,
 "slug":null
 }
@@ -22641,7 +22757,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":48305
+"raw":48345
 },
 "tier":null,
 "seen":{
@@ -22701,14 +22817,14 @@
 "slug":"james-mcmurtry"
 },
 {
-"name":"Ian Noe",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Hayes Carll",
 "in_tracker":true,
 "slug":"hayes-carll"
+},
+{
+"name":"Ian Noe",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Robert Earl Keen",
@@ -22731,7 +22847,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1024088
+"raw":1025357
 },
 "tier":null,
 "seen":{
@@ -22878,13 +22994,13 @@
 "image_url":"https://i.scdn.co/image/ab676161000051746e0ffd9d2d7057cf37610fc0",
 "banner_url":null,
 "genres":[
-"all",
 "folk",
+"all",
 "bluegrass"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":45150
+"raw":45194
 },
 "tier":{
 "label":"Medium",
@@ -22956,22 +23072,22 @@
 "slug":null
 },
 {
+"name":"The Brothers Comatose",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Greensky Bluegrass",
 "in_tracker":true,
 "slug":"greensky-bluegrass"
 },
 {
+"name":"Caleb Caudle",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"John Hartford",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"The Infamous Stringdusters",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"The Brothers Comatose",
 "in_tracker":false,
 "slug":null
 }
@@ -22991,7 +23107,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":20475
+"raw":20489
 },
 "tier":{
 "label":"Medium",
@@ -23052,6 +23168,11 @@
 "slug":"cedric-burnside"
 },
 {
+"name":"Dr. Feelgood",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Mike Zito",
 "in_tracker":true,
 "slug":"mike-zito"
@@ -23062,14 +23183,9 @@
 "slug":"eddie-9v"
 },
 {
-"name":"Charlie Musselwhite",
+"name":"Peter Green",
 "in_tracker":false,
 "slug":null
-},
-{
-"name":"Altered Five Blues Band",
-"in_tracker":true,
-"slug":"altered-five-blues-band"
 }
 ]
 },
@@ -23081,12 +23197,12 @@
 "image_url":"https://i.scdn.co/image/ab676161000051740ec2dd3eb5d79bdc46629980",
 "banner_url":null,
 "genres":[
-"blues rock",
-"blues"
+"blues",
+"blues rock"
 ],
 "listener":{
 "tranche":"niche",
-"raw":450
+"raw":454
 },
 "tier":null,
 "seen":{
@@ -23153,17 +23269,12 @@
 "slug":null
 },
 {
-"name":"Chris O'Leary",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Taj Mahal & The Phantom Blues Band",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Marc Broussard, Joe Bonamassa",
+"name":"Chris O'Leary",
 "in_tracker":false,
 "slug":null
 },
@@ -23171,6 +23282,11 @@
 "name":"Mike Zito",
 "in_tracker":true,
 "slug":"mike-zito"
+},
+{
+"name":"Supersonic Blues Machine",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -23188,7 +23304,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":195435
+"raw":195485
 },
 "tier":null,
 "seen":{
@@ -23290,7 +23406,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":229216
+"raw":229301
 },
 "tier":{
 "label":"Strong",
@@ -23395,7 +23511,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":950
+"raw":952
 },
 "tier":{
 "label":"Strong",
@@ -23461,7 +23577,7 @@
 "slug":null
 },
 {
-"name":"The Commoners",
+"name":"Taj Mahal & The Phantom Blues Band",
 "in_tracker":false,
 "slug":null
 },
@@ -23471,7 +23587,7 @@
 "slug":null
 },
 {
-"name":"Taj Mahal & The Phantom Blues Band",
+"name":"Eric Steckel",
 "in_tracker":false,
 "slug":null
 }
@@ -23491,7 +23607,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":532075
+"raw":532275
 },
 "tier":{
 "label":"Strong",
@@ -23564,6 +23680,16 @@
 },
 "similar":[
 {
+"name":"Nathaniel Rateliff & the Night Sweats",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"The Record Company",
+"in_tracker":true,
+"slug":"record-company"
+},
+{
 "name":"The Marcus King Band",
 "in_tracker":false,
 "slug":null
@@ -23577,16 +23703,6 @@
 "name":"Fantastic Negrito",
 "in_tracker":true,
 "slug":"fantastic-negrito"
-},
-{
-"name":"Nathaniel Rateliff & the Night Sweats",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Kenny Wayne Shepherd Band",
-"in_tracker":false,
-"slug":null
 }
 ]
 },
@@ -23604,7 +23720,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":66884
+"raw":66917
 },
 "tier":{
 "label":"Medium",
@@ -23680,9 +23796,9 @@
 "slug":null
 },
 {
-"name":"Joe Bonamassa",
-"in_tracker":true,
-"slug":"joe-bonamassa"
+"name":"Steve Morse Band",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -23900,7 +24016,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":1375
+"raw":1376
 },
 "tier":{
 "label":"Medium",
@@ -24001,14 +24117,14 @@
 "slug":null
 },
 {
-"name":"Anni Piper",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Alastair Greene",
 "in_tracker":true,
 "slug":"alastair-greene"
+},
+{
+"name":"Anni Piper",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -24020,13 +24136,13 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174d58f13475be93b37bb63893f",
 "banner_url":null,
 "genres":[
-"bedroom pop",
 "singer-songwriter",
+"bedroom pop",
 "folk"
 ],
 "listener":{
 "tranche":"major",
-"raw":1617615
+"raw":1622976
 },
 "tier":null,
 "seen":{
@@ -24128,7 +24244,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":529059
+"raw":529259
 },
 "tier":{
 "label":"Medium",
@@ -24224,7 +24340,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":707361
+"raw":707612
 },
 "tier":null,
 "seen":{
@@ -24506,7 +24622,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":55941
+"raw":56502
 },
 "tier":null,
 "seen":{
@@ -24573,22 +24689,22 @@
 "slug":null
 },
 {
-"name":"Hudson Freeman",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Wishy",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Rogue Wave",
+"name":"Twen",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"Momma",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Slow Pulp",
 "in_tracker":false,
 "slug":null
 }
@@ -24608,7 +24724,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":17238
+"raw":17243
 },
 "tier":null,
 "seen":{
@@ -24698,7 +24814,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":301395
+"raw":301450
 },
 "tier":{
 "label":"Strong",
@@ -24799,7 +24915,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":473
+"raw":486
 },
 "tier":{
 "label":"Strong",
@@ -24895,7 +25011,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":283863
+"raw":284079
 },
 "tier":null,
 "seen":{
@@ -24985,7 +25101,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":283863
+"raw":284079
 },
 "tier":null,
 "seen":{
@@ -25126,7 +25242,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":99116
+"raw":99158
 },
 "tier":{
 "label":"Strong",
@@ -25214,12 +25330,12 @@
 "slug":null
 },
 {
-"name":"Railroad Earth",
+"name":"Kitchen Dwellers",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Kitchen Dwellers",
+"name":"Railroad Earth",
 "in_tracker":false,
 "slug":null
 }
@@ -25477,11 +25593,14 @@
 "name":"Handmade Moments",
 "slug":"handmade-moments",
 "spotify_id":null,
-"mbid":null,
+"mbid":"9ce5b3bb-918c-4f23-a5cc-118b41394d35",
 "image_url":null,
 "banner_url":null,
 "genres":[],
-"listener":null,
+"listener":{
+"tranche":"emerging",
+"raw":12182
+},
 "tier":null,
 "seen":{
 "count":1,
@@ -25530,14 +25649,40 @@
 "spotify":null,
 "youtube":null,
 "bandcamp":null,
-"lastfm":null,
-"musicbrainz":null,
+"lastfm":"https://www.last.fm/music/Handmade+Moments",
+"musicbrainz":"https://musicbrainz.org/artist/9ce5b3bb-918c-4f23-a5cc-118b41394d35",
 "bandsintown":"https://www.bandsintown.com/Handmade%20Moments",
 "seated":null,
 "qobuz":"https://www.qobuz.com/us-en/interpreter/handmade-moments/download-streaming-albums",
 "setlistfm":"https://www.setlist.fm/search?query=Handmade+Moments"
 },
-"similar":[]
+"similar":[
+{
+"name":"Cicada Rhythm",
+"in_tracker":true,
+"slug":"cicada-rhythm"
+},
+{
+"name":"Mike Clark & the Sugar Sounds",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Anna Moss",
+"in_tracker":true,
+"slug":"anna-moss"
+},
+{
+"name":"Honey Hounds",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Shook Twins",
+"in_tracker":false,
+"slug":null
+}
+]
 },
 "hannah cohen":{
 "name":"Hannah Cohen",
@@ -25547,13 +25692,13 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174f5e31014498cff548e6f5627",
 "banner_url":null,
 "genres":[
-"female vocalists",
 "singer-songwriter",
+"female vocalists",
 "folk"
 ],
 "listener":{
 "tranche":"mid",
-"raw":237848
+"raw":238173
 },
 "tier":null,
 "seen":{
@@ -25624,12 +25769,12 @@
 "slug":null
 },
 {
-"name":"Cassandra Jenkins",
-"in_tracker":false,
-"slug":null
+"name":"Courtney Marie Andrews",
+"in_tracker":true,
+"slug":"courtney-marie-andrews"
 },
 {
-"name":"Helena Deland",
+"name":"Cassandra Jenkins",
 "in_tracker":false,
 "slug":null
 }
@@ -25721,7 +25866,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":148290
+"raw":148336
 },
 "tier":null,
 "seen":{
@@ -25783,14 +25928,14 @@
 },
 "similar":[
 {
-"name":"Ray Wylie Hubbard",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"James McMurtry",
 "in_tracker":true,
 "slug":"james-mcmurtry"
+},
+{
+"name":"Ray Wylie Hubbard",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Robert Earl Keen",
@@ -25803,9 +25948,9 @@
 "slug":null
 },
 {
-"name":"Ryan Bingham",
-"in_tracker":false,
-"slug":null
+"name":"Justin Townes Earle",
+"in_tracker":true,
+"slug":"justin-townes-earle"
 }
 ]
 },
@@ -25874,7 +26019,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":898115
+"raw":900110
 },
 "tier":null,
 "seen":{
@@ -25964,7 +26109,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":71094
+"raw":71145
 },
 "tier":{
 "label":"Strong",
@@ -26039,6 +26184,11 @@
 "slug":null
 },
 {
+"name":"Ghostwoman",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Sunflower Bean",
 "in_tracker":false,
 "slug":null
@@ -26050,11 +26200,6 @@
 },
 {
 "name":"Post Animal",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Black Mountain",
 "in_tracker":false,
 "slug":null
 }
@@ -26146,7 +26291,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":2825
+"raw":2841
 },
 "tier":null,
 "seen":{
@@ -26208,12 +26353,12 @@
 },
 "similar":[
 {
-"name":"Nathaniel Hawthorne",
+"name":"Jane Austen",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Jane Austen",
+"name":"Nathaniel Hawthorne",
 "in_tracker":false,
 "slug":null
 },
@@ -26244,7 +26389,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":1206
+"raw":1210
 },
 "tier":null,
 "seen":{
@@ -26321,12 +26466,12 @@
 "slug":null
 },
 {
-"name":"Stefan Sands",
+"name":"Toine",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Toine",
+"name":"Stefan Sands",
 "in_tracker":false,
 "slug":null
 }
@@ -26346,7 +26491,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":253134
+"raw":253219
 },
 "tier":null,
 "seen":{
@@ -26411,14 +26556,14 @@
 "slug":null
 },
 {
-"name":"Bonny Light Horseman",
+"name":"Phil Cook",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Justin Townes Earle",
-"in_tracker":true,
-"slug":"justin-townes-earle"
+"name":"Bonny Light Horseman",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -26508,7 +26653,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":96786
+"raw":96824
 },
 "tier":{
 "label":"Strong",
@@ -26579,14 +26724,14 @@
 "slug":"little-feat"
 },
 {
-"name":"Bob Weir",
+"name":"Jerry Garcia Band",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Taj Mahal",
-"in_tracker":true,
-"slug":"taj-mahal"
+"name":"Bob Weir",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -26664,7 +26809,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":477304
+"raw":477488
 },
 "tier":{
 "label":"Medium-Strong",
@@ -26760,7 +26905,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":2065
+"raw":2066
 },
 "tier":{
 "label":"Medium",
@@ -26948,7 +27093,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":3501162
+"raw":3505794
 },
 "tier":{
 "label":"Strong",
@@ -27056,7 +27201,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":114642
+"raw":114681
 },
 "tier":{
 "label":"Medium",
@@ -27161,7 +27306,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":32172
+"raw":32183
 },
 "tier":{
 "label":"Medium",
@@ -27241,12 +27386,12 @@
 "slug":null
 },
 {
-"name":"? and the Mysterians",
+"name":"Paul Revere & The Raiders",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Paul Revere & The Raiders",
+"name":"The Sonics",
 "in_tracker":false,
 "slug":null
 }
@@ -27260,13 +27405,13 @@
 "image_url":"https://i.scdn.co/image/ab676161000051747134da6c22b5411a4d3f387c",
 "banner_url":null,
 "genres":[
-"country",
 "alt-country",
+"country",
 "usa"
 ],
 "listener":{
 "tranche":"niche",
-"raw":2570
+"raw":2575
 },
 "tier":null,
 "seen":{
@@ -27326,17 +27471,17 @@
 "slug":null
 },
 {
-"name":"Kristina Murray",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Brit Taylor",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Hannah Juanita",
+"name":"Kristina Murray",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Charlie Marie",
 "in_tracker":false,
 "slug":null
 }
@@ -27350,8 +27495,8 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174f25b70ca8771b62f652b1469",
 "banner_url":null,
 "genres":[
-"jazz",
 "blues",
+"jazz",
 "brazilian"
 ],
 "listener":{
@@ -27411,22 +27556,22 @@
 "slug":null
 },
 {
-"name":"Blues Etílicos",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Floyd Lee",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Billy Branch",
+"name":"Lloyd Spiegel",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Lloyd Spiegel",
+"name":"Manuel Galvin",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"The Bluesbones",
 "in_tracker":false,
 "slug":null
 }
@@ -27506,7 +27651,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":524925
+"raw":525127
 },
 "tier":null,
 "seen":{
@@ -27603,12 +27748,12 @@
 "banner_url":null,
 "genres":[
 "soul",
-"rnb",
+"jazz",
 "indie soul"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":11838
+"raw":11867
 },
 "tier":null,
 "seen":{
@@ -27658,12 +27803,12 @@
 },
 "similar":[
 {
-"name":"The Red Hands",
+"name":"Cory Henry & the Funk Apostles",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Cory Henry & the Funk Apostles",
+"name":"The Red Hands",
 "in_tracker":false,
 "slug":null
 },
@@ -27698,7 +27843,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":11197
+"raw":11205
 },
 "tier":{
 "label":"Lower",
@@ -27841,7 +27986,7 @@
 "genres":[
 "blues",
 "blues rock",
-"blues with mixed vocals"
+"brass"
 ],
 "listener":{
 "tranche":"niche",
@@ -27996,6 +28141,11 @@
 },
 "similar":[
 {
+"name":"Reidar Larsen",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"B.B. & The Blues Shacks",
 "in_tracker":false,
 "slug":null
@@ -28006,17 +28156,12 @@
 "slug":null
 },
 {
-"name":"Reidar Larsen",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Rita Engedalen",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Mojo Blues Band",
+"name":"Kjell Gustavsson",
 "in_tracker":false,
 "slug":null
 }
@@ -28032,7 +28177,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":2758
+"raw":2762
 },
 "tier":null,
 "seen":{
@@ -28104,12 +28249,12 @@
 "slug":null
 },
 {
-"name":"Marcus Trummer",
+"name":"Eddy Smith & the 507",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Eddy Smith & the 507",
+"name":"Marcus Trummer",
 "in_tracker":false,
 "slug":null
 },
@@ -28236,7 +28381,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1269877
+"raw":1270348
 },
 "tier":{
 "label":"Strong",
@@ -28332,7 +28477,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":26699
+"raw":26757
 },
 "tier":{
 "label":"Strong",
@@ -28428,19 +28573,19 @@
 "slug":"eric-gales"
 },
 {
-"name":"Samantha Fish",
-"in_tracker":true,
-"slug":"samantha-fish"
-},
-{
 "name":"Joanne Shaw Taylor",
 "in_tracker":true,
 "slug":"joanne-shaw-taylor"
 },
 {
-"name":"Buddy Guy",
+"name":"Samantha Fish",
 "in_tracker":true,
-"slug":"buddy-guy"
+"slug":"samantha-fish"
+},
+{
+"name":"Joe Bonamassa",
+"in_tracker":true,
+"slug":"joe-bonamassa"
 }
 ]
 },
@@ -28509,7 +28654,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":5505
+"raw":5508
 },
 "tier":null,
 "seen":{
@@ -28599,7 +28744,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":2424
+"raw":2425
 },
 "tier":null,
 "seen":{
@@ -28701,7 +28846,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":35838
+"raw":35852
 },
 "tier":{
 "label":"Medium",
@@ -28774,22 +28919,22 @@
 "slug":"kelsey-waldon"
 },
 {
-"name":"Nikki Lane",
-"in_tracker":true,
-"slug":"nikki-lane"
-},
-{
 "name":"Margo Price",
 "in_tracker":true,
 "slug":"margo-price"
 },
 {
-"name":"Gabe Lee",
+"name":"Nikki Lane",
+"in_tracker":true,
+"slug":"nikki-lane"
+},
+{
+"name":"Brandy Clark",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Brandy Clark",
+"name":"Kaitlin Butts",
 "in_tracker":false,
 "slug":null
 }
@@ -28860,7 +29005,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":21976
+"raw":21986
 },
 "tier":{
 "label":"Strong",
@@ -28948,7 +29093,7 @@
 "slug":"jake-xerxes-fussell"
 },
 {
-"name":"Old Crow Medicine Show",
+"name":"Roscoe Holcomb",
 "in_tracker":false,
 "slug":null
 }
@@ -28968,7 +29113,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":97025
+"raw":97229
 },
 "tier":{
 "label":"Strong",
@@ -29084,7 +29229,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":142323
+"raw":142413
 },
 "tier":{
 "label":"Medium",
@@ -29154,12 +29299,12 @@
 "slug":"james-hunter-six"
 },
 {
-"name":"Charles Bradley",
+"name":"Nick Waterhouse",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Nick Waterhouse",
+"name":"Charles Bradley",
 "in_tracker":false,
 "slug":null
 },
@@ -29291,7 +29436,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":48286
+"raw":48304
 },
 "tier":null,
 "seen":{
@@ -29381,7 +29526,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":30323
+"raw":30334
 },
 "tier":{
 "label":"Medium",
@@ -29442,6 +29587,11 @@
 "slug":null
 },
 {
+"name":"Tyler Bryant & The Shakedown",
+"in_tracker":true,
+"slug":"tyler-bryant-the-shakedown"
+},
+{
 "name":"The Cold Stares",
 "in_tracker":true,
 "slug":"cold-stares"
@@ -29450,11 +29600,6 @@
 "name":"The Dead Daisies",
 "in_tracker":false,
 "slug":null
-},
-{
-"name":"Tyler Bryant & The Shakedown",
-"in_tracker":true,
-"slug":"tyler-bryant-the-shakedown"
 },
 {
 "name":"Philip Sayce",
@@ -29569,11 +29714,18 @@
 "name":"Jason Isbell and the 400 Unit",
 "slug":"jason-isbell-and-the-400-unit",
 "spotify_id":null,
-"mbid":null,
+"mbid":"857c2983-0a33-466f-8607-28504ba8a6c0",
 "image_url":null,
 "banner_url":null,
-"genres":[],
-"listener":null,
+"genres":[
+"alt-country",
+"americana",
+"southern rock"
+],
+"listener":{
+"tranche":"popular",
+"raw":297003
+},
 "tier":{
 "label":"Strong",
 "rank":4
@@ -29613,14 +29765,40 @@
 "spotify":null,
 "youtube":null,
 "bandcamp":null,
-"lastfm":null,
-"musicbrainz":null,
+"lastfm":"https://www.last.fm/music/Jason+Isbell+and+the+400+Unit",
+"musicbrainz":"https://musicbrainz.org/artist/857c2983-0a33-466f-8607-28504ba8a6c0",
 "bandsintown":"https://www.bandsintown.com/Jason%20Isbell%20and%20the%20400%20Unit",
 "seated":null,
 "qobuz":"https://www.qobuz.com/us-en/interpreter/jason-isbell-and-the-400-unit/download-streaming-albums",
 "setlistfm":"https://www.setlist.fm/search?query=Jason+Isbell+and+the+400+Unit"
 },
-"similar":[]
+"similar":[
+{
+"name":"Jason Isbell",
+"in_tracker":true,
+"slug":"jason-isbell"
+},
+{
+"name":"Drive-By Truckers",
+"in_tracker":true,
+"slug":"drive-by-truckers"
+},
+{
+"name":"Amanda Shires",
+"in_tracker":true,
+"slug":"amanda-shires"
+},
+{
+"name":"Justin Townes Earle",
+"in_tracker":true,
+"slug":"justin-townes-earle"
+},
+{
+"name":"John Moreland",
+"in_tracker":false,
+"slug":null
+}
+]
 },
 "jason rigenberg":{
 "name":"Jason Rigenberg",
@@ -29687,7 +29865,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":5748
+"raw":5758
 },
 "tier":{
 "label":"Strong",
@@ -29777,7 +29955,7 @@
 "slug":"zach-person"
 },
 {
-"name":"Fortune Child",
+"name":"Sari Schorr",
 "in_tracker":false,
 "slug":null
 }
@@ -29879,7 +30057,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":357
+"raw":359
 },
 "tier":null,
 "seen":{
@@ -29961,7 +30139,7 @@
 "slug":null
 },
 {
-"name":"Hebron Shane",
+"name":"Jay Stacks Beats",
 "in_tracker":false,
 "slug":null
 }
@@ -29977,11 +30155,11 @@
 "genres":[
 "jazz",
 "folk",
-"bluegrass"
+"blues"
 ],
 "listener":{
 "tranche":"niche",
-"raw":3800
+"raw":3803
 },
 "tier":null,
 "seen":{
@@ -30046,12 +30224,12 @@
 "slug":null
 },
 {
-"name":"Jerron Paxton & Dennis Lichtman",
+"name":"Carling & Will",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Carling & Will",
+"name":"Jerron Paxton & Dennis Lichtman",
 "in_tracker":false,
 "slug":null
 }
@@ -30071,7 +30249,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":110037
+"raw":110171
 },
 "tier":{
 "label":"-",
@@ -30132,11 +30310,6 @@
 "slug":"waxahatchee"
 },
 {
-"name":"June McDoom",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Julia Jacklin",
 "in_tracker":false,
 "slug":null
@@ -30148,6 +30321,11 @@
 },
 {
 "name":"Margo Cilker",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"June McDoom",
 "in_tracker":false,
 "slug":null
 }
@@ -30167,7 +30345,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":17623
+"raw":17627
 },
 "tier":{
 "label":"Medium",
@@ -30347,7 +30525,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":329
+"raw":330
 },
 "tier":null,
 "seen":{
@@ -30419,12 +30597,12 @@
 "slug":null
 },
 {
-"name":"Chambers DesLauriers",
+"name":"Harrell \"Young Rell\" Davenport",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Harrell \"Young Rell\" Davenport",
+"name":"Chambers DesLauriers",
 "in_tracker":false,
 "slug":null
 },
@@ -30454,7 +30632,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":43264
+"raw":43279
 },
 "tier":null,
 "seen":{
@@ -30552,7 +30730,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":410
+"raw":411
 },
 "tier":null,
 "seen":{
@@ -30756,7 +30934,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":152939
+"raw":153002
 },
 "tier":{
 "label":"Strong",
@@ -30836,12 +31014,12 @@
 "slug":null
 },
 {
-"name":"Johnny Winter",
-"in_tracker":false,
-"slug":null
+"name":"The Robert Cray Band",
+"in_tracker":true,
+"slug":"robert-cray-band"
 },
 {
-"name":"Duke Robillard",
+"name":"Johnny Winter",
 "in_tracker":false,
 "slug":null
 }
@@ -30861,7 +31039,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":5668
+"raw":5670
 },
 "tier":null,
 "seen":{
@@ -30928,12 +31106,7 @@
 "slug":null
 },
 {
-"name":"Dr. Wu'",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Hadden Sayers",
+"name":"The Beat Daddys",
 "in_tracker":false,
 "slug":null
 },
@@ -30943,7 +31116,12 @@
 "slug":null
 },
 {
-"name":"The Beat Daddys",
+"name":"Dr. Wu'",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Hadden Sayers",
 "in_tracker":false,
 "slug":null
 }
@@ -30959,7 +31137,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":1871
+"raw":1874
 },
 "tier":null,
 "seen":{
@@ -31031,12 +31209,12 @@
 "slug":null
 },
 {
-"name":"Leilani Kilgore",
+"name":"The Fever Dreams",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"The Fever Dreams",
+"name":"Leilani Kilgore",
 "in_tracker":false,
 "slug":null
 },
@@ -31061,7 +31239,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":133073
+"raw":133153
 },
 "tier":{
 "label":"Strong",
@@ -31134,14 +31312,14 @@
 },
 "similar":[
 {
-"name":"North Mississippi Allstars",
-"in_tracker":true,
-"slug":"north-mississippi-allstars"
-},
-{
 "name":"Gov't Mule",
 "in_tracker":true,
 "slug":"gov-t-mule"
+},
+{
+"name":"North Mississippi Allstars",
+"in_tracker":true,
+"slug":"north-mississippi-allstars"
 },
 {
 "name":"The Marcus King Band",
@@ -31149,9 +31327,9 @@
 "slug":null
 },
 {
-"name":"Anders Osborne",
-"in_tracker":true,
-"slug":"anders-osborne"
+"name":"Lukas Nelson & Promise of the Real",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"The Derek Trucks Band",
@@ -31174,7 +31352,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":284942
+"raw":285005
 },
 "tier":null,
 "seen":{
@@ -31327,7 +31505,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":24328
+"raw":24336
 },
 "tier":{
 "label":"Strong",
@@ -31383,9 +31561,9 @@
 },
 "similar":[
 {
-"name":"Bernard Allison",
+"name":"Danielle Nicole",
 "in_tracker":true,
-"slug":"bernard-allison"
+"slug":"danielle-nicole"
 },
 {
 "name":"Ana Popovic",
@@ -31393,19 +31571,19 @@
 "slug":"ana-popovic"
 },
 {
-"name":"Danielle Nicole",
+"name":"Bernard Allison",
 "in_tracker":true,
-"slug":"danielle-nicole"
-},
-{
-"name":"Walter Trout",
-"in_tracker":true,
-"slug":"walter-trout"
+"slug":"bernard-allison"
 },
 {
 "name":"Sue Foley",
 "in_tracker":true,
 "slug":"sue-foley"
+},
+{
+"name":"Walter Trout",
+"in_tracker":true,
+"slug":"walter-trout"
 }
 ]
 },
@@ -31423,7 +31601,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":79315
+"raw":79370
 },
 "tier":{
 "label":"Strong",
@@ -31538,7 +31716,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":13405
+"raw":13430
 },
 "tier":null,
 "seen":{
@@ -31605,11 +31783,6 @@
 "slug":"leah-blevins"
 },
 {
-"name":"Brandy Clark",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Bella White",
 "in_tracker":false,
 "slug":null
@@ -31623,6 +31796,11 @@
 "name":"Margo Price",
 "in_tracker":true,
 "slug":"margo-price"
+},
+{
+"name":"Miranda Lambert",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -31640,7 +31818,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":492913
+"raw":493053
 },
 "tier":{
 "label":"Strong",
@@ -31705,14 +31883,14 @@
 },
 "similar":[
 {
-"name":"Beth Hart & Joe Bonamassa",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Joanne Shaw Taylor",
 "in_tracker":true,
 "slug":"joanne-shaw-taylor"
+},
+{
+"name":"Beth Hart & Joe Bonamassa",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Kenny Wayne Shepherd Band",
@@ -31862,7 +32040,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":143160
+"raw":143185
 },
 "tier":null,
 "seen":{
@@ -31922,11 +32100,6 @@
 "slug":"josh-ritter"
 },
 {
-"name":"American Aquarium",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Richmond Fontaine",
 "in_tracker":false,
 "slug":null
@@ -31935,6 +32108,11 @@
 "name":"Hiss Golden Messenger",
 "in_tracker":true,
 "slug":"hiss-golden-messenger"
+},
+{
+"name":"Watchhouse",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -31952,7 +32130,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":733976
+"raw":734150
 },
 "tier":null,
 "seen":{
@@ -32019,12 +32197,12 @@
 "slug":"steve-vai"
 },
 {
-"name":"Vinnie Moore",
+"name":"Andy Timmons",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Andy Timmons",
+"name":"Vinnie Moore",
 "in_tracker":false,
 "slug":null
 },
@@ -32054,7 +32232,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":11360
+"raw":11362
 },
 "tier":{
 "label":"Medium",
@@ -32201,7 +32379,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":400550
+"raw":400624
 },
 "tier":null,
 "seen":{
@@ -32273,17 +32451,17 @@
 "slug":"steve-earle"
 },
 {
-"name":"Steve Earle & The Dukes",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Rodney Crowell",
 "in_tracker":true,
 "slug":"rodney-crowell"
 },
 {
-"name":"Jackson Browne",
+"name":"Steve Earle & The Dukes",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Rosanne Cash",
 "in_tracker":false,
 "slug":null
 }
@@ -32603,7 +32781,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":9876
+"raw":9884
 },
 "tier":{
 "label":"Medium-Strong",
@@ -32681,12 +32859,12 @@
 "slug":null
 },
 {
-"name":"Johnny B. Moore",
+"name":"Billy Branch",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Billy Branch",
+"name":"Johnny B. Moore",
 "in_tracker":false,
 "slug":null
 },
@@ -32711,7 +32889,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":30712
+"raw":30753
 },
 "tier":null,
 "seen":{
@@ -32771,12 +32949,12 @@
 "slug":null
 },
 {
-"name":"Charley Crockett",
+"name":"Arlo McKinley",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Pony Bradshaw",
+"name":"Charley Crockett",
 "in_tracker":false,
 "slug":null
 },
@@ -32954,7 +33132,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":510608
+"raw":511068
 },
 "tier":{
 "label":"Strong",
@@ -33078,7 +33256,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":7218
+"raw":7228
 },
 "tier":null,
 "seen":{
@@ -33155,7 +33333,7 @@
 "slug":null
 },
 {
-"name":"Amos Lee",
+"name":"Laura Nyro",
 "in_tracker":false,
 "slug":null
 },
@@ -33180,7 +33358,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":9248
+"raw":9265
 },
 "tier":null,
 "seen":{
@@ -33278,7 +33456,7 @@
 "genres":[
 "fingerpicking",
 "folk",
-"indie folk"
+"uk"
 ],
 "listener":{
 "tranche":"niche",
@@ -33348,17 +33526,17 @@
 "slug":null
 },
 {
-"name":"Bella Hardy",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Jennifer Reid",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Broken Chanter",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Emmylou Harris & Rodney Crowell",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Martin Carthy",
 "in_tracker":false,
 "slug":null
 }
@@ -33480,7 +33658,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":11098
+"raw":11109
 },
 "tier":{
 "label":"Medium",
@@ -33621,8 +33799,8 @@
 "image_url":"https://i.scdn.co/image/ab676161000051744f1adb7554c8e920b1713b8e",
 "banner_url":null,
 "genres":[
-"gramusels bluesrock",
-"gramusels soul"
+"gramusels soul",
+"gramusels bluesrock"
 ],
 "listener":{
 "tranche":"niche",
@@ -33687,17 +33865,17 @@
 "slug":null
 },
 {
-"name":"Jimmy Regal and the Royals",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"The Lucky Strokes, Eddie Roberts & Shelby Kemp",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Sean Ardoin & Kreole Rock and Soul",
+"name":"The Dig 3",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"James Booker & Tips Record Club",
 "in_tracker":false,
 "slug":null
 },
@@ -33720,7 +33898,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":14026
+"raw":14050
 },
 "tier":null,
 "seen":{
@@ -33775,12 +33953,12 @@
 "slug":null
 },
 {
-"name":"Casper Allen",
+"name":"Profane Sass",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Profane Sass",
+"name":"Casper Allen",
 "in_tracker":false,
 "slug":null
 },
@@ -33810,7 +33988,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":635953
+"raw":636033
 },
 "tier":{
 "label":"Medium",
@@ -34002,12 +34180,12 @@
 "image_url":"https://i.scdn.co/image/ab676161000051740d376c99c2043c06b1964a5e",
 "banner_url":null,
 "genres":[
-"blues rock",
-"blues"
+"blues",
+"blues rock"
 ],
 "listener":{
 "tranche":"niche",
-"raw":1709
+"raw":1717
 },
 "tier":null,
 "seen":{
@@ -34062,17 +34240,17 @@
 "slug":null
 },
 {
-"name":"Toronzo Cannon",
-"in_tracker":true,
-"slug":"toronzo-cannon"
-},
-{
 "name":"Mick Clarke",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"The Bluesbones",
+"name":"Toronzo Cannon",
+"in_tracker":true,
+"slug":"toronzo-cannon"
+},
+{
+"name":"Sari Schorr",
 "in_tracker":false,
 "slug":null
 },
@@ -34097,7 +34275,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":269185
+"raw":269465
 },
 "tier":{
 "label":"Medium",
@@ -34158,14 +34336,14 @@
 "slug":null
 },
 {
-"name":"Sara Bareilles",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Allison Russell",
 "in_tracker":true,
 "slug":"allison-russell"
+},
+{
+"name":"Sara Bareilles",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Ingrid Michaelson",
@@ -34244,7 +34422,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":34661
+"raw":34677
 },
 "tier":{
 "label":"Strong",
@@ -34330,12 +34508,12 @@
 },
 "similar":[
 {
-"name":"Prince",
+"name":"Prince, The New Power Generation",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Prince, The New Power Generation",
+"name":"Prince",
 "in_tracker":false,
 "slug":null
 },
@@ -34350,7 +34528,7 @@
 "slug":null
 },
 {
-"name":"Macy Gray",
+"name":"Me'Shell Ndegéocello",
 "in_tracker":false,
 "slug":null
 }
@@ -34370,7 +34548,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":33367
+"raw":33388
 },
 "tier":null,
 "seen":{
@@ -34527,7 +34705,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":1775
+"raw":1777
 },
 "tier":null,
 "seen":{
@@ -34587,12 +34765,12 @@
 "slug":null
 },
 {
-"name":"Don Friedman",
+"name":"Far Beyond Frail",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Far Beyond Frail",
+"name":"Don Friedman",
 "in_tracker":false,
 "slug":null
 },
@@ -34668,7 +34846,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":40333
+"raw":40367
 },
 "tier":{
 "label":"Medium",
@@ -34727,14 +34905,14 @@
 },
 "similar":[
 {
-"name":"Rhiannon Giddens",
-"in_tracker":true,
-"slug":"rhiannon-giddens"
-},
-{
 "name":"Crooked Still",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Rhiannon Giddens",
+"in_tracker":true,
+"slug":"rhiannon-giddens"
 },
 {
 "name":"Parker Millsap",
@@ -34747,9 +34925,9 @@
 "slug":null
 },
 {
-"name":"Mary Gauthier",
-"in_tracker":false,
-"slug":null
+"name":"Allison Russell",
+"in_tracker":true,
+"slug":"allison-russell"
 }
 ]
 },
@@ -34763,11 +34941,11 @@
 "genres":[
 "soul",
 "hip-hop",
-"abstract hip-hop"
+"dubstep"
 ],
 "listener":{
 "tranche":"niche",
-"raw":2408
+"raw":2416
 },
 "tier":null,
 "seen":{
@@ -34817,19 +34995,14 @@
 },
 "similar":[
 {
-"name":"The Womack Sisters",
-"in_tracker":true,
-"slug":"womack-sisters"
-},
-{
 "name":"Black Mike and Kemistry",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Yasiin Bey",
-"in_tracker":false,
-"slug":null
+"name":"The Womack Sisters",
+"in_tracker":true,
+"slug":"womack-sisters"
 },
 {
 "name":"Dinner Party",
@@ -34838,6 +35011,11 @@
 },
 {
 "name":"aquakultre",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Yasiin Bey",
 "in_tracker":false,
 "slug":null
 }
@@ -34920,7 +35098,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":99052
+"raw":99102
 },
 "tier":null,
 "seen":{
@@ -35025,7 +35203,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":45671
+"raw":46541
 },
 "tier":{
 "label":"Medium-Strong",
@@ -35086,12 +35264,7 @@
 "slug":null
 },
 {
-"name":"Parker McCollum",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Dylan Gossett",
+"name":"The Jack Wharff Band",
 "in_tracker":false,
 "slug":null
 },
@@ -35101,7 +35274,12 @@
 "slug":null
 },
 {
-"name":"Gavin Adcock",
+"name":"Parker McCollum",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Dylan Gossett",
 "in_tracker":false,
 "slug":null
 }
@@ -35117,7 +35295,7 @@
 "genres":[
 "blues",
 "female blues vocalists",
-"performed in tilburg"
+"heyhoef backstage"
 ],
 "listener":{
 "tranche":"niche",
@@ -35197,9 +35375,9 @@
 "slug":"toronzo-cannon"
 },
 {
-"name":"Angelique Francis",
-"in_tracker":true,
-"slug":"angelique-francis"
+"name":"Eliza Neals",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -35217,7 +35395,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":39243
+"raw":39257
 },
 "tier":{
 "label":"Strong",
@@ -35306,6 +35484,11 @@
 "slug":null
 },
 {
+"name":"Gretel",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Lande Hekt",
 "in_tracker":false,
 "slug":null
@@ -35316,12 +35499,72 @@
 "slug":null
 },
 {
-"name":"Rilo Kiley",
+"name":"Prima Queen",
+"in_tracker":false,
+"slug":null
+}
+]
+},
+"kate watts":{
+"name":"Kate Watts",
+"slug":"kate-watts",
+"spotify_id":null,
+"mbid":"e1f798ab-eca3-47ec-9b77-a20543587230",
+"image_url":null,
+"banner_url":null,
+"genres":[],
+"listener":{
+"tranche":"niche",
+"raw":158
+},
+"tier":null,
+"seen":{
+"count":0,
+"first":null,
+"recent":null,
+"show_log":[]
+},
+"fast_track":false,
+"affinity":null,
+"purchases":null,
+"badges":{
+"hat":"absent",
+"book":"absent",
+"book_detail":{
+"aps":{
+"in":false,
+"signed":false,
+"page":null
+},
+"rhbs":{
+"in":false,
+"signed":false
+}
+},
+"vip":0,
+"photo":0,
+"photo_album":null
+},
+"latest_release":null,
+"links":{
+"spotify":null,
+"youtube":null,
+"bandcamp":null,
+"lastfm":"https://www.last.fm/music/Kate+Watts",
+"musicbrainz":"https://musicbrainz.org/artist/e1f798ab-eca3-47ec-9b77-a20543587230",
+"bandsintown":"https://www.bandsintown.com/Kate%20Watts",
+"seated":null,
+"qobuz":"https://www.qobuz.com/us-en/interpreter/kate-watts/download-streaming-albums",
+"setlistfm":"https://www.setlist.fm/search?query=Kate+Watts"
+},
+"similar":[
+{
+"name":"Celo DUT",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"TORRES",
+"name":"Carol Passos",
 "in_tracker":false,
 "slug":null
 }
@@ -35494,7 +35737,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":299116
+"raw":299179
 },
 "tier":{
 "label":"Strong",
@@ -35597,9 +35840,9 @@
 "slug":"robert-cray-band"
 },
 {
-"name":"Buddy Guy",
-"in_tracker":true,
-"slug":"buddy-guy"
+"name":"Hans Theessink",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -35666,7 +35909,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":1038
+"raw":1040
 },
 "tier":null,
 "seen":{
@@ -35750,13 +35993,13 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174cc32e27c432329008defa438",
 "banner_url":null,
 "genres":[
-"library",
 "cool jazz",
+"library",
 "exotica"
 ],
 "listener":{
 "tranche":"niche",
-"raw":1224
+"raw":1225
 },
 "tier":null,
 "seen":{
@@ -35858,7 +36101,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":204620
+"raw":204642
 },
 "tier":{
 "label":"-",
@@ -35924,17 +36167,17 @@
 "slug":null
 },
 {
+"name":"Mason Jennings",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"The String Cheese Incident",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Leftover Salmon",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"moe.",
+"name":"Trey Anastasio",
 "in_tracker":false,
 "slug":null
 }
@@ -36076,14 +36319,14 @@
 },
 "similar":[
 {
-"name":"Little Charlie & The Nightcats",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Deanna Bogart",
 "in_tracker":true,
 "slug":"deanna-bogart"
+},
+{
+"name":"Little Charlie & The Nightcats",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Al Basile",
@@ -36281,7 +36524,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":128976
+"raw":128988
 },
 "tier":{
 "label":"Strong",
@@ -36388,12 +36631,12 @@
 "image_url":"https://i.scdn.co/image/ab6761610000517491ea1976605538bbb4074e8d",
 "banner_url":null,
 "genres":[
-"allaboutjazz",
-"jazz"
+"jazz",
+"allaboutjazz"
 ],
 "listener":{
 "tranche":"niche",
-"raw":504
+"raw":505
 },
 "tier":null,
 "seen":{
@@ -36494,7 +36737,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":59
+"raw":60
 },
 "tier":null,
 "seen":{
@@ -36560,11 +36803,11 @@
 "genres":[
 "jazz",
 "new orleans",
-"dixieland"
+"trumpet"
 ],
 "listener":{
 "tranche":"mid",
-"raw":54560
+"raw":54594
 },
 "tier":null,
 "seen":{
@@ -36831,7 +37074,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":20598
+"raw":20601
 },
 "tier":{
 "label":"Medium-Strong",
@@ -36907,7 +37150,7 @@
 "slug":null
 },
 {
-"name":"Gary Primich",
+"name":"Rod Piazza & the Mighty Flyers",
 "in_tracker":false,
 "slug":null
 }
@@ -37023,12 +37266,12 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174c333e981b6c96368702781a3",
 "banner_url":null,
 "genres":[
-"funk_add_to_lidarr_batch_15",
-"blues"
+"blues",
+"funk_add_to_lidarr_batch_15"
 ],
 "listener":{
 "tranche":"niche",
-"raw":3793
+"raw":3796
 },
 "tier":{
 "label":"Medium",
@@ -37108,14 +37351,14 @@
 "slug":null
 },
 {
+"name":"Chris Cain",
+"in_tracker":true,
+"slug":"chris-cain"
+},
+{
 "name":"Curtis Salgado",
 "in_tracker":false,
 "slug":null
-},
-{
-"name":"John Németh",
-"in_tracker":true,
-"slug":"john-nemeth"
 }
 ]
 },
@@ -37321,7 +37564,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":21212
+"raw":21237
 },
 "tier":{
 "label":"Medium",
@@ -37397,9 +37640,9 @@
 "slug":"tommy-castro-the-painkillers"
 },
 {
-"name":"Michael Burks",
-"in_tracker":false,
-"slug":null
+"name":"Tinsley Ellis",
+"in_tracker":true,
+"slug":"tinsley-ellis"
 }
 ]
 },
@@ -37417,7 +37660,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":63633
+"raw":63671
 },
 "tier":null,
 "seen":{
@@ -37489,12 +37732,12 @@
 "slug":null
 },
 {
-"name":"The Loners With Parentheses",
+"name":"Oldstar",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Oldstar",
+"name":"The Loners With Parentheses",
 "in_tracker":false,
 "slug":null
 },
@@ -37624,7 +37867,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":5944
+"raw":5945
 },
 "tier":null,
 "seen":{
@@ -37917,7 +38160,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":479523
+"raw":479910
 },
 "tier":{
 "label":"Medium",
@@ -38022,7 +38265,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":177163
+"raw":177243
 },
 "tier":null,
 "seen":{
@@ -38072,11 +38315,6 @@
 },
 "similar":[
 {
-"name":"Angela Winbush",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Ledisi",
 "in_tracker":false,
 "slug":null
@@ -38087,12 +38325,17 @@
 "slug":null
 },
 {
-"name":"Phyllis Hyman",
+"name":"Angela Winbush",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"Dwele",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Phyllis Hyman",
 "in_tracker":false,
 "slug":null
 }
@@ -38112,7 +38355,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":14299
+"raw":14307
 },
 "tier":null,
 "seen":{
@@ -38177,12 +38420,12 @@
 "slug":null
 },
 {
-"name":"Craig Erickson",
+"name":"Buddaheads",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Buddaheads",
+"name":"Craig Erickson",
 "in_tracker":false,
 "slug":null
 }
@@ -38202,7 +38445,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":441197
+"raw":441304
 },
 "tier":{
 "label":"Strong",
@@ -38309,7 +38552,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":117152
+"raw":117196
 },
 "tier":{
 "label":"Strong",
@@ -38509,7 +38752,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":863
+"raw":865
 },
 "tier":{
 "label":"-",
@@ -38585,9 +38828,9 @@
 "slug":null
 },
 {
-"name":"Marty Stuart and His Fabulous Superlatives",
+"name":"Luther Dickinson",
 "in_tracker":true,
-"slug":"marty-stuart-and-his-fabulous-superlatives"
+"slug":"luther-dickinson"
 }
 ]
 },
@@ -38662,7 +38905,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":12573
+"raw":12579
 },
 "tier":{
 "label":"Medium-Strong",
@@ -38728,9 +38971,9 @@
 "slug":"joanne-shaw-taylor"
 },
 {
-"name":"Gina Coleman",
-"in_tracker":false,
-"slug":null
+"name":"North Mississippi Allstars",
+"in_tracker":true,
+"slug":"north-mississippi-allstars"
 },
 {
 "name":"Charlie Musselwhite",
@@ -38738,9 +38981,9 @@
 "slug":null
 },
 {
-"name":"North Mississippi Allstars",
-"in_tracker":true,
-"slug":"north-mississippi-allstars"
+"name":"Gina Coleman",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -38758,7 +39001,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":6305
+"raw":6306
 },
 "tier":{
 "label":"Medium",
@@ -38939,7 +39182,7 @@
 "slug":"vanessa-collier"
 },
 {
-"name":"Charles Tiner",
+"name":"Bob Corritore",
 "in_tracker":false,
 "slug":null
 },
@@ -38954,7 +39197,7 @@
 "slug":null
 },
 {
-"name":"Debra Power",
+"name":"Charles Tiner",
 "in_tracker":false,
 "slug":null
 }
@@ -39066,7 +39309,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":13473
+"raw":13484
 },
 "tier":null,
 "seen":{
@@ -39116,29 +39359,29 @@
 },
 "similar":[
 {
-"name":"Danny Bryant",
+"name":"Supersonic Blues Machine",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Kenny Wayne Shepherd Band",
+"name":"Eric Steckel",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"King King",
+"name":"Alastair Greene",
 "in_tracker":true,
-"slug":"king-king"
+"slug":"alastair-greene"
 },
 {
-"name":"Aynsley Lister",
-"in_tracker":true,
-"slug":"aynsley-lister"
+"name":"These Wicked Rivers",
+"in_tracker":false,
+"slug":null
 },
 {
-"name":"Walter Trout",
-"in_tracker":true,
-"slug":"walter-trout"
+"name":"Stevie Nimmo",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -39525,7 +39768,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":44372
+"raw":44394
 },
 "tier":{
 "label":"Medium",
@@ -39584,6 +39827,11 @@
 },
 "similar":[
 {
+"name":"Our Native Daughters",
+"in_tracker":true,
+"slug":"our-native-daughters"
+},
+{
 "name":"Rhiannon Giddens",
 "in_tracker":true,
 "slug":"rhiannon-giddens"
@@ -39592,11 +39840,6 @@
 "name":"Mélissa Laveaux",
 "in_tracker":false,
 "slug":null
-},
-{
-"name":"Our Native Daughters",
-"in_tracker":true,
-"slug":"our-native-daughters"
 },
 {
 "name":"Carolina Chocolate Drops",
@@ -39618,13 +39861,13 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174acd94e9d4d244c871b2a9c71",
 "banner_url":null,
 "genres":[
-"rock soul",
 "male soul vocalists",
+"rock soul",
 "the voice s19"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":47603
+"raw":47794
 },
 "tier":null,
 "seen":{
@@ -39722,7 +39965,7 @@
 "genres":[
 "blues",
 "guitar",
-"blues rock"
+"funk_add_to_lidarr_batch_16"
 ],
 "listener":{
 "tranche":"niche",
@@ -39831,7 +40074,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":17667
+"raw":17670
 },
 "tier":null,
 "seen":{
@@ -39972,7 +40215,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":36650
+"raw":36662
 },
 "tier":{
 "label":"Strong",
@@ -40038,19 +40281,19 @@
 "slug":"amanda-shires"
 },
 {
-"name":"S.G. Goodman",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Kathleen Edwards",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Caroline Spence",
+"name":"S.G. Goodman",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Kelsey Waldon",
 "in_tracker":true,
-"slug":"caroline-spence"
+"slug":"kelsey-waldon"
 }
 ]
 },
@@ -40068,7 +40311,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":36650
+"raw":36662
 },
 "tier":null,
 "seen":{
@@ -40128,19 +40371,19 @@
 "slug":"amanda-shires"
 },
 {
-"name":"S.G. Goodman",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Kathleen Edwards",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Caroline Spence",
+"name":"S.G. Goodman",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Kelsey Waldon",
 "in_tracker":true,
-"slug":"caroline-spence"
+"slug":"kelsey-waldon"
 }
 ]
 },
@@ -40209,7 +40452,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":41966
+"raw":42020
 },
 "tier":null,
 "seen":{
@@ -40264,11 +40507,6 @@
 "slug":null
 },
 {
-"name":"Natalie Merchant",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Brandi Carlile",
 "in_tracker":true,
 "slug":"brandi-carlile"
@@ -40282,6 +40520,11 @@
 "name":"Beth Hart",
 "in_tracker":true,
 "slug":"beth-hart"
+},
+{
+"name":"Melissa Etheridge",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -40346,11 +40589,11 @@
 "genres":[
 "folk",
 "americana",
-"country"
+"alt-country"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":27499
+"raw":27526
 },
 "tier":null,
 "seen":{
@@ -40435,17 +40678,17 @@
 "slug":"billy-strings"
 },
 {
-"name":"Tony Rice",
+"name":"Alison Krauss & Union Station",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Molly Tuttle",
-"in_tracker":true,
-"slug":"molly-tuttle"
+"name":"Sarah Jarosz",
+"in_tracker":false,
+"slug":null
 },
 {
-"name":"Steep Canyon Rangers",
+"name":"Tony Rice",
 "in_tracker":false,
 "slug":null
 }
@@ -40463,7 +40706,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":140
+"raw":141
 },
 "tier":null,
 "seen":{
@@ -40519,12 +40762,12 @@
 },
 "similar":[
 {
-"name":"Andy Lindquist",
+"name":"Monster Mike Welch",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Monster Mike Welch",
+"name":"Andy Lindquist",
 "in_tracker":false,
 "slug":null
 },
@@ -40539,9 +40782,9 @@
 "slug":null
 },
 {
-"name":"Curtis Salgado",
-"in_tracker":false,
-"slug":null
+"name":"John Primer",
+"in_tracker":true,
+"slug":"john-primer"
 }
 ]
 },
@@ -40557,7 +40800,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":140
+"raw":141
 },
 "tier":null,
 "seen":{
@@ -40601,12 +40844,12 @@
 },
 "similar":[
 {
-"name":"Andy Lindquist",
+"name":"Monster Mike Welch",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Monster Mike Welch",
+"name":"Andy Lindquist",
 "in_tracker":false,
 "slug":null
 },
@@ -40621,9 +40864,9 @@
 "slug":null
 },
 {
-"name":"Curtis Salgado",
-"in_tracker":false,
-"slug":null
+"name":"John Primer",
+"in_tracker":true,
+"slug":"john-primer"
 }
 ]
 },
@@ -40641,7 +40884,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":331074
+"raw":331202
 },
 "tier":null,
 "seen":{
@@ -40696,12 +40939,12 @@
 "slug":null
 },
 {
-"name":"Lee Aaron",
+"name":"Doro",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Doro",
+"name":"Lee Aaron",
 "in_tracker":false,
 "slug":null
 },
@@ -40778,7 +41021,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":3725
+"raw":3729
 },
 "tier":null,
 "seen":{
@@ -40880,7 +41123,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":854885
+"raw":855435
 },
 "tier":null,
 "seen":{
@@ -40962,7 +41205,7 @@
 "slug":null
 },
 {
-"name":"Luscious Jackson",
+"name":"Kristin Hersh",
 "in_tracker":false,
 "slug":null
 }
@@ -40982,7 +41225,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1244596
+"raw":1245301
 },
 "tier":null,
 "seen":{
@@ -41084,7 +41327,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":153058
+"raw":153094
 },
 "tier":{
 "label":"Strong",
@@ -41228,7 +41471,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":734186
+"raw":734587
 },
 "tier":null,
 "seen":{
@@ -41310,7 +41553,7 @@
 "slug":null
 },
 {
-"name":"The J. Geils Band",
+"name":"Chuck Prophet",
 "in_tracker":false,
 "slug":null
 }
@@ -41330,7 +41573,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":225096
+"raw":225189
 },
 "tier":null,
 "seen":{
@@ -41391,8 +41634,8 @@
 },
 {
 "name":"Drive-By Truckers",
-"in_tracker":false,
-"slug":null
+"in_tracker":true,
+"slug":"drive-by-truckers"
 },
 {
 "name":"American Aquarium",
@@ -41420,7 +41663,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":613502
+"raw":613799
 },
 "tier":{
 "label":"Strong",
@@ -41496,7 +41739,7 @@
 "slug":"patty-griffin"
 },
 {
-"name":"Rosanne Cash",
+"name":"Steve Earle & The Dukes",
 "in_tracker":false,
 "slug":null
 }
@@ -41567,7 +41810,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":421882
+"raw":422053
 },
 "tier":{
 "label":"Strong",
@@ -41642,17 +41885,17 @@
 "slug":null
 },
 {
-"name":"Caroline Rose",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Jenny Lewis",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Samantha Crain",
+"name":"Caroline Rose",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"TORRES",
 "in_tracker":false,
 "slug":null
 }
@@ -41672,7 +41915,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":45643
+"raw":45676
 },
 "tier":null,
 "seen":{
@@ -41777,7 +42020,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1056075
+"raw":1057355
 },
 "tier":{
 "label":"Medium",
@@ -41873,7 +42116,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":25670
+"raw":25716
 },
 "tier":{
 "label":"-",
@@ -41939,12 +42182,12 @@
 "slug":"kelsey-waldon"
 },
 {
-"name":"Charles Wesley Godwin",
+"name":"JD Clayton",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"JD Clayton",
+"name":"Charles Wesley Godwin",
 "in_tracker":false,
 "slug":null
 },
@@ -41969,7 +42212,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":17892
+"raw":17914
 },
 "tier":null,
 "seen":{
@@ -42136,7 +42379,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":258486
+"raw":258560
 },
 "tier":{
 "label":"Strong",
@@ -42219,19 +42462,19 @@
 "slug":null
 },
 {
-"name":"Guy Clark",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Steve Earle",
 "in_tracker":true,
 "slug":"steve-earle"
 },
 {
-"name":"Rodney Crowell",
-"in_tracker":true,
-"slug":"rodney-crowell"
+"name":"Guy Clark",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Robert Earl Keen",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -42347,7 +42590,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":1668
+"raw":1670
 },
 "tier":null,
 "seen":{
@@ -42417,7 +42660,7 @@
 "slug":null
 },
 {
-"name":"Terra Lightfoot",
+"name":"Mo Kenney",
 "in_tracker":false,
 "slug":null
 }
@@ -42437,7 +42680,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":46977
+"raw":47037
 },
 "tier":{
 "label":"Strong",
@@ -42502,12 +42745,12 @@
 },
 "similar":[
 {
-"name":"Ashley Monroe",
+"name":"Michaela Anne",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Michaela Anne",
+"name":"Ashley Monroe",
 "in_tracker":false,
 "slug":null
 },
@@ -42542,7 +42785,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":46977
+"raw":47037
 },
 "tier":null,
 "seen":{
@@ -42592,12 +42835,12 @@
 },
 "similar":[
 {
-"name":"Ashley Monroe",
+"name":"Michaela Anne",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Michaela Anne",
+"name":"Ashley Monroe",
 "in_tracker":false,
 "slug":null
 },
@@ -42632,7 +42875,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":7329
+"raw":7404
 },
 "tier":null,
 "seen":{
@@ -42711,12 +42954,12 @@
 "slug":null
 },
 {
-"name":"Terri Lyne Carrington",
+"name":"James Brandon Lewis",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"James Brandon Lewis",
+"name":"Terri Lyne Carrington",
 "in_tracker":false,
 "slug":null
 }
@@ -42732,7 +42975,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":1855
+"raw":1856
 },
 "tier":null,
 "seen":{
@@ -42834,7 +43077,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":289895
+"raw":289942
 },
 "tier":{
 "label":"Medium",
@@ -42895,14 +43138,14 @@
 "slug":"teskey-brothers"
 },
 {
-"name":"Mike Zito",
-"in_tracker":true,
-"slug":"mike-zito"
-},
-{
 "name":"Joe Bonamassa",
 "in_tracker":true,
 "slug":"joe-bonamassa"
+},
+{
+"name":"Mike Zito",
+"in_tracker":true,
+"slug":"mike-zito"
 },
 {
 "name":"Anderson East",
@@ -42910,9 +43153,9 @@
 "slug":null
 },
 {
-"name":"Warren Haynes",
+"name":"Tony Joe White",
 "in_tracker":true,
-"slug":"warren-haynes"
+"slug":"tony-joe-white"
 }
 ]
 },
@@ -43026,13 +43269,13 @@
 "image_url":"https://i.scdn.co/image/ab6761610000517461b1755ae106870fd27b03e0",
 "banner_url":null,
 "genres":[
-"soul",
 "blues",
+"soul",
 "blues rock"
 ],
 "listener":{
 "tranche":"popular",
-"raw":290854
+"raw":291096
 },
 "tier":{
 "label":"Strong",
@@ -43107,6 +43350,11 @@
 "slug":"teskey-brothers"
 },
 {
+"name":"Christone \"Kingfish\" Ingram",
+"in_tracker":true,
+"slug":"christone-kingfish-ingram"
+},
+{
 "name":"Gary Clark Jr.",
 "in_tracker":true,
 "slug":"gary-clark-jr"
@@ -43115,11 +43363,6 @@
 "name":"Tedeschi Trucks Band",
 "in_tracker":true,
 "slug":"tedeschi-trucks-band"
-},
-{
-"name":"Christone \"Kingfish\" Ingram",
-"in_tracker":true,
-"slug":"christone-kingfish-ingram"
 }
 ]
 },
@@ -43137,7 +43380,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":131650
+"raw":131689
 },
 "tier":null,
 "seen":{
@@ -43209,14 +43452,14 @@
 "slug":null
 },
 {
-"name":"Ratboy",
+"name":"Julia Jacklin",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Rowena Wise",
-"in_tracker":false,
-"slug":null
+"name":"Jess Williamson",
+"in_tracker":true,
+"slug":"jess-williamson"
 },
 {
 "name":"Waxahatchee",
@@ -43224,7 +43467,7 @@
 "slug":"waxahatchee"
 },
 {
-"name":"Julia Jacklin",
+"name":"Ratboy",
 "in_tracker":false,
 "slug":null
 }
@@ -43244,7 +43487,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":123776
+"raw":123862
 },
 "tier":{
 "label":"Strong",
@@ -43319,14 +43562,14 @@
 "slug":"molly-tuttle"
 },
 {
-"name":"Tift Merritt",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Kelsey Waldon",
 "in_tracker":true,
 "slug":"kelsey-waldon"
+},
+{
+"name":"Tift Merritt",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Sunny Sweeney",
@@ -43349,7 +43592,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":845357
+"raw":845635
 },
 "tier":{
 "label":"Strong",
@@ -43445,7 +43688,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":92956
+"raw":93010
 },
 "tier":null,
 "seen":{
@@ -43495,14 +43738,19 @@
 },
 "similar":[
 {
+"name":"The Rubinoos",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Phil Seymour",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"The Rubinoos",
-"in_tracker":false,
-"slug":null
+"name":"Nick Lowe",
+"in_tracker":true,
+"slug":"nick-lowe-los-straitjackets"
 },
 {
 "name":"Dwight Twilley Band",
@@ -43513,11 +43761,6 @@
 "name":"Tommy Keene",
 "in_tracker":false,
 "slug":null
-},
-{
-"name":"Nick Lowe",
-"in_tracker":true,
-"slug":"nick-lowe-los-straitjackets"
 }
 ]
 },
@@ -43535,7 +43778,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":95741
+"raw":95748
 },
 "tier":{
 "label":"-",
@@ -43591,6 +43834,11 @@
 },
 "similar":[
 {
+"name":"Jackie Greene",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Ray LaMontagne",
 "in_tracker":false,
 "slug":null
@@ -43602,11 +43850,6 @@
 },
 {
 "name":"Amos Lee",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Jackie Greene",
 "in_tracker":false,
 "slug":null
 },
@@ -43678,11 +43921,11 @@
 "genres":[
 "country",
 "americana",
-"bluegrass"
+"alt-country"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":11028
+"raw":11037
 },
 "tier":null,
 "seen":{
@@ -43732,27 +43975,27 @@
 },
 "similar":[
 {
-"name":"Colvin & Earle",
+"name":"Marty Stuart",
+"in_tracker":true,
+"slug":"marty-stuart"
+},
+{
+"name":"Justin Townes Earle",
+"in_tracker":true,
+"slug":"justin-townes-earle"
+},
+{
+"name":"Vince Gill",
+"in_tracker":true,
+"slug":"vince-gill"
+},
+{
+"name":"Waylon Jennings & Willie Nelson",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Zephaniah OHora",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Jason Eady",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"JP Harris",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Justin Wells",
+"name":"Guy Clark",
 "in_tracker":false,
 "slug":null
 }
@@ -43899,12 +44142,12 @@
 "slug":null
 },
 {
-"name":"Sean Ardoin & Kreole Rock and Soul",
+"name":"Chris BadNews Barnes",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Garnetta Cromwell",
+"name":"Sean Ardoin & Kreole Rock and Soul",
 "in_tracker":false,
 "slug":null
 }
@@ -43920,7 +44163,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":176
+"raw":177
 },
 "tier":null,
 "seen":{
@@ -43997,12 +44240,12 @@
 "slug":null
 },
 {
-"name":"Be4eight",
+"name":"Klasickej postup",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Klasickej postup",
+"name":"Be4eight",
 "in_tracker":false,
 "slug":null
 }
@@ -44022,7 +44265,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":20230
+"raw":20236
 },
 "tier":null,
 "seen":{
@@ -44092,7 +44335,7 @@
 "slug":null
 },
 {
-"name":"Danny Bryant's RedEyeBand",
+"name":"Chris Duarte",
 "in_tracker":false,
 "slug":null
 }
@@ -44108,11 +44351,11 @@
 "genres":[
 "jazz",
 "fusion",
-"jazz fusion"
+"italian"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":21852
+"raw":21898
 },
 "tier":{
 "label":"Strong",
@@ -44340,7 +44583,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":272008
+"raw":272151
 },
 "tier":{
 "label":"Strong",
@@ -44418,11 +44661,6 @@
 "slug":null
 },
 {
-"name":"Natalie Bergman",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Yazmin Lacey",
 "in_tracker":false,
 "slug":null
@@ -44436,6 +44674,11 @@
 "name":"Valerie June",
 "in_tracker":true,
 "slug":"valerie-june"
+},
+{
+"name":"Curtis Harding",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -44840,8 +45083,8 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174cd8a10a07c6936990afeec6a",
 "banner_url":null,
 "genres":[
-"rhythm and blues",
 "blues",
+"rhythm and blues",
 "jump blues"
 ],
 "listener":{
@@ -44913,22 +45156,22 @@
 "slug":null
 },
 {
-"name":"Julia Lee",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Nelson Alexander",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Roy Milton",
+"name":"Julia Lee",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"Little Junior's Blue Flames",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Calvin Boze",
 "in_tracker":false,
 "slug":null
 }
@@ -44948,7 +45191,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":6650
+"raw":6653
 },
 "tier":null,
 "seen":{
@@ -45130,11 +45373,11 @@
 "genres":[
 "harp",
 "indie folk",
-"usa"
+"singer-songwriter"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":43646
+"raw":43685
 },
 "tier":{
 "label":"Strong",
@@ -45214,17 +45457,17 @@
 "slug":null
 },
 {
-"name":"Jonathan Wilson",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Madison Cunningham",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Alela Diane",
+"name":"Jonathan Wilson",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Squirrel Flower",
 "in_tracker":false,
 "slug":null
 }
@@ -45291,11 +45534,11 @@
 "genres":[
 "rock",
 "classic rock",
-"roots rock"
+"usa"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":13413
+"raw":13439
 },
 "tier":{
 "label":"Medium-Strong",
@@ -45371,9 +45614,9 @@
 "slug":null
 },
 {
-"name":"John Hiatt",
-"in_tracker":true,
-"slug":"john-hiatt"
+"name":"Tom Cochrane",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -45442,7 +45685,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":56556
+"raw":56568
 },
 "tier":{
 "label":"Strong",
@@ -45528,9 +45771,9 @@
 "slug":"walter-trout"
 },
 {
-"name":"Supersonic Blues Machine",
-"in_tracker":false,
-"slug":null
+"name":"Joanne Shaw Taylor",
+"in_tracker":true,
+"slug":"joanne-shaw-taylor"
 },
 {
 "name":"Albert Castiglia",
@@ -45538,9 +45781,9 @@
 "slug":"albert-castiglia"
 },
 {
-"name":"Joanne Shaw Taylor",
-"in_tracker":true,
-"slug":"joanne-shaw-taylor"
+"name":"Kenny Wayne Shepherd Band",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"The Rides",
@@ -45559,11 +45802,11 @@
 "genres":[
 "country",
 "black country musicians",
-"american"
+"alt-country"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":14379
+"raw":14396
 },
 "tier":{
 "label":"Strong",
@@ -45622,12 +45865,12 @@
 },
 "similar":[
 {
-"name":"Rissi Palmer",
+"name":"Julie Williams",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Julie Williams",
+"name":"Rissi Palmer",
 "in_tracker":false,
 "slug":null
 },
@@ -45766,22 +46009,22 @@
 "slug":null
 },
 {
-"name":"Appalachian Road Show",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Jeremy Garrett",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"East Nash Grass",
+"name":"Appalachian Road Show",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Big Richard",
+"name":"Bronwyn",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Tray Wellington",
 "in_tracker":false,
 "slug":null
 }
@@ -45801,7 +46044,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":56791
+"raw":56811
 },
 "tier":null,
 "seen":{
@@ -45863,14 +46106,19 @@
 },
 "similar":[
 {
-"name":"Jay Buchanan",
+"name":"Tony Joe White",
+"in_tracker":true,
+"slug":"tony-joe-white"
+},
+{
+"name":"Long John Baldry",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Tony Joe White",
-"in_tracker":true,
-"slug":"tony-joe-white"
+"name":"Jay Buchanan",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Ian Hunter",
@@ -45878,12 +46126,7 @@
 "slug":null
 },
 {
-"name":"Ten Years After",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"The J. Geils Band",
+"name":"Mink DeVille",
 "in_tracker":false,
 "slug":null
 }
@@ -45903,7 +46146,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":3489659
+"raw":3497260
 },
 "tier":null,
 "seen":{
@@ -45993,7 +46236,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":3492013
+"raw":3493958
 },
 "tier":null,
 "seen":{
@@ -46095,7 +46338,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":9849
+"raw":9865
 },
 "tier":{
 "label":"Strong",
@@ -46165,12 +46408,12 @@
 },
 "similar":[
 {
-"name":"Simon Phillips",
+"name":"Vincen García",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Vincen García",
+"name":"Simon Phillips",
 "in_tracker":false,
 "slug":null
 },
@@ -46256,7 +46499,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":143697
+"raw":144265
 },
 "tier":{
 "label":"Lower",
@@ -46361,7 +46604,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":70198
+"raw":70225
 },
 "tier":null,
 "seen":{
@@ -46443,7 +46686,7 @@
 "slug":null
 },
 {
-"name":"Bootsy Collins",
+"name":"Brainstory",
 "in_tracker":false,
 "slug":null
 }
@@ -46463,7 +46706,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":75398
+"raw":75462
 },
 "tier":null,
 "seen":{
@@ -46545,7 +46788,7 @@
 "slug":null
 },
 {
-"name":"Ingrid Andress",
+"name":"Lainey Wilson",
 "in_tracker":false,
 "slug":null
 }
@@ -46610,12 +46853,12 @@
 "image_url":"https://i.scdn.co/image/ab67616d00001e0242d04ec82363005ed7221415",
 "banner_url":null,
 "genres":[
-"blues",
-"lame"
+"lame",
+"blues"
 ],
 "listener":{
 "tranche":"niche",
-"raw":1464
+"raw":1467
 },
 "tier":{
 "label":"Medium-Strong",
@@ -46686,14 +46929,14 @@
 "slug":null
 },
 {
-"name":"Seth Walker",
-"in_tracker":true,
-"slug":"seth-walker"
-},
-{
 "name":"Mississippi MacDonald",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Seth Walker",
+"in_tracker":true,
+"slug":"seth-walker"
 }
 ]
 },
@@ -46711,7 +46954,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":13363
+"raw":13427
 },
 "tier":{
 "label":"Strong",
@@ -46781,19 +47024,14 @@
 },
 "similar":[
 {
-"name":"The Reverend Peyton's Big Damn Band",
-"in_tracker":true,
-"slug":"reverend-peyton-s-big-damn-band"
-},
-{
 "name":"Marisa Anderson",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Valerie June",
+"name":"The Reverend Peyton's Big Damn Band",
 "in_tracker":true,
-"slug":"valerie-june"
+"slug":"reverend-peyton-s-big-damn-band"
 },
 {
 "name":"Charlie Parr",
@@ -46804,6 +47042,11 @@
 "name":"Shemekia Copeland",
 "in_tracker":true,
 "slug":"shemekia-copeland"
+},
+{
+"name":"Richard Thompson",
+"in_tracker":true,
+"slug":"richard-thompson"
 }
 ]
 },
@@ -46821,7 +47064,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":795124
+"raw":795786
 },
 "tier":null,
 "seen":{
@@ -47117,7 +47360,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":3462880
+"raw":3465518
 },
 "tier":null,
 "seen":{
@@ -47219,7 +47462,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":11396
+"raw":11405
 },
 "tier":{
 "label":"Medium",
@@ -47311,11 +47554,11 @@
 "genres":[
 "contemporary classical",
 "musical",
-"orchestral"
+"modern classical"
 ],
 "listener":{
 "tranche":"niche",
-"raw":4779
+"raw":4784
 },
 "tier":null,
 "seen":{
@@ -47464,7 +47707,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":1055
+"raw":1057
 },
 "tier":{
 "label":"Medium-Strong",
@@ -47563,13 +47806,13 @@
 "image_url":"https://i.scdn.co/image/ab676161000051740e77bde7ec875676483b1293",
 "banner_url":null,
 "genres":[
-"blues rock",
 "blues",
-"guitar"
+"blues rock",
+"soul"
 ],
 "listener":{
 "tranche":"niche",
-"raw":4861
+"raw":4864
 },
 "tier":null,
 "seen":{
@@ -47710,7 +47953,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":177509
+"raw":177566
 },
 "tier":{
 "label":"Medium",
@@ -47815,7 +48058,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":18688
+"raw":18700
 },
 "tier":null,
 "seen":{
@@ -47959,7 +48202,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":6272
+"raw":6274
 },
 "tier":{
 "label":"Strong",
@@ -48277,12 +48520,12 @@
 "slug":null
 },
 {
-"name":"Meli Foster-Turner",
+"name":"Makéda Manne",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Makéda Manne",
+"name":"Meli Foster-Turner",
 "in_tracker":false,
 "slug":null
 }
@@ -48302,7 +48545,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":192827
+"raw":192866
 },
 "tier":{
 "label":"Strong",
@@ -48470,13 +48713,13 @@
 "image_url":"https://i.scdn.co/image/ab676161000051748f76c60695ee4236b0fa7632",
 "banner_url":null,
 "genres":[
-"dc",
 "soul",
+"dc",
 "rnb"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":40520
+"raw":40533
 },
 "tier":{
 "label":"Strong",
@@ -48570,14 +48813,14 @@
 "slug":null
 },
 {
-"name":"The Dip",
-"in_tracker":true,
-"slug":"dip"
-},
-{
 "name":"Lake Street Dive",
 "in_tracker":true,
 "slug":"lake-street-dive"
+},
+{
+"name":"The Dip",
+"in_tracker":true,
+"slug":"dip"
 },
 {
 "name":"St. Paul & The Broken Bones",
@@ -48596,11 +48839,11 @@
 "genres":[
 "folk",
 "guitar",
-"tennessee"
+"united states"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":5761
+"raw":5763
 },
 "tier":{
 "label":"Strong",
@@ -48871,12 +49114,12 @@
 "slug":null
 },
 {
-"name":"Mark Hummel",
+"name":"Nico Wayne Toussaint",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Nico Wayne Toussaint",
+"name":"Mark Hummel",
 "in_tracker":false,
 "slug":null
 }
@@ -48896,7 +49139,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":220956
+"raw":221091
 },
 "tier":{
 "label":"Strong",
@@ -49003,7 +49246,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":21637
+"raw":21650
 },
 "tier":null,
 "seen":{
@@ -49079,9 +49322,9 @@
 "slug":"patty-griffin"
 },
 {
-"name":"Birds of Chicago",
+"name":"Amythyst Kiah",
 "in_tracker":true,
-"slug":"birds-of-chicago"
+"slug":"amythyst-kiah"
 }
 ]
 },
@@ -49099,7 +49342,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":3920224
+"raw":3923372
 },
 "tier":{
 "label":"Medium",
@@ -49246,7 +49489,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":374760
+"raw":374851
 },
 "tier":null,
 "seen":{
@@ -49597,13 +49840,13 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174d6d8ee02dfc4ce6d5f0ef587",
 "banner_url":null,
 "genres":[
-"jazz",
 "soul",
+"jazz",
 "blues"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":38376
+"raw":38491
 },
 "tier":null,
 "seen":{
@@ -49673,9 +49916,9 @@
 "slug":null
 },
 {
-"name":"Marcus King",
+"name":"The California Honeydrops",
 "in_tracker":true,
-"slug":"marcus-king"
+"slug":"california-honeydrops"
 }
 ]
 },
@@ -49693,7 +49936,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":34524
+"raw":34532
 },
 "tier":null,
 "seen":{
@@ -49765,6 +50008,11 @@
 "slug":"richard-thompson"
 },
 {
+"name":"Alejandro Escovedo",
+"in_tracker":true,
+"slug":"alejandro-escovedo"
+},
+{
 "name":"Bruce Cockburn",
 "in_tracker":true,
 "slug":"bruce-cockburn"
@@ -49773,11 +50021,6 @@
 "name":"Dave Alvin",
 "in_tracker":true,
 "slug":"dave-alvin"
-},
-{
-"name":"Alejandro Escovedo",
-"in_tracker":true,
-"slug":"alejandro-escovedo"
 }
 ]
 },
@@ -49846,7 +50089,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1844438
+"raw":1845412
 },
 "tier":{
 "label":"Strong",
@@ -49917,12 +50160,12 @@
 "slug":null
 },
 {
-"name":"Marillion",
+"name":"Phil Collins",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Phil Collins",
+"name":"Marillion",
 "in_tracker":false,
 "slug":null
 }
@@ -49942,7 +50185,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":9202
+"raw":9205
 },
 "tier":null,
 "seen":{
@@ -49997,11 +50240,6 @@
 "slug":null
 },
 {
-"name":"Bender & Schillinger",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Burkini Beach",
 "in_tracker":false,
 "slug":null
@@ -50013,6 +50251,11 @@
 },
 {
 "name":"Brokof",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"The Green Apple Sea",
 "in_tracker":false,
 "slug":null
 }
@@ -50134,7 +50377,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":3172327
+"raw":3174299
 },
 "tier":null,
 "seen":{
@@ -50206,17 +50449,17 @@
 "slug":null
 },
 {
-"name":"Passion Pit",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Foster the People",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Ra Ra Riot",
+"name":"Passion Pit",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Arcade Fire",
 "in_tracker":false,
 "slug":null
 }
@@ -50236,7 +50479,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":101571
+"raw":101605
 },
 "tier":{
 "label":"Strong",
@@ -50321,7 +50564,7 @@
 "slug":null
 },
 {
-"name":"The Aggrolites",
+"name":"Dance Hall Crashers",
 "in_tracker":false,
 "slug":null
 }
@@ -50341,7 +50584,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":4503
+"raw":4512
 },
 "tier":null,
 "seen":{
@@ -50529,7 +50772,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":4414183
+"raw":4417318
 },
 "tier":null,
 "seen":{
@@ -50606,12 +50849,12 @@
 "slug":null
 },
 {
-"name":"Frank Black and the Catholics",
+"name":"Dinosaur Jr.",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Dinosaur Jr.",
+"name":"Frank Black and the Catholics",
 "in_tracker":false,
 "slug":null
 }
@@ -50631,7 +50874,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":114771
+"raw":114820
 },
 "tier":{
 "label":"Strong",
@@ -50702,14 +50945,14 @@
 "slug":null
 },
 {
-"name":"Rhiannon Giddens",
-"in_tracker":true,
-"slug":"rhiannon-giddens"
-},
-{
 "name":"C.W. Stoneking",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Rhiannon Giddens",
+"in_tracker":true,
+"slug":"rhiannon-giddens"
 }
 ]
 },
@@ -50774,7 +51017,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":170
+"raw":171
 },
 "tier":null,
 "seen":{
@@ -50836,7 +51079,18 @@
 "qobuz":"https://www.qobuz.com/us-en/interpreter/pops-magellan/download-streaming-albums",
 "setlistfm":"https://www.setlist.fm/search?query=Pops+Magellan"
 },
-"similar":[]
+"similar":[
+{
+"name":"True Loves",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Animal Logic",
+"in_tracker":false,
+"slug":null
+}
+]
 },
 "pretenders":{
 "name":"Pretenders",
@@ -50852,7 +51106,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":784784
+"raw":784990
 },
 "tier":null,
 "seen":{
@@ -50954,7 +51208,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":302071
+"raw":302301
 },
 "tier":null,
 "seen":{
@@ -51024,9 +51278,9 @@
 "slug":"bela-fleck"
 },
 {
-"name":"Sierra Hull",
+"name":"Sam Bush",
 "in_tracker":true,
-"slug":"sierra-hull"
+"slug":"sam-bush"
 }
 ]
 },
@@ -51044,7 +51298,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":438398
+"raw":438885
 },
 "tier":null,
 "seen":{
@@ -51126,9 +51380,9 @@
 "slug":null
 },
 {
-"name":"Lil' Kim",
-"in_tracker":false,
-"slug":null
+"name":"LL Cool J",
+"in_tracker":true,
+"slug":"ll-cool-j"
 }
 ]
 },
@@ -51140,13 +51394,13 @@
 "image_url":"https://i.scdn.co/image/ab6761610000517453e27cb9ccf472050e79061e",
 "banner_url":null,
 "genres":[
-"blues rock",
 "blues",
+"blues rock",
 "guitar"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":11154
+"raw":11173
 },
 "tier":null,
 "seen":{
@@ -51201,22 +51455,22 @@
 "slug":null
 },
 {
+"name":"Laurence Jones",
+"in_tracker":true,
+"slug":"laurence-jones"
+},
+{
+"name":"Supersonic Blues Machine",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Alastair Greene",
 "in_tracker":true,
 "slug":"alastair-greene"
 },
 {
 "name":"Royal Southern Brotherhood",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Ronnie Baker Brooks",
-"in_tracker":true,
-"slug":"ronnie-baker-brooks"
-},
-{
-"name":"Damon Fowler",
 "in_tracker":false,
 "slug":null
 }
@@ -51236,7 +51490,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":105029
+"raw":105445
 },
 "tier":null,
 "seen":{
@@ -51320,13 +51574,13 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174a142f7f1c09000eec00e081a",
 "banner_url":null,
 "genres":[
-"jazz",
 "blues",
+"jazz",
 "vocal jazz"
 ],
 "listener":{
 "tranche":"mid",
-"raw":83103
+"raw":83283
 },
 "tier":{
 "label":"Medium",
@@ -51402,7 +51656,7 @@
 "slug":null
 },
 {
-"name":"Veronica Swift",
+"name":"Catherine Russell",
 "in_tracker":false,
 "slug":null
 }
@@ -51469,11 +51723,11 @@
 "genres":[
 "pop punk",
 "punk",
-"melodic punk"
+"punk rock"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":6601
+"raw":6605
 },
 "tier":null,
 "seen":{
@@ -51557,7 +51811,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1147160
+"raw":1148509
 },
 "tier":null,
 "seen":{
@@ -51647,7 +51901,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":253613
+"raw":253675
 },
 "tier":{
 "label":"Strong",
@@ -51723,7 +51977,7 @@
 "slug":null
 },
 {
-"name":"Hannah Fury",
+"name":"Mishkin Fitzgerald",
 "in_tracker":false,
 "slug":null
 }
@@ -51872,12 +52126,12 @@
 "slug":"india-ramey"
 },
 {
-"name":"Sam Stoane",
+"name":"Sunny Sweeney",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Sunny Sweeney",
+"name":"Sam Stoane",
 "in_tracker":false,
 "slug":null
 }
@@ -51897,7 +52151,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":82960
+"raw":82989
 },
 "tier":{
 "label":"Lower",
@@ -52002,7 +52256,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":123756
+"raw":123836
 },
 "tier":{
 "label":"Medium",
@@ -52068,7 +52322,7 @@
 "slug":null
 },
 {
-"name":"The Stone Foxes",
+"name":"Nathaniel Rateliff & the Night Sweats",
 "in_tracker":false,
 "slug":null
 },
@@ -52078,7 +52332,7 @@
 "slug":"jj-grey-mofro"
 },
 {
-"name":"Nathaniel Rateliff & the Night Sweats",
+"name":"The Stone Foxes",
 "in_tracker":false,
 "slug":null
 }
@@ -52289,7 +52543,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":42896
+"raw":42914
 },
 "tier":null,
 "seen":{
@@ -52344,14 +52598,14 @@
 "slug":null
 },
 {
-"name":"Muireann Bradley",
-"in_tracker":true,
-"slug":"muireann-bradley"
-},
-{
 "name":"Seasick Steve",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Muireann Bradley",
+"in_tracker":true,
+"slug":"muireann-bradley"
 },
 {
 "name":"The Dead South",
@@ -52481,7 +52735,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":246577
+"raw":246821
 },
 "tier":{
 "label":"Strong",
@@ -52557,6 +52811,11 @@
 },
 "similar":[
 {
+"name":"Daniel Lanois",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Allison Russell",
 "in_tracker":true,
 "slug":"allison-russell"
@@ -52575,11 +52834,6 @@
 "name":"Valerie June",
 "in_tracker":true,
 "slug":"valerie-june"
-},
-{
-"name":"Margo Price",
-"in_tracker":true,
-"slug":"margo-price"
 }
 ]
 },
@@ -52648,7 +52902,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":35146
+"raw":35149
 },
 "tier":null,
 "seen":{
@@ -52720,17 +52974,17 @@
 "slug":null
 },
 {
-"name":"Jeremiah Chiu",
+"name":"Greg Foat",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Carlos Niño & Friends",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"Natural Information Society",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Greg Foat",
 "in_tracker":false,
 "slug":null
 }
@@ -52750,7 +53004,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":298507
+"raw":298623
 },
 "tier":null,
 "seen":{
@@ -52942,7 +53196,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":5158
+"raw":5162
 },
 "tier":null,
 "seen":{
@@ -52992,14 +53246,14 @@
 },
 "similar":[
 {
-"name":"Little Charlie & The Nightcats",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Nick Moss Band",
 "in_tracker":true,
 "slug":"nick-moss-band"
+},
+{
+"name":"Little Charlie & The Nightcats",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"The Cash Box Kings",
@@ -53077,13 +53331,13 @@
 "image_url":"https://i.scdn.co/image/ab676161000051745bc127977cd3217bb827f936",
 "banner_url":null,
 "genres":[
-"usa",
 "country",
+"usa",
 "american"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":19827
+"raw":19847
 },
 "tier":null,
 "seen":{
@@ -53143,17 +53397,17 @@
 "slug":null
 },
 {
-"name":"Red Shahan",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"John R. Miller",
 "in_tracker":true,
 "slug":"john-r-miller"
 },
 {
-"name":"Vincent Neil Emerson",
+"name":"Red Shahan",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Chris Acker",
 "in_tracker":false,
 "slug":null
 }
@@ -53173,7 +53427,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":84695
+"raw":84738
 },
 "tier":null,
 "seen":{
@@ -53314,7 +53568,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":363767
+"raw":363927
 },
 "tier":null,
 "seen":{
@@ -53518,7 +53772,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":144837
+"raw":144886
 },
 "tier":{
 "label":"Medium-Strong",
@@ -53589,14 +53843,14 @@
 "slug":"sonny-landreth"
 },
 {
-"name":"Larry Carlton",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Joe Bonamassa",
 "in_tracker":true,
 "slug":"joe-bonamassa"
+},
+{
+"name":"Larry Carlton",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -53608,8 +53862,8 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174632467067949e96def256985",
 "banner_url":null,
 "genres":[
-"female vocalists",
-"blues"
+"blues",
+"female vocalists"
 ],
 "listener":{
 "tranche":"niche",
@@ -53673,14 +53927,14 @@
 "slug":null
 },
 {
-"name":"Gina Coleman",
+"name":"greg nagy",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Kat Riggins",
-"in_tracker":true,
-"slug":"kat-riggins"
+"name":"Gina Coleman",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Saffire, The Uppity Blues Women",
@@ -53703,7 +53957,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":35491
+"raw":35492
 },
 "tier":null,
 "seen":{
@@ -53852,11 +54106,11 @@
 "genres":[
 "blues rock",
 "southern rock",
-"usa"
+"southern blues rock"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":13435
+"raw":13451
 },
 "tier":{
 "label":"Strong",
@@ -53926,24 +54180,24 @@
 "slug":"gov-t-mule"
 },
 {
+"name":"Kenny Wayne Shepherd Band",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Joanne Shaw Taylor",
+"in_tracker":true,
+"slug":"joanne-shaw-taylor"
+},
+{
 "name":"Them Dirty Roses",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Tyler Bryant & The Shakedown",
-"in_tracker":true,
-"slug":"tyler-bryant-the-shakedown"
-},
-{
 "name":"Blackberry Smoke",
 "in_tracker":true,
 "slug":"blackberry-smoke"
-},
-{
-"name":"Kenny Wayne Shepherd Band",
-"in_tracker":false,
-"slug":null
 }
 ]
 },
@@ -53961,7 +54215,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":196973
+"raw":197007
 },
 "tier":{
 "label":"Strong",
@@ -54052,19 +54306,19 @@
 "slug":null
 },
 {
-"name":"Southern Avenue",
-"in_tracker":true,
-"slug":"southern-avenue"
-},
-{
 "name":"JJ Grey & Mofro",
 "in_tracker":true,
 "slug":"jj-grey-mofro"
 },
 {
-"name":"Ruthie Foster",
+"name":"Southern Avenue",
 "in_tracker":true,
-"slug":"ruthie-foster"
+"slug":"southern-avenue"
+},
+{
+"name":"Jonny Lang",
+"in_tracker":true,
+"slug":"jonny-lang"
 }
 ]
 },
@@ -54082,7 +54336,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":264054
+"raw":264267
 },
 "tier":null,
 "seen":{
@@ -54142,17 +54396,17 @@
 "slug":null
 },
 {
-"name":"Johnny Winter",
+"name":"Humble Pie",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Pat Travers",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"Rory Gallagher",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Humble Pie",
 "in_tracker":false,
 "slug":null
 }
@@ -54325,7 +54579,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":639179
+"raw":639408
 },
 "tier":null,
 "seen":{
@@ -54478,7 +54732,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":17570
+"raw":17592
 },
 "tier":null,
 "seen":{
@@ -54568,7 +54822,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":2074988
+"raw":2075913
 },
 "tier":null,
 "seen":{
@@ -54639,12 +54893,12 @@
 "slug":null
 },
 {
-"name":"Mos Def",
+"name":"Black Thought",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Black Thought",
+"name":"Mos Def",
 "in_tracker":false,
 "slug":null
 }
@@ -54664,7 +54918,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":59580
+"raw":59595
 },
 "tier":null,
 "seen":{
@@ -54719,11 +54973,6 @@
 "slug":"doug-macleod"
 },
 {
-"name":"Kelly Joe Phelps",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Maria Muldaur",
 "in_tracker":false,
 "slug":null
@@ -54732,6 +54981,11 @@
 "name":"Eric Bibb",
 "in_tracker":true,
 "slug":"eric-bibb"
+},
+{
+"name":"Kelly Joe Phelps",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"John Hammond",
@@ -54754,7 +55008,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1571437
+"raw":1573037
 },
 "tier":null,
 "seen":{
@@ -54819,12 +55073,12 @@
 "slug":null
 },
 {
-"name":"Andrew Bird",
+"name":"Loudon Wainwright III",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Loudon Wainwright III",
+"name":"Andrew Bird",
 "in_tracker":false,
 "slug":null
 }
@@ -54946,7 +55200,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":44929
+"raw":44954
 },
 "tier":{
 "label":"Strong",
@@ -55057,7 +55311,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":51184
+"raw":51252
 },
 "tier":{
 "label":"Medium",
@@ -55132,24 +55386,24 @@
 "slug":null
 },
 {
-"name":"Joan Shelley",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Courtney Marie Andrews",
 "in_tracker":true,
 "slug":"courtney-marie-andrews"
 },
 {
-"name":"Ted Hawkins",
+"name":"Langhorne Slim",
+"in_tracker":true,
+"slug":"langhorne-slim"
+},
+{
+"name":"Joan Shelley",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Langhorne Slim",
-"in_tracker":true,
-"slug":"langhorne-slim"
+"name":"Frazey Ford",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -55226,11 +55480,11 @@
 "genres":[
 "rare sad girl",
 "singer-songwriter",
-"indie rock"
+"usa"
 ],
 "listener":{
 "tranche":"mid",
-"raw":96939
+"raw":97055
 },
 "tier":null,
 "seen":{
@@ -55353,7 +55607,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":216445
+"raw":216554
 },
 "tier":null,
 "seen":{
@@ -55425,17 +55679,101 @@
 "slug":"jake-xerxes-fussell"
 },
 {
-"name":"Fionn Regan",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Damien Jurado",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Joan Shelley",
+"name":"Fionn Regan",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Laura Veirs",
+"in_tracker":false,
+"slug":null
+}
+]
+},
+"sam burchfield":{
+"name":"Sam Burchfield",
+"slug":"sam-burchfield",
+"spotify_id":null,
+"mbid":"3e62b6e9-b187-436e-9119-3b7461d8c1af",
+"image_url":null,
+"banner_url":null,
+"genres":[
+"folk",
+"americana",
+"singer-songwriter"
+],
+"listener":{
+"tranche":"mid",
+"raw":87939
+},
+"tier":null,
+"seen":{
+"count":0,
+"first":null,
+"recent":null,
+"show_log":[]
+},
+"fast_track":false,
+"affinity":null,
+"purchases":null,
+"badges":{
+"hat":"absent",
+"book":"absent",
+"book_detail":{
+"aps":{
+"in":false,
+"signed":false,
+"page":null
+},
+"rhbs":{
+"in":false,
+"signed":false
+}
+},
+"vip":0,
+"photo":0,
+"photo_album":null
+},
+"latest_release":null,
+"links":{
+"spotify":null,
+"youtube":null,
+"bandcamp":null,
+"lastfm":"https://www.last.fm/music/Sam+Burchfield",
+"musicbrainz":"https://musicbrainz.org/artist/3e62b6e9-b187-436e-9119-3b7461d8c1af",
+"bandsintown":"https://www.bandsintown.com/Sam%20Burchfield",
+"seated":null,
+"qobuz":"https://www.qobuz.com/us-en/interpreter/sam-burchfield/download-streaming-albums",
+"setlistfm":"https://www.setlist.fm/search?query=Sam+Burchfield"
+},
+"similar":[
+{
+"name":"Oliver Hazard",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Caamp",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Sumbuck",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"John Vincent III",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"River Whyless",
 "in_tracker":false,
 "slug":null
 }
@@ -55557,7 +55895,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":69787
+"raw":69826
 },
 "tier":{
 "label":"Strong",
@@ -55671,14 +56009,14 @@
 "slug":"sue-foley"
 },
 {
-"name":"Ally Venable",
-"in_tracker":true,
-"slug":"ally-venable"
-},
-{
 "name":"Susan Tedeschi",
 "in_tracker":true,
 "slug":"susan-tedeschi"
+},
+{
+"name":"Ally Venable",
+"in_tracker":true,
+"slug":"ally-venable"
 },
 {
 "name":"Larkin Poe",
@@ -55695,8 +56033,8 @@
 "image_url":"https://i.scdn.co/image/ab67616d00001e021fa5aa6e02d4c7a9d9f99239",
 "banner_url":null,
 "genres":[
-"blues-rock",
 "3",
+"blues-rock",
 "upcoming album 2022"
 ],
 "listener":{
@@ -55786,14 +56124,14 @@
 "slug":"ana-popovic"
 },
 {
-"name":"Ally Venable Band",
-"in_tracker":true,
-"slug":"ally-venable"
-},
-{
 "name":"The Blues Mystery",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Ally Venable Band",
+"in_tracker":true,
+"slug":"ally-venable"
 }
 ]
 },
@@ -55975,7 +56313,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1788036
+"raw":1788951
 },
 "tier":null,
 "seen":{
@@ -56073,7 +56411,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":12
+"raw":13
 },
 "tier":null,
 "seen":{
@@ -56129,11 +56467,6 @@
 },
 "similar":[
 {
-"name":"Rush",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Joe Satriani",
 "in_tracker":true,
 "slug":"joe-satriani"
@@ -56144,7 +56477,17 @@
 "slug":"steve-vai"
 },
 {
-"name":"Van Halen",
+"name":"Rush",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"David Lee Roth",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Megadeth",
 "in_tracker":false,
 "slug":null
 }
@@ -56291,9 +56634,9 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174b39ce5603a4f510447039d04",
 "banner_url":null,
 "genres":[
-"guitar",
 "harmonies",
-"slide guitar"
+"guitar",
+"ver la luz"
 ],
 "listener":{
 "tranche":"niche",
@@ -56450,7 +56793,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":276138
+"raw":276404
 },
 "tier":null,
 "seen":{
@@ -56532,9 +56875,9 @@
 "slug":"amanda-shires"
 },
 {
-"name":"Ray LaMontagne",
-"in_tracker":false,
-"slug":null
+"name":"The Wailin' Jennys",
+"in_tracker":true,
+"slug":"wailin-jennys"
 }
 ]
 },
@@ -56552,7 +56895,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":15945
+"raw":15957
 },
 "tier":{
 "label":"Strong",
@@ -56651,9 +56994,9 @@
 "slug":"altered-five-blues-band"
 },
 {
-"name":"Tommy Castro",
+"name":"Gov't Mule",
 "in_tracker":true,
-"slug":"tommy-castro-the-painkillers"
+"slug":"gov-t-mule"
 },
 {
 "name":"Tinsley Ellis",
@@ -56661,14 +57004,14 @@
 "slug":"tinsley-ellis"
 },
 {
-"name":"Gov't Mule",
+"name":"Tommy Castro",
 "in_tracker":true,
-"slug":"gov-t-mule"
+"slug":"tommy-castro-the-painkillers"
 },
 {
-"name":"Albert Castiglia",
+"name":"North Mississippi Allstars",
 "in_tracker":true,
-"slug":"albert-castiglia"
+"slug":"north-mississippi-allstars"
 }
 ]
 },
@@ -56733,7 +57076,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":1491
+"raw":1492
 },
 "tier":null,
 "seen":{
@@ -56835,7 +57178,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":503877
+"raw":504125
 },
 "tier":{
 "label":"Strong",
@@ -57150,7 +57493,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":180485
+"raw":180661
 },
 "tier":{
 "label":"Strong",
@@ -57317,7 +57660,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":3980
+"raw":3984
 },
 "tier":{
 "label":"Medium-Strong",
@@ -57393,7 +57736,7 @@
 "slug":null
 },
 {
-"name":"Scott Ellison",
+"name":"The Bluescasters",
 "in_tracker":false,
 "slug":null
 }
@@ -57413,7 +57756,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":72604
+"raw":72651
 },
 "tier":{
 "label":"Strong",
@@ -57511,9 +57854,9 @@
 "slug":"ruthie-foster"
 },
 {
-"name":"Ana Popovic",
+"name":"Danielle Nicole",
 "in_tracker":true,
-"slug":"ana-popovic"
+"slug":"danielle-nicole"
 }
 ]
 },
@@ -57633,7 +57976,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":187392
+"raw":187454
 },
 "tier":{
 "label":"Strong",
@@ -57724,6 +58067,11 @@
 "slug":"justin-townes-earle"
 },
 {
+"name":"Parker Millsap",
+"in_tracker":true,
+"slug":"parker-millsap"
+},
+{
 "name":"Hayes Carll",
 "in_tracker":true,
 "slug":"hayes-carll"
@@ -57732,11 +58080,6 @@
 "name":"The Avett Brothers",
 "in_tracker":true,
 "slug":"avett-brothers"
-},
-{
-"name":"Parker Millsap",
-"in_tracker":true,
-"slug":"parker-millsap"
 },
 {
 "name":"The Secret Sisters",
@@ -57873,7 +58216,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":58762
+"raw":58792
 },
 "tier":{
 "label":"Medium",
@@ -57946,17 +58289,17 @@
 "slug":"molly-tuttle"
 },
 {
-"name":"The Del McCoury Band",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Sarah Jarosz",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"Molly Tuttle & Golden Highway",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"The Del McCoury Band",
 "in_tracker":false,
 "slug":null
 },
@@ -57981,7 +58324,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1112755
+"raw":1114175
 },
 "tier":null,
 "seen":{
@@ -58058,12 +58401,12 @@
 "slug":null
 },
 {
-"name":"Beach Bunny",
+"name":"NewDad",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"NewDad",
+"name":"Beach Bunny",
 "in_tracker":false,
 "slug":null
 }
@@ -58083,7 +58426,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":2847
+"raw":2848
 },
 "tier":null,
 "seen":{
@@ -58169,7 +58512,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":916
+"raw":917
 },
 "tier":null,
 "seen":{
@@ -58236,12 +58579,12 @@
 "slug":null
 },
 {
-"name":"Pasadena",
+"name":"Eli Waltz",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Eli Waltz",
+"name":"Pasadena",
 "in_tracker":false,
 "slug":null
 },
@@ -58271,7 +58614,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":689105
+"raw":689529
 },
 "tier":null,
 "seen":{
@@ -58471,11 +58814,11 @@
 "genres":[
 "funk",
 "soul",
-"usa"
+"band"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":8744
+"raw":8843
 },
 "tier":null,
 "seen":{
@@ -58545,7 +58888,7 @@
 "slug":null
 },
 {
-"name":"Dylan Chambers",
+"name":"Nine Sparks Riots",
 "in_tracker":false,
 "slug":null
 }
@@ -58616,7 +58959,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":48125
+"raw":48166
 },
 "tier":null,
 "seen":{
@@ -58698,7 +59041,7 @@
 "slug":null
 },
 {
-"name":"The Touré-Raichel Collective",
+"name":"Habib Koité",
 "in_tracker":false,
 "slug":null
 }
@@ -58718,7 +59061,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":121995
+"raw":122021
 },
 "tier":{
 "label":"Strong",
@@ -58806,12 +59149,12 @@
 "slug":"samantha-fish"
 },
 {
-"name":"Alvin Lee",
+"name":"Savoy Brown",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Savoy Brown",
+"name":"Alvin Lee",
 "in_tracker":false,
 "slug":null
 }
@@ -58831,7 +59174,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":474782
+"raw":474931
 },
 "tier":null,
 "seen":{
@@ -59007,11 +59350,11 @@
 "genres":[
 "brass",
 "jazz",
-"new orleans"
+"funk"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":25942
+"raw":25952
 },
 "tier":{
 "label":"Medium",
@@ -59096,7 +59439,7 @@
 "slug":null
 },
 {
-"name":"Olympia Brass Band",
+"name":"Stooges Brass Band",
 "in_tracker":false,
 "slug":null
 }
@@ -59116,7 +59459,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":30887
+"raw":30913
 },
 "tier":{
 "label":"Strong",
@@ -59209,14 +59552,14 @@
 "slug":"samantha-fish"
 },
 {
+"name":"Ally Venable",
+"in_tracker":true,
+"slug":"ally-venable"
+},
+{
 "name":"Charlie Musselwhite",
 "in_tracker":false,
 "slug":null
-},
-{
-"name":"Janiva Magness",
-"in_tracker":true,
-"slug":"janiva-magness"
 }
 ]
 },
@@ -59234,7 +59577,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":95229
+"raw":95668
 },
 "tier":{
 "label":"Strong",
@@ -59342,7 +59685,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":1882
+"raw":1884
 },
 "tier":null,
 "seen":{
@@ -59440,11 +59783,11 @@
 "genres":[
 "ska",
 "ska punk",
-"connecticut"
+"punk"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":16070
+"raw":16084
 },
 "tier":null,
 "seen":{
@@ -59511,22 +59854,22 @@
 "slug":null
 },
 {
-"name":"Mustard Plug",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Less Than Jake",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Kill Lincoln",
+"name":"Mustard Plug",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Big D And The Kids Table",
+"name":"Buck-O-Nine",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"The Mighty Mighty Bosstones",
 "in_tracker":false,
 "slug":null
 }
@@ -59546,7 +59889,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":329040
+"raw":329171
 },
 "tier":{
 "label":"-",
@@ -59642,7 +59985,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":329050
+"raw":329166
 },
 "tier":{
 "label":"Medium",
@@ -59718,9 +60061,9 @@
 "slug":null
 },
 {
-"name":"Lake Street Dive",
-"in_tracker":true,
-"slug":"lake-street-dive"
+"name":"Black Pumas",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -59789,7 +60132,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":42470
+"raw":42479
 },
 "tier":null,
 "seen":{
@@ -59856,12 +60199,12 @@
 "slug":null
 },
 {
-"name":"Quaker City Night Hawks",
+"name":"The Parlor Mob",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"The Parlor Mob",
+"name":"Quaker City Night Hawks",
 "in_tracker":false,
 "slug":null
 },
@@ -59938,7 +60281,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":431
+"raw":437
 },
 "tier":null,
 "seen":{
@@ -60015,12 +60358,12 @@
 "slug":null
 },
 {
-"name":"Tyler Childers / OurVinyl",
+"name":"John Hiatt with The Jerry Douglas Band",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"John Hiatt with The Jerry Douglas Band",
+"name":"Tyler Childers / OurVinyl",
 "in_tracker":false,
 "slug":null
 }
@@ -60040,7 +60383,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":3933
+"raw":3934
 },
 "tier":null,
 "seen":{
@@ -60193,7 +60536,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":658369
+"raw":658651
 },
 "tier":null,
 "seen":{
@@ -60448,7 +60791,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1853789
+"raw":1854916
 },
 "tier":null,
 "seen":{
@@ -60530,7 +60873,7 @@
 "slug":null
 },
 {
-"name":"The J. Geils Band",
+"name":"Bad Company",
 "in_tracker":false,
 "slug":null
 }
@@ -60601,7 +60944,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":544873
+"raw":545240
 },
 "tier":{
 "label":"Strong",
@@ -60681,12 +61024,12 @@
 "slug":null
 },
 {
-"name":"G3",
+"name":"Vinnie Moore",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Vinnie Moore",
+"name":"G3",
 "in_tracker":false,
 "slug":null
 }
@@ -60757,7 +61100,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1645568
+"raw":1648392
 },
 "tier":null,
 "seen":{
@@ -60859,7 +61202,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":922
+"raw":924
 },
 "tier":null,
 "seen":{
@@ -61000,7 +61343,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":38405
+"raw":38428
 },
 "tier":{
 "label":"Strong",
@@ -61111,14 +61454,14 @@
 "slug":"carolyn-wonderland"
 },
 {
+"name":"Joanna Connor",
+"in_tracker":true,
+"slug":"joanna-connor"
+},
+{
 "name":"Shemekia Copeland",
 "in_tracker":true,
 "slug":"shemekia-copeland"
-},
-{
-"name":"Ana Popovic",
-"in_tracker":true,
-"slug":"ana-popovic"
 }
 ]
 },
@@ -61136,7 +61479,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":38405
+"raw":38428
 },
 "tier":null,
 "seen":{
@@ -61201,14 +61544,14 @@
 "slug":"carolyn-wonderland"
 },
 {
+"name":"Joanna Connor",
+"in_tracker":true,
+"slug":"joanna-connor"
+},
+{
 "name":"Shemekia Copeland",
 "in_tracker":true,
 "slug":"shemekia-copeland"
-},
-{
-"name":"Ana Popovic",
-"in_tracker":true,
-"slug":"ana-popovic"
 }
 ]
 },
@@ -61286,7 +61629,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1258567
+"raw":1259363
 },
 "tier":null,
 "seen":{
@@ -61353,14 +61696,14 @@
 "slug":null
 },
 {
-"name":"Fastball",
-"in_tracker":true,
-"slug":"fastball"
-},
-{
 "name":"Everclear",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Fastball",
+"in_tracker":true,
+"slug":"fastball"
 },
 {
 "name":"Hootie & The Blowfish",
@@ -61384,11 +61727,11 @@
 "genres":[
 "blues",
 "bluesrock",
-"usa"
+"funk"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":18827
+"raw":18844
 },
 "tier":{
 "label":"Strong",
@@ -61449,24 +61792,24 @@
 "slug":"mike-zito"
 },
 {
-"name":"Danielle Nicole",
-"in_tracker":true,
-"slug":"danielle-nicole"
-},
-{
 "name":"Southern Avenue",
 "in_tracker":true,
 "slug":"southern-avenue"
 },
 {
-"name":"Bernard Allison",
+"name":"Danielle Nicole",
 "in_tracker":true,
-"slug":"bernard-allison"
+"slug":"danielle-nicole"
 },
 {
-"name":"Tommy Castro",
+"name":"Shemekia Copeland",
 "in_tracker":true,
-"slug":"tommy-castro-the-painkillers"
+"slug":"shemekia-copeland"
+},
+{
+"name":"Altered Five Blues Band",
+"in_tracker":true,
+"slug":"altered-five-blues-band"
 }
 ]
 },
@@ -61484,7 +61827,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":51869
+"raw":51892
 },
 "tier":{
 "label":"Medium-Strong",
@@ -61580,7 +61923,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":19378
+"raw":19383
 },
 "tier":null,
 "seen":{
@@ -61645,12 +61988,12 @@
 "slug":null
 },
 {
-"name":"Ben Hon",
+"name":"One11Twenty",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"One11Twenty",
+"name":"Ben Hon",
 "in_tracker":false,
 "slug":null
 }
@@ -61721,7 +62064,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":263100
+"raw":263660
 },
 "tier":null,
 "seen":{
@@ -61874,7 +62217,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1313946
+"raw":1314440
 },
 "tier":{
 "label":"Strong",
@@ -61960,17 +62303,12 @@
 },
 "similar":[
 {
-"name":"Aimee Mann",
-"in_tracker":false,
-"slug":null
-},
-{
-"name":"Heather Nova",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Tanita Tikaram",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Aimee Mann",
 "in_tracker":false,
 "slug":null
 },
@@ -61983,6 +62321,11 @@
 "name":"Shawn Colvin",
 "in_tracker":true,
 "slug":"shawn-colvin"
+},
+{
+"name":"Heather Nova",
+"in_tracker":false,
+"slug":null
 }
 ]
 },
@@ -62000,7 +62343,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":362662
+"raw":362808
 },
 "tier":null,
 "seen":{
@@ -62070,7 +62413,7 @@
 "slug":null
 },
 {
-"name":"Racey",
+"name":"Alvin Stardust",
 "in_tracker":false,
 "slug":null
 }
@@ -62086,11 +62429,11 @@
 "genres":[
 "soul",
 "rock",
-"usa"
+"funk"
 ],
 "listener":{
 "tranche":"niche",
-"raw":232
+"raw":233
 },
 "tier":null,
 "seen":{
@@ -62157,17 +62500,17 @@
 "slug":null
 },
 {
-"name":"Kung Fu",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Clairy Browne & The Bangin' Rackettes",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"MASINO",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"rufus/chaka khan",
 "in_tracker":false,
 "slug":null
 },
@@ -62243,7 +62586,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":98990
+"raw":99010
 },
 "tier":{
 "label":"Strong",
@@ -62350,19 +62693,19 @@
 "slug":null
 },
 {
-"name":"Carolyn Wonderland",
-"in_tracker":true,
-"slug":"carolyn-wonderland"
-},
-{
-"name":"Sonny Landreth",
-"in_tracker":true,
-"slug":"sonny-landreth"
-},
-{
 "name":"Samantha Fish",
 "in_tracker":true,
 "slug":"samantha-fish"
+},
+{
+"name":"Sue Foley",
+"in_tracker":true,
+"slug":"sue-foley"
+},
+{
+"name":"Carolyn Wonderland",
+"in_tracker":true,
+"slug":"carolyn-wonderland"
 }
 ]
 },
@@ -62452,7 +62795,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":98990
+"raw":99010
 },
 "tier":{
 "label":"-",
@@ -62518,19 +62861,19 @@
 "slug":null
 },
 {
-"name":"Carolyn Wonderland",
-"in_tracker":true,
-"slug":"carolyn-wonderland"
-},
-{
-"name":"Sonny Landreth",
-"in_tracker":true,
-"slug":"sonny-landreth"
-},
-{
 "name":"Samantha Fish",
 "in_tracker":true,
 "slug":"samantha-fish"
+},
+{
+"name":"Sue Foley",
+"in_tracker":true,
+"slug":"sue-foley"
+},
+{
+"name":"Carolyn Wonderland",
+"in_tracker":true,
+"slug":"carolyn-wonderland"
 }
 ]
 },
@@ -62546,7 +62889,7 @@
 ],
 "listener":{
 "tranche":"niche",
-"raw":3397
+"raw":3400
 },
 "tier":{
 "label":"Strong",
@@ -62653,7 +62996,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":511761
+"raw":511919
 },
 "tier":{
 "label":"Strong",
@@ -62746,9 +63089,9 @@
 "slug":null
 },
 {
-"name":"John Lee Hooker",
-"in_tracker":false,
-"slug":null
+"name":"John Mayall",
+"in_tracker":true,
+"slug":"john-mayall"
 }
 ]
 },
@@ -62829,17 +63172,17 @@
 "slug":null
 },
 {
-"name":"Pat Metheny / Sonidos Del Arpa / Italian Love Song Passione",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Taj Mahal/Keb' Mo'",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Boney James",
+"name":"Colin Hancock’s Jazz Hounds / Catherine Russell",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Kurt Rosenwinkel / Jean-Paul Brodbeck",
 "in_tracker":false,
 "slug":null
 },
@@ -62860,11 +63203,11 @@
 "genres":[
 "jazz",
 "fusion",
-"jazz fusion"
+"bass"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":41396
+"raw":41421
 },
 "tier":{
 "label":"Lower",
@@ -62929,12 +63272,17 @@
 },
 "similar":[
 {
-"name":"Alain Caron",
+"name":"Wayne Krantz",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Wayne Krantz",
+"name":"Frank Gambale",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Alain Caron",
 "in_tracker":false,
 "slug":null
 },
@@ -62947,11 +63295,6 @@
 "name":"Snarky Puppy",
 "in_tracker":false,
 "slug":null
-},
-{
-"name":"Victor Wooten",
-"in_tracker":true,
-"slug":"victor-wooten"
 }
 ]
 },
@@ -63043,7 +63386,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":254079
+"raw":254177
 },
 "tier":null,
 "seen":{
@@ -63115,12 +63458,12 @@
 "slug":null
 },
 {
-"name":"Beta Radio",
+"name":"Roo Panes",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Roo Panes",
+"name":"Beta Radio",
 "in_tracker":false,
 "slug":null
 },
@@ -63216,12 +63559,12 @@
 "slug":null
 },
 {
-"name":"Chris St. Hilaire",
+"name":"The Magpie Salute",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"The Magpie Salute",
+"name":"Chris St. Hilaire",
 "in_tracker":false,
 "slug":null
 },
@@ -63231,9 +63574,9 @@
 "slug":"cris-jacobs"
 },
 {
-"name":"Quinn Sullivan",
+"name":"Rich Robinson",
 "in_tracker":true,
-"slug":"quinn-sullivan"
+"slug":"rich-robinson"
 }
 ]
 },
@@ -63251,7 +63594,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":11359
+"raw":11377
 },
 "tier":{
 "label":"Medium",
@@ -63410,7 +63753,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":205011
+"raw":205244
 },
 "tier":{
 "label":"Strong",
@@ -63523,7 +63866,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":319688
+"raw":319938
 },
 "tier":{
 "label":"Medium",
@@ -63584,9 +63927,9 @@
 "slug":null
 },
 {
-"name":"Marcus King",
-"in_tracker":true,
-"slug":"marcus-king"
+"name":"Son Little",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Black Pumas",
@@ -63594,14 +63937,14 @@
 "slug":null
 },
 {
-"name":"Son Little",
+"name":"Dojo Cuts",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Dojo Cuts",
-"in_tracker":false,
-"slug":null
+"name":"Marcus King",
+"in_tracker":true,
+"slug":"marcus-king"
 }
 ]
 },
@@ -63670,7 +64013,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1359112
+"raw":1360346
 },
 "tier":null,
 "seen":{
@@ -63760,7 +64103,7 @@
 "slug":null
 },
 {
-"name":"Jonathan Coulton",
+"name":"Moxy Früvous",
 "in_tracker":false,
 "slug":null
 }
@@ -63780,7 +64123,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1359112
+"raw":1360346
 },
 "tier":null,
 "seen":{
@@ -63844,7 +64187,7 @@
 "slug":null
 },
 {
-"name":"Jonathan Coulton",
+"name":"Moxy Früvous",
 "in_tracker":false,
 "slug":null
 }
@@ -63909,12 +64252,12 @@
 "image_url":null,
 "banner_url":null,
 "genres":[
-"usa",
-"country"
+"country",
+"usa"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":15494
+"raw":15501
 },
 "tier":null,
 "seen":{
@@ -64006,11 +64349,11 @@
 "genres":[
 "singer-songwriter",
 "blues",
-"female vocalists"
+"soundtrack"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":36051
+"raw":36069
 },
 "tier":null,
 "seen":{
@@ -64240,7 +64583,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":93108
+"raw":93161
 },
 "tier":{
 "label":"Medium-Strong",
@@ -64316,7 +64659,7 @@
 "slug":null
 },
 {
-"name":"Michael Burks",
+"name":"Henrik Freischlader",
 "in_tracker":false,
 "slug":null
 }
@@ -64517,7 +64860,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":80909
+"raw":80942
 },
 "tier":{
 "label":"-",
@@ -64607,7 +64950,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":7335
+"raw":7338
 },
 "tier":null,
 "seen":{
@@ -64687,14 +65030,14 @@
 "slug":null
 },
 {
-"name":"Toronzo Cannon",
-"in_tracker":true,
-"slug":"toronzo-cannon"
-},
-{
 "name":"Bryce Janey",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Toronzo Cannon",
+"in_tracker":true,
+"slug":"toronzo-cannon"
 }
 ]
 },
@@ -64712,7 +65055,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":207305
+"raw":207382
 },
 "tier":{
 "label":"Strong",
@@ -64782,17 +65125,17 @@
 "slug":null
 },
 {
-"name":"Andy McKee",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Mike Dawes",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Chet Atkins",
+"name":"Andy McKee",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Calum Graham",
 "in_tracker":false,
 "slug":null
 },
@@ -64817,7 +65160,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":10493
+"raw":10506
 },
 "tier":null,
 "seen":{
@@ -64894,12 +65237,12 @@
 "slug":null
 },
 {
-"name":"Levi Turner",
+"name":"Nicholas Jamerson",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Justin Wells",
+"name":"Levi Turner",
 "in_tracker":false,
 "slug":null
 }
@@ -64960,11 +65303,16 @@
 "name":"TopHouse",
 "slug":"tophouse",
 "spotify_id":null,
-"mbid":null,
+"mbid":"accd0785-20a2-4e5a-a85a-3489e3698b15",
 "image_url":null,
 "banner_url":null,
-"genres":[],
-"listener":null,
+"genres":[
+"folk"
+],
+"listener":{
+"tranche":"emerging",
+"raw":34974
+},
 "tier":{
 "label":"-",
 "rank":null
@@ -65004,14 +65352,40 @@
 "spotify":null,
 "youtube":null,
 "bandcamp":null,
-"lastfm":null,
-"musicbrainz":null,
+"lastfm":"https://www.last.fm/music/Tophouse",
+"musicbrainz":"https://musicbrainz.org/artist/accd0785-20a2-4e5a-a85a-3489e3698b15",
 "bandsintown":"https://www.bandsintown.com/TopHouse",
 "seated":null,
 "qobuz":"https://www.qobuz.com/us-en/interpreter/tophouse/download-streaming-albums",
 "setlistfm":"https://www.setlist.fm/search?query=TopHouse"
 },
-"similar":[]
+"similar":[
+{
+"name":"The 502s",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"The Arcadian Wild",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Oliver Hazard",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Raynes",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Drew Holcomb & the Neighbors",
+"in_tracker":false,
+"slug":null
+}
+]
 },
 "tori amos":{
 "name":"Tori Amos",
@@ -65027,7 +65401,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1746065
+"raw":1746788
 },
 "tier":null,
 "seen":{
@@ -65104,12 +65478,12 @@
 "slug":null
 },
 {
-"name":"Aimee Mann",
+"name":"Kate Bush",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Kate Bush",
+"name":"Aimee Mann",
 "in_tracker":false,
 "slug":null
 }
@@ -65129,7 +65503,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":7397
+"raw":7400
 },
 "tier":null,
 "seen":{
@@ -65270,7 +65644,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":2192193
+"raw":2193616
 },
 "tier":{
 "label":"Medium",
@@ -65326,12 +65700,12 @@
 },
 "similar":[
 {
-"name":"Eva Cassidy",
+"name":"Natalie Merchant",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Natalie Merchant",
+"name":"Eva Cassidy",
 "in_tracker":false,
 "slug":null
 },
@@ -65731,11 +66105,6 @@
 "slug":null
 },
 {
-"name":"Soul Rebels Brass Band",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Grassella Oliphant",
 "in_tracker":false,
 "slug":null
@@ -65746,7 +66115,12 @@
 "slug":null
 },
 {
-"name":"Big Sam's Funky Nation",
+"name":"Soul Rebels Brass Band",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Garage a Trois",
 "in_tracker":false,
 "slug":null
 }
@@ -65766,7 +66140,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":17000
+"raw":17035
 },
 "tier":null,
 "seen":{
@@ -65852,11 +66226,11 @@
 "genres":[
 "country",
 "red dirt",
-"country rock"
+"folk"
 ],
 "listener":{
 "tranche":"mid",
-"raw":150391
+"raw":150538
 },
 "tier":null,
 "seen":{
@@ -66042,7 +66416,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":69346
+"raw":69371
 },
 "tier":null,
 "seen":{
@@ -66096,19 +66470,19 @@
 "slug":"cold-stares"
 },
 {
-"name":"Larkin Poe",
-"in_tracker":true,
-"slug":"larkin-poe"
-},
-{
 "name":"Rival Sons",
 "in_tracker":true,
 "slug":"rival-sons"
 },
 {
-"name":"Quaker City Night Hawks",
-"in_tracker":false,
-"slug":null
+"name":"Larkin Poe",
+"in_tracker":true,
+"slug":"larkin-poe"
+},
+{
+"name":"Jared James Nichols",
+"in_tracker":true,
+"slug":"jared-james-nichols"
 }
 ]
 },
@@ -66126,7 +66500,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":66989
+"raw":67005
 },
 "tier":null,
 "seen":{
@@ -66181,22 +66555,22 @@
 "slug":null
 },
 {
+"name":"M. Ward",
+"in_tracker":false,
+"slug":null
+},
+{
 "name":"Dylan LeBlanc",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Ray LaMontagne",
+"name":"The Staves",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Hiss Golden Messenger",
-"in_tracker":true,
-"slug":"hiss-golden-messenger"
-},
-{
-"name":"M. Ward",
+"name":"Ray LaMontagne",
 "in_tracker":false,
 "slug":null
 }
@@ -66216,7 +66590,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":236776
+"raw":236884
 },
 "tier":{
 "label":"Strong",
@@ -66294,12 +66668,12 @@
 },
 "similar":[
 {
-"name":"Hurray For The Riff Raff",
+"name":"S.G. Goodman",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"S.G. Goodman",
+"name":"Hurray For The Riff Raff",
 "in_tracker":false,
 "slug":null
 },
@@ -66334,7 +66708,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":357123
+"raw":357548
 },
 "tier":null,
 "seen":{
@@ -66426,7 +66800,7 @@
 "genres":[
 "jazz",
 "blues",
-"blues rock"
+"saxophone"
 ],
 "listener":{
 "tranche":"niche",
@@ -66592,7 +66966,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":258606
+"raw":259365
 },
 "tier":{
 "label":"Lower",
@@ -66653,22 +67027,22 @@
 "slug":null
 },
 {
-"name":"Mansur Brown",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Alfa Mist",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Terrace Martin",
+"name":"Mansur Brown",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Yoni Mayraz",
+"name":"Robert Glasper",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Terrace Martin",
 "in_tracker":false,
 "slug":null
 }
@@ -66688,7 +67062,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":180571
+"raw":180660
 },
 "tier":null,
 "seen":{
@@ -66790,7 +67164,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":316672
+"raw":316720
 },
 "tier":null,
 "seen":{
@@ -66860,9 +67234,9 @@
 "slug":null
 },
 {
-"name":"Rachael Yamagata",
-"in_tracker":false,
-"slug":null
+"name":"Sarah McLachlan",
+"in_tracker":true,
+"slug":"sarah-mclachlan"
 }
 ]
 },
@@ -66982,7 +67356,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1626076
+"raw":1626745
 },
 "tier":null,
 "seen":{
@@ -67059,7 +67433,7 @@
 "slug":null
 },
 {
-"name":"The Breeders",
+"name":"Ween",
 "in_tracker":false,
 "slug":null
 },
@@ -67083,7 +67457,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":12308
+"raw":12489
 },
 "tier":null,
 "seen":{
@@ -67179,7 +67553,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":140281
+"raw":140331
 },
 "tier":{
 "label":"Strong",
@@ -67275,7 +67649,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":127143
+"raw":127185
 },
 "tier":{
 "label":"Strong",
@@ -67427,11 +67801,11 @@
 "genres":[
 "soul",
 "country",
-"country soul"
+"blues"
 ],
 "listener":{
 "tranche":"mid",
-"raw":81460
+"raw":81516
 },
 "tier":{
 "label":"Strong",
@@ -67511,19 +67885,19 @@
 "slug":null
 },
 {
-"name":"Marcus King",
-"in_tracker":true,
-"slug":"marcus-king"
-},
-{
 "name":"Margo Price",
 "in_tracker":true,
 "slug":"margo-price"
 },
 {
-"name":"Valerie June",
+"name":"Marcus King",
 "in_tracker":true,
-"slug":"valerie-june"
+"slug":"marcus-king"
+},
+{
+"name":"Devon Gilfillian",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"The Teskey Brothers",
@@ -67546,7 +67920,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":121217
+"raw":121242
 },
 "tier":{
 "label":"Medium",
@@ -67612,19 +67986,19 @@
 "slug":null
 },
 {
-"name":"The Allman Brothers Band",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"The Derek Trucks Band",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"North Mississippi Allstars",
+"name":"The Allman Brothers Band",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Tedeschi Trucks Band",
 "in_tracker":true,
-"slug":"north-mississippi-allstars"
+"slug":"tedeschi-trucks-band"
 }
 ]
 },
@@ -67693,7 +68067,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":486494
+"raw":486717
 },
 "tier":{
 "label":"Medium",
@@ -67764,12 +68138,12 @@
 "slug":null
 },
 {
-"name":"Kevin Morby",
+"name":"Jenny Lewis",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Jenny Lewis",
+"name":"Julia Jacklin",
 "in_tracker":false,
 "slug":null
 }
@@ -67783,9 +68157,9 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174547a3a83edf64ba8e98e506c",
 "banner_url":null,
 "genres":[
-"guitar",
 "blues",
-"rhythm and blues"
+"guitar",
+"blues rock"
 ],
 "listener":{
 "tranche":"niche",
@@ -67844,14 +68218,14 @@
 "slug":"ronnie-baker-brooks"
 },
 {
-"name":"Too Slim And The Taildraggers",
+"name":"The Beat Daddys",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Lance Lopez",
-"in_tracker":true,
-"slug":"lance-lopez"
+"name":"Too Slim And The Taildraggers",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Guitar Shorty",
@@ -67859,9 +68233,9 @@
 "slug":null
 },
 {
-"name":"Smokin' Joe Kubek",
-"in_tracker":false,
-"slug":null
+"name":"Lance Lopez",
+"in_tracker":true,
+"slug":"lance-lopez"
 }
 ]
 },
@@ -67925,12 +68299,12 @@
 },
 "similar":[
 {
-"name":"Valley Flower",
+"name":"AJ Lee & Blue Summit",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"AJ Lee & Blue Summit",
+"name":"Valley Flower",
 "in_tracker":false,
 "slug":null
 },
@@ -68016,7 +68390,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1208458
+"raw":1210075
 },
 "tier":null,
 "seen":{
@@ -68157,8 +68531,8 @@
 "image_url":"https://i.scdn.co/image/ab67616100005174df9b33e3eefadef2dc0675fa",
 "banner_url":null,
 "genres":[
-"americana",
 "soul",
+"americana",
 "singer-songwriter"
 ],
 "listener":{
@@ -68375,7 +68749,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":8325
+"raw":8329
 },
 "tier":{
 "label":"Medium",
@@ -68667,7 +69041,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1638596
+"raw":1639565
 },
 "tier":null,
 "seen":{
@@ -68744,14 +69118,14 @@
 "slug":null
 },
 {
-"name":"Kris Kristofferson",
-"in_tracker":true,
-"slug":"kris-kristofferson"
-},
-{
 "name":"Merle Haggard & Willie Nelson",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"Kris Kristofferson",
+"in_tracker":true,
+"slug":"kris-kristofferson"
 }
 ]
 },
@@ -68765,11 +69139,11 @@
 "genres":[
 "soul",
 "rnb",
-"usa"
+"gospel"
 ],
 "listener":{
 "tranche":"emerging",
-"raw":26172
+"raw":26964
 },
 "tier":null,
 "seen":{
@@ -68853,7 +69227,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":201158
+"raw":201226
 },
 "tier":{
 "label":"Strong",
@@ -68937,12 +69311,12 @@
 },
 "similar":[
 {
-"name":"Watchhouse",
+"name":"Mandolin Orange",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Mandolin Orange",
+"name":"Watchhouse",
 "in_tracker":false,
 "slug":null
 },
@@ -69028,7 +69402,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":16147
+"raw":16152
 },
 "tier":null,
 "seen":{
@@ -69112,7 +69486,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":2498749
+"raw":2501140
 },
 "tier":null,
 "seen":{
@@ -69174,12 +69548,12 @@
 },
 "similar":[
 {
-"name":"GZA/Genius",
+"name":"Method Man",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Method Man",
+"name":"GZA/Genius",
 "in_tracker":false,
 "slug":null
 },
@@ -69214,7 +69588,7 @@
 ],
 "listener":{
 "tranche":"emerging",
-"raw":43500
+"raw":43523
 },
 "tier":{
 "label":"Strong",
@@ -69299,12 +69673,12 @@
 "slug":"jake-xerxes-fussell"
 },
 {
-"name":"Nathan Salsburg",
+"name":"Hayden Pedigo",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Hayden Pedigo",
+"name":"Nathan Salsburg",
 "in_tracker":false,
 "slug":null
 }
@@ -69324,7 +69698,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":153836
+"raw":153923
 },
 "tier":null,
 "seen":{
@@ -69395,9 +69769,9 @@
 "slug":null
 },
 {
-"name":"Amanda Shires",
-"in_tracker":true,
-"slug":"amanda-shires"
+"name":"Orville Peck",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Maren Morris",
@@ -69420,7 +69794,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":153836
+"raw":153923
 },
 "tier":null,
 "seen":{
@@ -69491,9 +69865,9 @@
 "slug":null
 },
 {
-"name":"Amanda Shires",
-"in_tracker":true,
-"slug":"amanda-shires"
+"name":"Orville Peck",
+"in_tracker":false,
+"slug":null
 },
 {
 "name":"Maren Morris",
@@ -69516,7 +69890,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":93999
+"raw":94003
 },
 "tier":{
 "label":"Strong",
@@ -69620,7 +69994,7 @@
 "genres":[],
 "listener":{
 "tranche":"niche",
-"raw":60
+"raw":61
 },
 "tier":null,
 "seen":{
@@ -69792,7 +70166,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":1286742
+"raw":1289047
 },
 "tier":null,
 "seen":{
@@ -69884,11 +70258,11 @@
 "genres":[
 "rock",
 "blues",
-"blues-rock"
+"blues rock"
 ],
 "listener":{
 "tranche":"niche",
-"raw":4501
+"raw":4508
 },
 "tier":null,
 "seen":{
@@ -69990,7 +70364,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":82713
+"raw":82795
 },
 "tier":null,
 "seen":{
@@ -70061,7 +70435,7 @@
 "slug":null
 },
 {
-"name":"Andrew Ripp",
+"name":"Jeremy Camp",
 "in_tracker":false,
 "slug":null
 },
@@ -70086,7 +70460,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":219959
+"raw":220072
 },
 "tier":null,
 "seen":{
@@ -70182,7 +70556,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":2586804
+"raw":2595212
 },
 "tier":null,
 "seen":{
@@ -70242,17 +70616,17 @@
 "slug":null
 },
 {
-"name":"Mabel",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Zara Larsson & MNEK",
 "in_tracker":false,
 "slug":null
 },
 {
-"name":"Ava Max",
+"name":"Mabel",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Dua Lipa",
 "in_tracker":false,
 "slug":null
 }
@@ -70266,8 +70640,8 @@
 "image_url":"https://i.scdn.co/image/ab67616d00001e021f21793fbebdbc0646c235ea",
 "banner_url":null,
 "genres":[
-"female voices",
-"alternative"
+"alternative",
+"female voices"
 ],
 "listener":{
 "tranche":"niche",
@@ -70455,7 +70829,7 @@
 ],
 "listener":{
 "tranche":"popular",
-"raw":743772
+"raw":743898
 },
 "tier":null,
 "seen":{
@@ -70530,17 +70904,17 @@
 "slug":null
 },
 {
-"name":"Patrice",
-"in_tracker":false,
-"slug":null
-},
-{
 "name":"Stephen Marley",
 "in_tracker":false,
 "slug":null
 },
 {
 "name":"Julian Marley",
+"in_tracker":false,
+"slug":null
+},
+{
+"name":"Alpha Blondy",
 "in_tracker":false,
 "slug":null
 },
@@ -70565,7 +70939,7 @@
 ],
 "listener":{
 "tranche":"major",
-"raw":2295129
+"raw":2296268
 },
 "tier":null,
 "seen":{
@@ -70637,14 +71011,14 @@
 "slug":null
 },
 {
-"name":"George Thorogood & The Destroyers",
-"in_tracker":true,
-"slug":"george-thorogood-the-destroyers"
-},
-{
 "name":"Ted Nugent",
 "in_tracker":false,
 "slug":null
+},
+{
+"name":"George Thorogood & The Destroyers",
+"in_tracker":true,
+"slug":"george-thorogood-the-destroyers"
 },
 {
 "name":"Blackfoot",
@@ -70667,7 +71041,7 @@
 ],
 "listener":{
 "tranche":"mid",
-"raw":161078
+"raw":161141
 },
 "tier":{
 "label":"Strong",
