@@ -59,6 +59,7 @@ SAMPLE_MAP = {
     "sample-files/show_goals/kind-albums-sample.tsv": "data/show_goals/kind-albums.tsv",
     "sample-files/show_goals/book_signatures-sample.tsv": "data/show_goals/book_signatures.tsv",
     "sample-files/show_goals/hat_signatures-sample.tsv": "data/show_goals/hat_signatures.tsv",
+    "sample-files/show_goals/bring-sample.tsv": "data/show_goals/bring.tsv",
 }
 
 # private seeds: sample -> filename at the PRIVATE repo root
