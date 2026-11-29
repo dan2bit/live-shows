@@ -78,7 +78,7 @@ entry without code changes.
 
 ## Source binding syntax
 
-Three binding types, all string-form for YAML readability. A goal has exactly one
+Four binding types, all string-form for YAML readability. A goal has exactly one
 binding — no merging of multiple sources per goal.
 
 ### `event_log:<name>`
@@ -133,6 +133,27 @@ Matches when the `Artist Interaction` field equals any of the listed values.
 E.g. `interaction:Photo|Both`. This binding demotes Artist Interaction from a
 parallel encoding to storage that goals bind to.
 
+### `plan:<name>`
+
+Resolves to `data/show_goals/<name>.tsv`, a list of things approved for one specific show:
+
+```
+show_date | artist | item_id | notes
+```
+
+`artist` is the act on the bill the badge hangs on, joined to the row with the same bill-key
+rules as the other goals. There is no eligibility: the badge appears only on a show a row
+names. The goal's optional `signatures` field names a signature log carrying `item_id` and
+`show_date`; a plan row is completed when that log has the same item signed on the same night.
+
+The one goal of this kind is `item`, bound to `plan:bring` with
+`signatures: item_signatures`: an unsigned item from the items ledger approved to bring to
+an upcoming show. `python3 tools/items/ledger.py bring --show DATE --approve ITEM` writes the
+row, and `ledger.py check` validates the file.
+
+A `plan:` goal renders row badges only. It contributes nothing to the affinity G-term and is
+not baked into the artist index: a signed item already earns the purchase bonus.
+
 ---
 
 ## Eligibility file (optional per goal)
@@ -173,6 +194,7 @@ Rendered as the row's badge in the show tables (`app.js` `buildBadges`).
 | `event_log` | any signature's `show_date` matches AND attribution maps to the row's artist | `Eligible=Yes` AND row is upcoming AND not completed | otherwise |
 | `column` | column non-empty and not `-` | row is upcoming AND not completed | otherwise |
 | `interaction` | AI field matches any configured value | row is upcoming AND not completed | otherwise |
+| `plan` | a plan row names this show and artist AND its item has a signature dated that night | a plan row names this show and artist AND row is upcoming AND not completed | otherwise |
 
 ### Artist-level (modal / affinity)
 

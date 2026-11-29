@@ -149,9 +149,15 @@ There is no separate list and no flag saying an item is wanted signed.
   prompt: Dan decides each time what to bring, and the choice goes on that
   show's calendar event as a `Bring:` line (`CALENDAR_WORKFLOWS.md`,
   Show-Goals Check, Step D).
+- An item Dan approves for a show is also recorded in
+  `data/show_goals/bring.tsv` with
+  `python3 tools/items/ledger.py bring --show DATE --approve N`. That row is
+  what puts the ITEM badge on the show on the site.
 - When show notes say an item came back signed, find its existing row and
   add the signature row(s) with the signing show's date and venue. Never add
   a second item for it. Then prompt for the photo, which is owed from now.
+  The `bring.tsv` row stays: the signature dated that night is what turns the
+  badge from planned to completed.
 
 ## Step 4 - Preview before committing
 

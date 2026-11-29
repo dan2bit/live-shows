@@ -34,6 +34,7 @@ item_signatures.tsv columns
     python3 tools/items/ledger.py check
     python3 tools/items/ledger.py needs-photo [--signed] [--since DATE] [--kind K] [--markdown]
     python3 tools/items/ledger.py bring [--show DATE | --artist NAME ...]
+    python3 tools/items/ledger.py bring --show DATE --approve 245 [--approve 238]
     python3 tools/items/ledger.py show 73
     python3 tools/items/ledger.py set-photo 73 https://photos.../share/KEY
     python3 tools/items/ledger.py add --artist "Eric Johanson" --kind cd --title "Open Bayou" \\
@@ -55,9 +56,17 @@ in the item, hat or book signature logs (a member's solo CD for the band's
 show, and the other way round). With no argument it covers every upcoming show
 in data/live_shows_current.tsv; --show narrows it to one night and --artist
 asks about named acts instead. It only lists. Nothing is marked as wanted or
-brought: the choice is made by hand each time and written on that show's
-calendar event as a `Bring:` line, and an item that comes back signed gets a
-signature row like any other.
+brought in the ledger itself: the choice is made by hand each time and written
+on that show's calendar event as a `Bring:` line, and an item that comes back
+signed gets a signature row like any other.
+
+--approve records that choice where the site can read it. Each approved item
+becomes a row of data/show_goals/bring.tsv (show_date, artist, item_id, notes),
+with `artist` the act on the bill the item was matched through. The site shows
+a planned badge on that show for that act, and a completed one once the same
+item has a signature dated that night. Only an item `bring --show` lists for
+the night can be approved. Rows are kept after the show; `check` validates
+them.
 
 import-bandcamp appends every owned row of the Bandcamp export that the ledger
 does not hold yet, matched on Bandcamp's own catalogue id, and never removes
@@ -77,6 +86,7 @@ ITEMS = REPO_ROOT / "data" / "items.tsv"
 SIGNATURES = REPO_ROOT / "data" / "show_goals" / "item_signatures.tsv"
 BANDCAMP = REPO_ROOT / "tools" / "research" / "follows" / "dan2bit-bandcamp-collection.tsv"
 CURRENT = REPO_ROOT / "data" / "live_shows_current.tsv"
+PLANS = REPO_ROOT / "data" / "show_goals" / "bring.tsv"
 # Signature logs whose `of <band>` attributions say who belongs to which act.
 MEMBER_LOGS = (SIGNATURES,
                REPO_ROOT / "data" / "show_goals" / "hat_signatures.tsv",
@@ -86,6 +96,7 @@ ITEM_COLS = ["item_id", "artist", "title", "kind", "acquired", "paid", "acquired
              "venue", "status", "photo_ref", "source_key", "notes"]
 SIG_COLS = ["item_id", "signer", "attribution", "show_date", "venue",
             "photo_ref", "legible", "confidence", "notes"]
+PLAN_COLS = ["show_date", "artist", "item_id", "notes"]
 
 KINDS = ("cd", "vinyl", "digital-album", "digital-track", "poster", "shirt",
          "setlist", "pick", "print", "other")
@@ -220,6 +231,19 @@ def validate(items=None, sigs=None):
             problems.append("%s: confidence must be high, medium or low" % where)
         if sg["photo_ref"] and not sg["photo_ref"].startswith("https://"):
             problems.append("%s: photo_ref must be an https link" % where)
+    physical = set(it["item_id"] for it in items if it["kind"] not in DIGITAL_KINDS)
+    planned = set()
+    for pl in (_read(PLANS, PLAN_COLS, problems) if PLANS.exists() else []):
+        where = "bring.tsv, %s item %s" % (pl["show_date"] or "?", pl["item_id"] or "?")
+        if not ISO_DAY.match(pl["show_date"]):
+            problems.append("%s: show_date is YYYY-MM-DD" % where)
+        if not pl["artist"]:
+            problems.append("%s: artist is required" % where)
+        if pl["item_id"] not in physical:
+            problems.append("%s: not a physical item in items.tsv" % where)
+        if (pl["show_date"], pl["item_id"]) in planned:
+            problems.append("%s: listed twice for this show" % where)
+        planned.add((pl["show_date"], pl["item_id"]))
     return problems
 
 
@@ -331,9 +355,9 @@ def _memberships(nf):
 
 
 def _matcher():
-    """A function (acts) -> [(item, via)]: the unsigned items for those acts,
-    in item order. `via` names the act an item was reached through when the
-    link is a membership and not the item's own artist."""
+    """A function (acts) -> [(item, via, act)]: the unsigned items for those
+    acts, in item order. `act` is the act on the bill the item matched; `via`
+    repeats it when the link is a membership and not the item's own artist."""
     nf = _name_forms()
     pairs = _memberships(nf)
     pool = [(it, _keys(nf, it["artist"])) for it in unsigned_items()]
@@ -350,9 +374,9 @@ def _matcher():
                     related |= band
             for it, keys in pool:
                 if keys & own:
-                    found[it["item_id"]] = (it, "")
+                    found[it["item_id"]] = (it, "", act)
                 elif keys & related and it["item_id"] not in found:
-                    found[it["item_id"]] = (it, act)
+                    found[it["item_id"]] = (it, act, act)
         return [found[k] for k in sorted(found, key=int)]
 
     return match, nf
@@ -360,7 +384,7 @@ def _matcher():
 
 def bring(show=None, artists=None):
     """Unsigned items that could go to a show to be signed, as
-    [{"date", "bill", "venue", "items": [(item, via)]}]. `artists` asks about
+    [{"date", "bill", "venue", "items": [(item, via, act)]}]. `artists` asks about
     named acts; otherwise upcoming shows are read from live_shows_current.tsv,
     all of them or only the night `show` names. Shows with nothing to bring
     are left out."""
@@ -385,6 +409,41 @@ def bring(show=None, artists=None):
                         "items": items})
     out.sort(key=lambda b: b["date"])
     return out
+
+
+def approve(show, item_ids):
+    """Record items as approved to bring to the show on `show`, one bring.tsv
+    row each, and return a line per item. Only an item `bring(show)` lists for
+    that night is accepted; one already recorded for it is left as it is."""
+    if not ISO_DAY.match(show or ""):
+        sys.exit("--approve needs --show YYYY-MM-DD")
+    offered = {}
+    for b in bring(show):
+        for it, via, act in b["items"]:
+            offered[it["item_id"]] = (it, act)
+    rows = _read(PLANS, PLAN_COLS) if PLANS.exists() else []
+    have = set((r["show_date"], r["item_id"]) for r in rows)
+    said = []
+    for raw in item_ids:
+        item_id = str(raw).strip()
+        if item_id not in offered:
+            sys.exit("item %s is not an unsigned item for the bill on %s; "
+                     "see `ledger.py bring --show %s`" % (item_id, show, show))
+        it, act = offered[item_id]
+        if (show, item_id) in have:
+            said.append("item %s already approved for %s" % (item_id, show))
+            continue
+        rows.append({"show_date": show, "artist": act, "item_id": item_id, "notes": ""})
+        have.add((show, item_id))
+        said.append("item %s (%s - %s) approved for %s, shown under %s" % (
+            item_id, it["artist"], it["title"] or it["kind"], show, act))
+    rows.sort(key=lambda r: (r["show_date"], int(r["item_id"])))
+    with open(PLANS, "w", encoding="utf-8", newline="") as fh:
+        fh.write(_render(rows, PLAN_COLS))
+    problems = validate()
+    if problems:
+        sys.exit("bring.tsv written but `check` now fails:\n" + "\n".join(problems))
+    return said
 
 
 # ── writes ─────────────────────────────────────────────────────────────────
@@ -494,6 +553,8 @@ def main():
     p = sub.add_parser("bring", help="unsigned items from the acts on an upcoming bill")
     p.add_argument("--show", metavar="DATE", help="only the show on this night (YYYY-MM-DD)")
     p.add_argument("--artist", action="append", help="ask about this act instead; repeatable")
+    p.add_argument("--approve", action="append", metavar="ITEM",
+                   help="with --show: record this item as approved to bring; repeatable")
     p = sub.add_parser("show", help="one item and its signatures")
     p.add_argument("item")
     p = sub.add_parser("set-photo", help="record a photo link on an item")
@@ -545,10 +606,15 @@ def main():
     elif args.cmd == "bring":
         if args.show and args.artist:
             sys.exit("--show and --artist answer different questions; give one")
+        if args.approve:
+            if args.artist:
+                sys.exit("--approve works on a show; give --show, not --artist")
+            print("\n".join(approve(args.show, args.approve)))
+            return
         bills = bring(args.show, args.artist)
         for b in bills:
             print("  ".join(x for x in (b["date"], b["bill"], "(%s)" % b["venue"] if b["venue"] else "") if x))
-            for it, via in b["items"]:
+            for it, via, act in b["items"]:
                 print(("  %4s  %-26s  %-40s  %s" % (it["item_id"], it["artist"][:26], _label(it)[:40],
                                                     "via %s" % via if via else "")).rstrip())
         print("%d bill(s) with unsigned items. Choose what to bring by hand; the choice goes on "

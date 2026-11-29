@@ -153,6 +153,11 @@ entry in `data/show_goals/item_signatures.tsv`.
 - **What he picks goes on the event** as one line at the top of the description:
   `Bring: [item]; [item]`, each item named the way he would look for it on the shelf
   (`Fat Cat Silhouette CD (Oliver Wood)`). Nothing is written to the ledger.
+- **And into `data/show_goals/bring.tsv`**, which is what the site's ITEM badge reads:
+  `python3 tools/items/ledger.py bring --show YYYY-MM-DD --approve N` once per chosen item,
+  committed to `staging` like any other public data file. The badge is dashed on the upcoming
+  show and turns solid when the same item gets a signature dated that night. Rows stay in the
+  file after the show. `Bring: nothing` writes no row.
 - **A `Bring:` line counts as a show goal.** When one is written, do not also write
   `No extra show goals.`
 - **Nothing returned:** no line.
