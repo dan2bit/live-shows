@@ -158,6 +158,10 @@ There is no separate list and no flag saying an item is wanted signed.
   `data/show_goals/bring.tsv` with
   `python3 tools/items/ledger.py bring --show DATE --approve N`. That row is
   what puts the ITEM badge on the show on the site.
+- A CD or LP added for an act with an upcoming show changes that show's
+  `DO NOT BUY AGAIN:` calendar line. After the commit, run
+  `python3 tools/items/ledger.py owned --show DATE` and rewrite the line
+  (`CALENDAR_WORKFLOWS.md`, Show-Goals Check, Step E).
 - When show notes say an item came back signed, find its existing row and
   add the signature row(s) with the signing show's date and venue. Never add
   a second item for it. Then prompt for the photo, which is owed from now.

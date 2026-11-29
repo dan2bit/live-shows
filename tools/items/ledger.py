@@ -35,6 +35,7 @@ item_signatures.tsv columns
     python3 tools/items/ledger.py needs-photo [--signed] [--since DATE] [--kind K] [--markdown]
     python3 tools/items/ledger.py bring [--show DATE | --artist NAME ...]
     python3 tools/items/ledger.py bring --show DATE --approve 245 [--approve 238]
+    python3 tools/items/ledger.py owned [--show DATE | --artist NAME ...]
     python3 tools/items/ledger.py show 73
     python3 tools/items/ledger.py set-photo 73 https://photos.../share/KEY
     python3 tools/items/ledger.py add --artist "Eric Johanson" --kind cd --title "Open Bayou" \\
@@ -72,6 +73,15 @@ a planned badge on that show for that act, and a completed one once the same
 item has a signature dated that night. Only an item `bring --show` lists for
 the night can be approved. Rows are kept after the show; `check` validates
 them.
+
+owned answers "what do I already have from the acts on this bill?". It lists
+every CD and LP in the ledger by an act on an upcoming bill, signed or not,
+received or still on order, one line per title, and prints the line that goes
+on the show's calendar event: `DO NOT BUY AGAIN: <title>; <title> (signed)`.
+Acts are matched the way bring matches them: headliner and support, members
+and their bands, and the principals of a joint billing. Downloads and
+everything that is not a CD or LP are left out. It only reads; nothing is
+approved or recorded.
 
 import-bandcamp appends every owned row of the Bandcamp export that the ledger
 does not hold yet, matched on Bandcamp's own catalogue id, and never removes
@@ -431,6 +441,94 @@ def _matcher():
     return match, nf
 
 
+RELEASES = ("cd", "vinyl")
+
+
+def _owned_matcher():
+    """A function (acts) -> [(item, signed)]: every CD and LP by those acts,
+    their bands, their members and their joint billings, in item order."""
+    nf = _name_forms()
+    pairs = _memberships(nf)
+    principals = _principals(nf)
+    sigs = load_signatures()
+    pool = [(it, _keys(nf, it["artist"])) for it in load_items() if it["kind"] in RELEASES]
+
+    def match(acts):
+        found = {}
+        for act in acts:
+            mine = _keys(nf, act)
+            for member, band in pairs:
+                if mine & band:
+                    mine = mine | member
+                if mine & member:
+                    mine = mine | band
+            for party in [act] + [c for c in nf.bill_components(act) if c != act]:
+                who = set(nf.identity_keys(party.strip(" ()")))
+                for _name, principal, billing in principals:
+                    if who & principal:
+                        mine = mine | billing
+                    if who & billing:
+                        mine = mine | principal
+            for it, keys in pool:
+                if keys & mine:
+                    found[it["item_id"]] = (it, it["item_id"] in sigs)
+        return [found[k] for k in sorted(found, key=int)]
+    return match, nf
+
+
+def owned_line(items, headliner=""):
+    """The calendar line for [(item, signed)]: one entry per title, the act
+    named when it is not the headliner, `(signed)` when any copy is signed,
+    `(LP)` for vinyl and `(on order)` for one not yet received."""
+    seen, order = {}, []
+    for it, is_signed in items:
+        key = (it["artist"].lower(), (it["title"] or "").lower(), it["kind"])
+        if key not in seen:
+            seen[key] = {"it": it, "signed": False, "pending": True}
+            order.append(key)
+        seen[key]["signed"] |= is_signed
+        seen[key]["pending"] &= it["status"] == "pending"
+    parts = []
+    for key in order:
+        e, it = seen[key], seen[key]["it"]
+        text = it["title"] or it["kind"]
+        if it["artist"].lower() != (headliner or "").lower():
+            text = "%s - %s" % (it["artist"], text)
+        tags = [t for t, on in (("LP", it["kind"] == "vinyl"), ("signed", e["signed"]),
+                                ("on order", e["pending"])) if on]
+        parts.append(text + (" (%s)" % ", ".join(tags) if tags else ""))
+    return "DO NOT BUY AGAIN: " + "; ".join(parts) if parts else ""
+
+
+def owned(show=None, artists=None):
+    """CDs and LPs already in the ledger for the acts on a bill, as
+    [{"date", "bill", "venue", "headliner", "items": [(item, signed)], "line"}].
+    Shows are chosen as in bring(); those with nothing owned are left out."""
+    match, nf = _owned_matcher()
+    if artists:
+        items = match(artists)
+        return [{"date": "", "bill": " / ".join(artists), "venue": "", "headliner": artists[0],
+                 "items": items, "line": owned_line(items, artists[0])}] if items else []
+    out = []
+    for r in _rows(CURRENT):
+        day = (r.get("Show Date") or "").strip()
+        if show:
+            if day != show:
+                continue
+        elif (r.get("Status") or "").strip() != "upcoming":
+            continue
+        headliner = (r.get("Artist") or "").strip()
+        support = nf.split_support(r.get("Supporting Artist"))
+        items = match([headliner] + support)
+        if items:
+            bill = headliner + (" w/ " + " / ".join(support) if support else "")
+            out.append({"date": day, "bill": bill, "venue": (r.get("Venue Name") or "").strip(),
+                        "headliner": headliner, "items": items,
+                        "line": owned_line(items, headliner)})
+    out.sort(key=lambda b: b["date"])
+    return out
+
+
 def bring(show=None, artists=None):
     """Items that could go to a show to be signed, as
     [{"date", "bill", "venue", "items": [(item, via, act, lacks)]}]. `artists` asks about
@@ -604,6 +702,9 @@ def main():
     p.add_argument("--artist", action="append", help="ask about this act instead; repeatable")
     p.add_argument("--approve", action="append", metavar="ITEM",
                    help="with --show: record this item as approved to bring; repeatable")
+    p = sub.add_parser("owned", help="CDs and LPs already owned from the acts on an upcoming bill")
+    p.add_argument("--show", metavar="DATE", help="only the show on this night (YYYY-MM-DD)")
+    p.add_argument("--artist", action="append", help="ask about this act instead; repeatable")
     p = sub.add_parser("show", help="one item and its signatures")
     p.add_argument("item")
     p = sub.add_parser("set-photo", help="record a photo link on an item")
@@ -669,6 +770,18 @@ def main():
                                                     why)).rstrip())
         print("%d bill(s) with items to bring. Choose what to bring by hand; the choice goes on "
               "the calendar event as a `Bring:` line." % len(bills), file=sys.stderr)
+    elif args.cmd == "owned":
+        if args.show and args.artist:
+            sys.exit("--show and --artist answer different questions; give one")
+        bills = owned(args.show, args.artist)
+        for b in bills:
+            print("  ".join(x for x in (b["date"], b["bill"], "(%s)" % b["venue"] if b["venue"] else "") if x))
+            for it, is_signed in b["items"]:
+                print(("  %4s  %-26s  %-40s  %s" % (it["item_id"], it["artist"][:26], _label(it)[:40],
+                                                    "signed" if is_signed else "")).rstrip())
+            print("  " + b["line"])
+        print("%d bill(s) with a CD or LP already owned. The line goes on the calendar event."
+              % len(bills), file=sys.stderr)
     elif args.cmd == "show":
         it = get_item(args.item)
         for k in ITEM_COLS:

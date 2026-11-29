@@ -380,6 +380,10 @@ show Dan the unsigned items it lists for the bill, and ask what he wants to brin
 picks is prepended to the calendar description as `Bring: [item]; [item]`. The list is only a
 prompt - see `CALENDAR_WORKFLOWS.md` → Show-Goals Check, Step D.
 
+**Already owned:** run `python3 tools/items/ledger.py owned --show YYYY-MM-DD` and write the
+`DO NOT BUY AGAIN: ...` line it prints under the `Bring:` line. No question to ask - see
+`CALENDAR_WORKFLOWS.md` → Show-Goals Check, Step E.
+
 **Hat signing eligibility:** per `data/show_goals/hat_eligibility.tsv` (#115) — `Yes` =
 target for signing. Already-signed comes from `data/show_goals/hat_signatures.tsv`
 (canonical for actual signers). Web search only for artists absent from the eligibility

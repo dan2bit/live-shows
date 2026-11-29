@@ -177,6 +177,35 @@ The inbox triage snapshot runs the same check for shows inside 14 days and nudge
 event has no `Bring:` line yet, which catches items that entered the ledger after the ticket
 was bought.
 
+### Step E — What is already owned (DO NOT BUY AGAIN)
+
+The merch table is where a second copy gets bought by mistake. For every show, list the CDs
+and LPs already in the items ledger from the acts on the bill:
+
+```
+python3 tools/items/ledger.py owned --show YYYY-MM-DD
+```
+
+It matches acts the way Step D does, and counts every CD and LP: signed or unsigned, received
+or still on order. Downloads, posters, shirts and everything else are left out. The command
+prints the line ready to paste:
+
+```
+DO NOT BUY AGAIN: Oliver Wood - Always Smilin' (signed); Oliver Wood - Fat Cat Silhouette; Heart Is the Hero
+```
+
+- **It is automatic.** Nothing to ask and nothing to approve: write the line exactly as
+  printed, directly under the `Bring:` and `BRING` lines, or first when there are none.
+- **An item on the `Bring:` line is on this line too.** One says take it along, the other says
+  do not buy another.
+- **Nothing owned:** no line. It is not a show goal and does not replace
+  `No extra show goals.`
+- **Keep it current.** Run it at event creation (Routine 1) and whenever an upcoming event is
+  rewritten. When a CD or LP is added to the ledger for an act with an upcoming show, rewrite
+  that show's line in the same session. `python3 tools/items/ledger.py owned` with no argument
+  covers every upcoming show at once.
+- **It is only as complete as the ledger.** A disc that was never inventoried is not on it.
+
 ---
 
 ## Event Type 1 — Show Events
@@ -271,6 +300,8 @@ already **is** the venue address, so nothing is lost.
 ```
 Bring: [item]; [item]                 <- only what Dan chose from the unsigned items for this
                                           bill (Show-Goals Check, Step D)
+DO NOT BUY AGAIN: [title]; [title]    <- every CD and LP already owned from the acts on the
+                                          bill (Show-Goals Check, Step E); omit when none
 BRING RHBS -- [Artist] p.[N]          <- only if in autograph book, not yet signed
                                           (see Show-Goals Check above for the full procedure)
 Venue: [Name], [street address]       <- only if Location is the parking lot, not the venue
