@@ -600,6 +600,7 @@
    "Hiss Golden Messenger",
    "Hot Tuna",
    "Jasper Hobbs",
+   "Jess Williamson",
    "John Prine Celebration",
    "John R. Miller",
    "Juels Bland",
@@ -609,12 +610,14 @@
    "Linwood Taylor & Guy Bouchie",
    "Lou Black",
    "Lukas Nelson",
+   "Martin Sexton",
    "Mx. Mundy",
    "National Symphony Orchestra",
    "Nina Goodman",
    "On A Winter's Night",
    "Rachael & Vilray",
    "Rebecca Berlin",
+   "Riley Downing",
    "Robzie Trulove",
    "Safety Bear",
    "Sam Burchfield",
@@ -640,11 +643,14 @@
    "Cory Wong",
    "Drivin N Cryin",
    "Elizabeth Cook",
+   "Jess Williamson",
    "Keller Williams",
    "Larry Campbell & Teresa Williams",
    "Last Train Home",
    "Lukas Nelson",
+   "Martin Sexton",
    "Rachael & Vilray",
+   "Riley Downing",
    "Sam Burchfield",
    "Super City",
    "Tom Rush",
@@ -667,7 +673,7 @@
    "SatchVai Band",
    "Tab Benoit & Anders Osborne"
   ],
-  "pins_hash": "05cf85973d",
+  "pins_hash": "a8b344718e",
   "overrides_hash": "e6ee1689d4",
   "decreed_capitals": {
    "delta_coast": "Shemekia Copeland",
@@ -1349,8 +1355,8 @@
    "unchanged": 45
   },
   "counts": {
-   "settlements": 408,
-   "graph_edges": 514,
+   "settlements": 405,
+   "graph_edges": 510,
    "districts": 66
   }
  },
@@ -2938,7 +2944,6 @@
     "Jah Works",
     "Kashus Culpepper",
     "Morgan Wade",
-    "Riley Downing",
     "The Devil Makes Three",
     "Tommy Prine"
    ],
@@ -3138,12 +3143,11 @@
    "region": "quiet_woods",
    "members": [
     "Glen Hansard",
-    "Jess Williamson",
     "Margaret Glaspy",
     "Waxahatchee"
    ],
-   "seat": "Jess Williamson",
-   "suggested_name": "Williamson Lake"
+   "seat": "Margaret Glaspy",
+   "suggested_name": "Glaspy Lake"
   },
   {
    "id": "quiet_woods:d8",
@@ -3183,7 +3187,6 @@
     "Judy Blank",
     "Lucius",
     "Marc Broussard",
-    "Martin Sexton",
     "Mikaela Davis",
     "Oliver Wood",
     "Phoenix",
@@ -7146,30 +7149,6 @@
    "tier": "Strong"
   },
   {
-   "id": 198,
-   "name": "Jess Williamson",
-   "region": "quiet_woods",
-   "district": "quiet_woods:d7",
-   "size": "waystation",
-   "auto_size": "waystation",
-   "score": 0.0,
-   "xy": [
-    414.2,
-    361.8
-   ],
-   "region_uv": [
-    0.3087,
-    0.6955
-   ],
-   "flags": {
-    "unvisited": true
-   },
-   "src": "potential: 9:30 Club 2027-01-12",
-   "times_seen": 0,
-   "vip": 0,
-   "tier": "-"
-  },
-  {
    "id": 199,
    "name": "Jesse Dayton",
    "region": "river_port",
@@ -8733,30 +8712,6 @@
    "legacy_shows": 2
   },
   {
-   "id": 275,
-   "name": "Martin Sexton",
-   "region": "quiet_woods",
-   "district": "quiet_woods:outskirts",
-   "size": "waystation",
-   "auto_size": "waystation",
-   "score": 0.0,
-   "xy": [
-    521.2,
-    362.7
-   ],
-   "region_uv": [
-    0.6198,
-    0.6996
-   ],
-   "flags": {
-    "unvisited": true
-   },
-   "src": "potential: Rams Head On Stage 2027-03-05",
-   "times_seen": 0,
-   "vip": 0,
-   "tier": "-"
-  },
-  {
    "id": 276,
    "name": "Mathias Lattin",
    "region": "delta_coast",
@@ -9739,30 +9694,6 @@
    "flags": {},
    "src": "seen as support for Mikaela Davis (2024-06-25)",
    "times_seen": 1,
-   "vip": 0,
-   "tier": null
-  },
-  {
-   "id": 328,
-   "name": "Riley Downing",
-   "region": "heartland",
-   "district": "heartland:outskirts",
-   "size": "waystation",
-   "auto_size": "waystation",
-   "score": 0.0,
-   "xy": [
-    258.7,
-    435.9
-   ],
-   "region_uv": [
-    0.0755,
-    0.3131
-   ],
-   "flags": {
-    "unvisited": true
-   },
-   "src": "on the potentials list",
-   "times_seen": 0,
    "vip": 0,
    "tier": null
   },
@@ -12882,12 +12813,6 @@
   },
   {
    "a": "Allison Russell",
-   "b": "Jess Williamson",
-   "cls": "trail",
-   "crossRegion": false
-  },
-  {
-   "a": "Allison Russell",
    "b": "Jon Muq",
    "cls": "trail",
    "crossRegion": true
@@ -14585,18 +14510,6 @@
    "crossRegion": true
   },
   {
-   "a": "Jess Williamson",
-   "b": "Margaret Glaspy",
-   "cls": "trail",
-   "crossRegion": false
-  },
-  {
-   "a": "Jess Williamson",
-   "b": "Waxahatchee",
-   "cls": "trail",
-   "crossRegion": false
-  },
-  {
    "a": "Jesse Dayton",
    "b": "Tab Benoit",
    "cls": "river",
@@ -15171,12 +15084,6 @@
    "b": "The War and Treaty",
    "cls": "trail",
    "crossRegion": false
-  },
-  {
-   "a": "Martin Sexton",
-   "b": "Patty Griffin",
-   "cls": "trail",
-   "crossRegion": true
   },
   {
    "a": "Mavis Staples",
