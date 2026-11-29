@@ -374,6 +374,12 @@ Look up headliner and known supporting acts in `autograph_books_eligibility.tsv`
 - In APS and not yet signed → prepend `BRING APS — [Artist] p.[N]`
 - Already signed → no reminder
 
+**Unsigned items to bring:** run `python3 tools/items/ledger.py bring --show YYYY-MM-DD` once
+the show row exists (or read `data/items.tsv` against `data/show_goals/item_signatures.tsv`),
+show Dan the unsigned items it lists for the bill, and ask what he wants to bring. What he
+picks is prepended to the calendar description as `Bring: [item]; [item]`. The list is only a
+prompt - see `CALENDAR_WORKFLOWS.md` → Show-Goals Check, Step D.
+
 **Hat signing eligibility:** per `data/show_goals/hat_eligibility.tsv` (#115) — `Yes` =
 target for signing. Already-signed comes from `data/show_goals/hat_signatures.tsv`
 (canonical for actual signers). Web search only for artists absent from the eligibility
@@ -728,6 +734,8 @@ One issue per show, not per artist. Open it whenever the notes mention any photo
 In short: Dan uploads each photo from the phone into the Immich album that says what it is (that album is the photo's kind), creates a per-photo share link, and posts it as a comment, link first, one comment per photo - `artist="..."` when the person is not the headliner or the photo is a stage portrait, `subtype=... [signed] [artist="..."]` for memorabilia, `close` on the last one. `close-photo-issue.yml` files each photo and replies with the links; the issue stays open until `close`, which also holds the show row back from rollover until the photos are in.
 
 Memorabilia photographed at the show is filed through the same issue, but the *item* goes into the items ledger (`data/items.tsv`, with one row per signature in `data/show_goals/item_signatures.tsv`) via the `item-log` skill - the photo pipeline records the picture, the ledger records the thing. Record the item first, then the photo comment can carry `item=N` and the link is stored on the item. Do **not** touch `artists.tsv` — it carries no photo column.
+
+**An unsigned CD or LP is photographed once it is signed, not before.** Bought unsigned at a show, it goes into the ledger with no photo, it is not listed among the photos the show's photo issue expects, and `ledger.py needs-photo` leaves it out. Unsigned picks, setlists and posters are one of a kind and are still photographed. When the show notes say something already in the ledger came back signed, that is a signature on the existing item (`ledger.py sign`), and the photo is owed from then.
 
 **The items ledger is hand-kept and item numbers are permanent.** New items are appended with the next number; never renumber, reorder or reuse one. The purchase bonus on the artist graph and the map reads these two files directly. `python3 tools/items/ledger.py check` validates them (the data-hygiene run applies it), and `ledger.py add`, `sign`, `set-photo` and `import-bandcamp` are the scripted ways to write them. Names only: no prices, order numbers or account details.
 

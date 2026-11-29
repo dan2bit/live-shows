@@ -33,6 +33,7 @@ item_signatures.tsv columns
 
     python3 tools/items/ledger.py check
     python3 tools/items/ledger.py needs-photo [--signed] [--since DATE] [--kind K] [--markdown]
+    python3 tools/items/ledger.py bring [--show DATE | --artist NAME ...]
     python3 tools/items/ledger.py show 73
     python3 tools/items/ledger.py set-photo 73 https://photos.../share/KEY
     python3 tools/items/ledger.py add --artist "Eric Johanson" --kind cd --title "Open Bayou" \\
@@ -42,6 +43,22 @@ item_signatures.tsv columns
     python3 tools/items/ledger.py import-bandcamp
 
 needs-photo lists physical items only: a download has nothing to photograph.
+An unsigned CD or LP is left out too (--with-unsigned-releases adds them back):
+a release looks like every other copy until someone signs it, so its photo is
+taken once it is signed. Unsigned picks, setlists and posters are one of a
+kind and are still listed.
+
+bring answers "what could go to this show to be signed?". It lists every
+received, unsigned physical item whose artist is on an upcoming bill, as
+headliner or support, or is tied to an act on it by an `of <band>` attribution
+in the item, hat or book signature logs (a member's solo CD for the band's
+show, and the other way round). With no argument it covers every upcoming show
+in data/live_shows_current.tsv; --show narrows it to one night and --artist
+asks about named acts instead. It only lists. Nothing is marked as wanted or
+brought: the choice is made by hand each time and written on that show's
+calendar event as a `Bring:` line, and an item that comes back signed gets a
+signature row like any other.
+
 import-bandcamp appends every owned row of the Bandcamp export that the ledger
 does not hold yet, matched on Bandcamp's own catalogue id, and never removes
 or renumbers anything.
@@ -59,6 +76,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 ITEMS = REPO_ROOT / "data" / "items.tsv"
 SIGNATURES = REPO_ROOT / "data" / "show_goals" / "item_signatures.tsv"
 BANDCAMP = REPO_ROOT / "tools" / "research" / "follows" / "dan2bit-bandcamp-collection.tsv"
+CURRENT = REPO_ROOT / "data" / "live_shows_current.tsv"
+# Signature logs whose `of <band>` attributions say who belongs to which act.
+MEMBER_LOGS = (SIGNATURES,
+               REPO_ROOT / "data" / "show_goals" / "hat_signatures.tsv",
+               REPO_ROOT / "data" / "show_goals" / "book_signatures.tsv")
 
 ITEM_COLS = ["item_id", "artist", "title", "kind", "acquired", "paid", "acquired_date",
              "venue", "status", "photo_ref", "source_key", "notes"]
@@ -68,6 +90,8 @@ SIG_COLS = ["item_id", "signer", "attribution", "show_date", "venue",
 KINDS = ("cd", "vinyl", "digital-album", "digital-track", "poster", "shirt",
          "setlist", "pick", "print", "other")
 DIGITAL_KINDS = ("digital-album", "digital-track")
+# Releases: photographed once signed, not before (see needs-photo above).
+PHOTO_ONCE_SIGNED = ("cd", "vinyl")
 ACQUIRED = ("show", "vip", "mail", "crowdfund", "bandcamp", "download", "raffle", "gift", "own", "")
 PAID = ("Y", "N", "?")
 STATUS = ("received", "pending")
@@ -234,8 +258,10 @@ def photo_plan(item_id):
             "subtype": SUBTYPE_OF.get(it["kind"], "other")}
 
 
-def needs_photo(since=None, kinds=None, signed_only=False):
-    """Received physical items with no photo link, newest night first."""
+def needs_photo(since=None, kinds=None, signed_only=False, with_unsigned_releases=False):
+    """Received physical items with no photo link, newest night first. An
+    unsigned CD or LP is owed no photo until it is signed, so it is left out
+    unless `with_unsigned_releases` is set."""
     sigs = load_signatures()
     out = []
     for it in load_items():
@@ -246,12 +272,118 @@ def needs_photo(since=None, kinds=None, signed_only=False):
         mine = sigs.get(it["item_id"], [])
         if signed_only and not mine:
             continue
+        if not mine and it["kind"] in PHOTO_ONCE_SIGNED and not with_unsigned_releases:
+            continue
         days = sorted(s["show_date"] for s in mine if ISO_DAY.match(s["show_date"]))
         when = days[-1] if days else it["acquired_date"]
         if since and (when or "") < since:
             continue
         out.append(dict(it, when=when, signers=[s["signer"] for s in mine]))
     out.sort(key=lambda r: (r["when"] or "", int(r["item_id"])), reverse=True)
+    return out
+
+
+def unsigned_items():
+    """Received physical items nobody has signed, in item order."""
+    sigs = load_signatures()
+    return [it for it in load_items()
+            if it["status"] == "received" and it["kind"] not in DIGITAL_KINDS
+            and it["item_id"] not in sigs]
+
+
+def _name_forms():
+    """scripts/name_forms.py, imported only when a bill has to be matched so
+    the rest of the ledger keeps working without it."""
+    scripts = str(REPO_ROOT / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import name_forms
+    return name_forms
+
+
+def _rows(path):
+    """A TSV's rows as dicts keyed by its header; a missing file has none."""
+    if not path.exists():
+        return []
+    lines = path.read_text(encoding="utf-8").rstrip("\n").split("\n")
+    header = lines[0].split("\t")
+    return [dict(zip(header, ln.split("\t"))) for ln in lines[1:] if ln.strip()]
+
+
+def _keys(nf, name):
+    """Every normalized spelling of a name, and of the acts named inside it."""
+    keys = set(nf.identity_keys(name))
+    for part in nf.bill_components(name):
+        keys |= set(nf.identity_keys(part))
+    return keys
+
+
+def _memberships(nf):
+    """[(member keys, band keys)] from each `of <band>` attribution."""
+    pairs = []
+    for path in MEMBER_LOGS:
+        for r in _rows(path):
+            signer = (r.get("signer") or "").strip()
+            attribution = (r.get("attribution") or "").strip()
+            if signer and attribution.startswith("of "):
+                pairs.append((_keys(nf, signer), _keys(nf, attribution[3:].strip())))
+    return pairs
+
+
+def _matcher():
+    """A function (acts) -> [(item, via)]: the unsigned items for those acts,
+    in item order. `via` names the act an item was reached through when the
+    link is a membership and not the item's own artist."""
+    nf = _name_forms()
+    pairs = _memberships(nf)
+    pool = [(it, _keys(nf, it["artist"])) for it in unsigned_items()]
+
+    def match(acts):
+        found = {}
+        for act in acts:
+            own = _keys(nf, act)
+            related = set()
+            for member, band in pairs:
+                if own & band:
+                    related |= member
+                if own & member:
+                    related |= band
+            for it, keys in pool:
+                if keys & own:
+                    found[it["item_id"]] = (it, "")
+                elif keys & related and it["item_id"] not in found:
+                    found[it["item_id"]] = (it, act)
+        return [found[k] for k in sorted(found, key=int)]
+
+    return match, nf
+
+
+def bring(show=None, artists=None):
+    """Unsigned items that could go to a show to be signed, as
+    [{"date", "bill", "venue", "items": [(item, via)]}]. `artists` asks about
+    named acts; otherwise upcoming shows are read from live_shows_current.tsv,
+    all of them or only the night `show` names. Shows with nothing to bring
+    are left out."""
+    match, nf = _matcher()
+    if artists:
+        items = match(artists)
+        return [{"date": "", "bill": " / ".join(artists), "venue": "", "items": items}] if items else []
+    out = []
+    for r in _rows(CURRENT):
+        day = (r.get("Show Date") or "").strip()
+        if show:
+            if day != show:
+                continue
+        elif (r.get("Status") or "").strip() != "upcoming":
+            continue
+        headliner = (r.get("Artist") or "").strip()
+        support = nf.split_support(r.get("Supporting Artist"))
+        items = match([headliner] + support)
+        if items:
+            bill = headliner + (" w/ " + " / ".join(support) if support else "")
+            out.append({"date": day, "bill": bill, "venue": (r.get("Venue Name") or "").strip(),
+                        "items": items})
+    out.sort(key=lambda b: b["date"])
     return out
 
 
@@ -357,6 +489,11 @@ def main():
     p.add_argument("--kind", action="append", help="only this kind; repeatable")
     p.add_argument("--signed", action="store_true", help="only signed items")
     p.add_argument("--markdown", action="store_true", help="a checklist to paste into an issue")
+    p.add_argument("--with-unsigned-releases", action="store_true",
+                   help="also list unsigned CDs and LPs, which wait for a signature")
+    p = sub.add_parser("bring", help="unsigned items from the acts on an upcoming bill")
+    p.add_argument("--show", metavar="DATE", help="only the show on this night (YYYY-MM-DD)")
+    p.add_argument("--artist", action="append", help="ask about this act instead; repeatable")
     p = sub.add_parser("show", help="one item and its signatures")
     p.add_argument("item")
     p = sub.add_parser("set-photo", help="record a photo link on an item")
@@ -394,7 +531,7 @@ def main():
         items, sigs = _all()
         print("items ledger: %d items, %d signatures, clean." % (len(items), len(sigs)))
     elif args.cmd == "needs-photo":
-        rows = needs_photo(args.since, args.kind, args.signed)
+        rows = needs_photo(args.since, args.kind, args.signed, args.with_unsigned_releases)
         for r in rows:
             if args.markdown:
                 by = " - signed by %s" % ", ".join(r["signers"]) if r["signers"] else ""
@@ -405,6 +542,17 @@ def main():
                     r["item_id"], r["when"] or "-", r["artist"][:28], _label(r)[:36],
                     "signed x%d" % len(r["signers"]) if r["signers"] else ""))
         print("%d item(s) need a photo." % len(rows), file=sys.stderr)
+    elif args.cmd == "bring":
+        if args.show and args.artist:
+            sys.exit("--show and --artist answer different questions; give one")
+        bills = bring(args.show, args.artist)
+        for b in bills:
+            print("  ".join(x for x in (b["date"], b["bill"], "(%s)" % b["venue"] if b["venue"] else "") if x))
+            for it, via in b["items"]:
+                print(("  %4s  %-26s  %-40s  %s" % (it["item_id"], it["artist"][:26], _label(it)[:40],
+                                                    "via %s" % via if via else "")).rstrip())
+        print("%d bill(s) with unsigned items. Choose what to bring by hand; the choice goes on "
+              "the calendar event as a `Bring:` line." % len(bills), file=sys.stderr)
     elif args.cmd == "show":
         it = get_item(args.item)
         for k in ITEM_COLS:

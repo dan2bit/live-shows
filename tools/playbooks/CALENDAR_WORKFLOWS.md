@@ -132,6 +132,36 @@ having zero remaining target value because `hat_signatures.tsv` already shows th
 the eligibility file for *who to check*, then read the signature files for *whether that check
 still resolves to an open target*.
 
+### Step D — Unsigned items to bring (the bring list)
+
+The items ledger (`data/items.tsv`) holds everything Dan owns from artists, signed or not. For
+a show that passed the Step 0 venue gate, list the unsigned physical items from the acts on
+the bill:
+
+```
+python3 tools/items/ledger.py bring --show YYYY-MM-DD
+```
+
+It matches the headliner and every supporting act, plus items tied to an act by an
+`of <band>` attribution in the signature logs (a member's solo CD for the band's show).
+Without a checkout, the same answer comes from reading `data/items.tsv` for rows with no
+entry in `data/show_goals/item_signatures.tsv`.
+
+- **The list is a prompt, not a decision.** Show Dan what came back and ask what, if
+  anything, he wants to bring. There is no eligibility rule and no state to keep: an unsigned
+  pick or setlist appears alongside an unsigned CD, and he chooses.
+- **What he picks goes on the event** as one line at the top of the description:
+  `Bring: [item]; [item]`, each item named the way he would look for it on the shelf
+  (`Fat Cat Silhouette CD (Oliver Wood)`). Nothing is written to the ledger.
+- **A `Bring:` line counts as a show goal.** When one is written, do not also write
+  `No extra show goals.`
+- **Nothing returned, or nothing chosen:** no line.
+- **Afterwards:** an item that came back signed is reported in the show notes and recorded
+  by the `item-log` skill as a signature on the existing item. Past events are never edited.
+
+Run it at event creation (Routine 1), whenever an upcoming event is rewritten, and on request.
+`python3 tools/items/ledger.py bring` with no argument covers every upcoming show at once.
+
 ---
 
 ## Event Type 1 — Show Events
@@ -224,6 +254,8 @@ already **is** the venue address, so nothing is lost.
 ### Description
 
 ```
+Bring: [item]; [item]                 <- only what Dan chose from the unsigned items for this
+                                          bill (Show-Goals Check, Step D)
 BRING RHBS -- [Artist] p.[N]          <- only if in autograph book, not yet signed
                                           (see Show-Goals Check above for the full procedure)
 Venue: [Name], [street address]       <- only if Location is the parking lot, not the venue
