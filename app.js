@@ -474,6 +474,9 @@ function publicBadges(row){var b=[];if((row['VIP']||'').trim().toUpperCase()==='
 // so client and builder agree. Degrades to nothing when show_goals is empty or the
 // goal folder is absent. No styles.css needed — colors come from
 // the --<key>/-dim/-bg CSS vars emitted by applyTheme().
+// A `plan:<file>` goal has no eligibility: its badge appears only on a show a row of
+// data/show_goals/<file>.tsv names (show_date, artist, item_id), dashed while that show is
+// upcoming and solid once the goal's `signatures` log has the same item signed that night.
 var GOAL_DATA=null;
 function _goalNorm(s){
   if(!s)return'';
@@ -509,10 +512,33 @@ function _goalBillKeys(name){
   return keys;
 }
 function _goalEventList(){var g=SITE_CONFIG.show_goals;return(g&&g.length?g:[]).filter(function(x){return x&&x.key&&/^event_log:/.test(x.source||'');});}
+function _goalPlanList(){var g=SITE_CONFIG.show_goals;return(g&&g.length?g:[]).filter(function(x){return x&&x.key&&/^plan:/.test(x.source||'');});}
 async function loadGoalData(){
   GOAL_DATA={};
-  var goals=_goalEventList();if(!goals.length)return;
-  await Promise.all(goals.map(async function(g){
+  var goals=_goalEventList(),plans=_goalPlanList();if(!goals.length&&!plans.length)return;
+  await Promise.all(plans.map(async function(g){
+    // `plan` is per-artist+date -> the item ids approved for that show; `signedOn` is per
+    // item+date, so a plan row turns solid only when that same item was signed that night.
+    var d={plan:{},signedOn:{}},file=(g.source||'').replace(/^plan:/,'').trim();
+    try{
+      var pr=await ghFetch('data/show_goals/'+file+'.tsv');
+      parseTsv(_decodeB64(pr.content)).forEach(function(r){
+        var k=_goalNorm(r['artist']),date=(r['show_date']||'').trim(),id=(r['item_id']||'').trim();
+        if(!k||!date||!id)return;
+        (d.plan[k+'␟'+date]=d.plan[k+'␟'+date]||[]).push(id);
+      });
+    }catch(e){/* missing plan file -> no badges */}
+    if(g.signatures&&Object.keys(d.plan).length){
+      try{
+        var sr=await ghFetch('data/show_goals/'+g.signatures+'.tsv');
+        parseTsv(_decodeB64(sr.content)).forEach(function(r){
+          var id=(r['item_id']||'').trim(),date=(r['show_date']||'').trim();
+          if(id&&date)d.signedOn[id+'␟'+date]=1;
+        });
+      }catch(e){/* missing signatures -> planned only */}
+    }
+    GOAL_DATA[g.key]=d;
+  }).concat(goals.map(async function(g){
     // `signed` is per-artist (any date); `completed` stays per-artist+date. Forward-looking
     // rows use `signed` to suppress a goal that's already been obtained.
     var d={completed:{},eligible:{},signed:{}},file=(g.source||'').replace(/^event_log:/,'').trim();
@@ -534,11 +560,18 @@ async function loadGoalData(){
       }catch(e){/* missing eligibility -> no planned */}
     }
     GOAL_DATA[g.key]=d;
-  }));
+  })));
+}
+function _goalSpan(g,state){
+  var key=g.key,label=esc(g.label||g.key),icon=g.icon||'';
+  var style=state==='completed'
+    ?'background:var(--'+key+'-bg);color:var(--'+key+');border:1px solid var(--'+key+'-dim)'
+    :'background:transparent;color:var(--'+key+'-dim);border:1px dashed var(--'+key+'-dim);opacity:.85';
+  return'<span class="badge goal-'+key+' goal-'+state+'" style="'+style+'" title="'+label+(state==='planned'?' — planned':'')+'">'+icon+' '+label+'</span>';
 }
 function _goalBadgeSpans(artist,showDate,isUpcoming){
   if(!GOAL_DATA)return'';
-  var goals=_goalEventList();if(!goals.length)return'';
+  var goals=_goalEventList(),plans=_goalPlanList();if(!goals.length&&!plans.length)return'';
   var keys=_goalBillKeys(artist),sd=showDate||'',out='';
   goals.forEach(function(g){
     var d=GOAL_DATA[g.key];if(!d)return;
@@ -550,11 +583,14 @@ function _goalBadgeSpans(artist,showDate,isUpcoming){
     var signed=keys.some(function(k){return !!d.signed[k];});
     var state=completed?'completed':(isUpcoming&&!signed&&keys.some(function(k){return !!d.eligible[k];})?'planned':'');
     if(!state)return;
-    var key=g.key,label=esc(g.label||g.key),icon=g.icon||'';
-    var style=state==='completed'
-      ?'background:var(--'+key+'-bg);color:var(--'+key+');border:1px solid var(--'+key+'-dim)'
-      :'background:transparent;color:var(--'+key+'-dim);border:1px dashed var(--'+key+'-dim);opacity:.85';
-    out+='<span class="badge goal-'+key+' goal-'+state+'" style="'+style+'" title="'+label+(state==='planned'?' — planned':'')+'">'+icon+' '+label+'</span>';
+    out+=_goalSpan(g,state);
+  });
+  plans.forEach(function(g){
+    var d=GOAL_DATA[g.key];if(!d||!d.plan)return;
+    var ids=[];keys.forEach(function(k){(d.plan[k+'␟'+sd]||[]).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id);});});
+    if(!ids.length)return;
+    var state=ids.some(function(id){return !!d.signedOn[id+'␟'+sd];})?'completed':(isUpcoming?'planned':'');
+    if(state)out+=_goalSpan(g,state);
   });
   return out;
 }

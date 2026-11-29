@@ -213,7 +213,10 @@ badges:
 #   color_dim   - (optional) explicit override for --<key>-dim (skip HSL derivation)
 #   color_bg    - (optional) explicit override for --<key>-bg  (skip HSL derivation)
 #   source      - binding rule: event_log:<file> | column:<name> | interaction:<value>[|<value>]
+#                 | plan:<file>
 #   eligibility - (optional) eligibility file name (without extension) under data/show_goals/
+#   signatures  - (plan: goals only) signature log under data/show_goals/ whose item_id +
+#                 show_date rows turn a planned badge into a completed one
 #
 # Affinity: goals contribute through ONE flat diminishing series — every completion
 # event (each signature-log row, each photographed show) counts equally, tuned by
@@ -240,6 +243,12 @@ show_goals:
     icon: "📷"
     color: "#40a0a0"                       # teal (sell family); dim/bg HSL-derived
     source: "column:Photo URL"
+  - key: item
+    label: ITEM
+    icon: "🖊"
+    color: "#c9a227"                       # gold
+    source: "plan:bring"                   # one row per item approved to bring to a show
+    signatures: item_signatures
 
 # ── Static-head metadata (record only — editing this block does NOTHING) ─────
 # Nothing reads these values. They are a checklist of the head tags you must edit
