@@ -1105,6 +1105,12 @@
     "class": "unchanged"
    },
    {
+    "name": "Rasputina",
+    "class": "orphan",
+    "override": null,
+    "region": "outer_isles"
+   },
+   {
     "name": "Sarah McLachlan",
     "override": "village",
     "auto": "hamlet",
@@ -1350,12 +1356,12 @@
   "override_audit_counts": {
    "decree": 4,
    "flipped": 1,
-   "orphan": 6,
+   "orphan": 7,
    "still-promotion": 4,
    "unchanged": 45
   },
   "counts": {
-   "settlements": 405,
+   "settlements": 404,
    "graph_edges": 510,
    "districts": 66
   }
@@ -4440,7 +4446,7 @@
    "tier": null
   },
   {
-   "id": 454,
+   "id": 453,
    "name": "Bob Dylan",
    "region": "heartland",
    "district": "heartland:pinned",
@@ -5197,7 +5203,7 @@
    "tier": null
   },
   {
-   "id": 452,
+   "id": 451,
    "name": "Counting Crows",
    "region": "amplified_range",
    "district": "amplified_range:pinned",
@@ -5427,7 +5433,7 @@
    "tier": "Strong"
   },
   {
-   "id": 449,
+   "id": 448,
    "name": "David Bowie",
    "region": "amplified_range",
    "district": "amplified_range:pinned",
@@ -6116,7 +6122,7 @@
    "tier": null
   },
   {
-   "id": 444,
+   "id": 443,
    "name": "Foreigner",
    "region": "amplified_range",
    "district": "amplified_range:d12",
@@ -6553,7 +6559,7 @@
    "tier": "Strong"
   },
   {
-   "id": 447,
+   "id": 446,
    "name": "Grateful Dead",
    "region": "heartland",
    "district": "heartland:pinned",
@@ -7239,7 +7245,7 @@
    "tier": "Strong"
   },
   {
-   "id": 448,
+   "id": 447,
    "name": "Jimmy Buffett",
    "region": "river_port",
    "district": "river_port:pinned",
@@ -7423,7 +7429,7 @@
    "tier": null
   },
   {
-   "id": 445,
+   "id": 444,
    "name": "Joe Walsh",
    "region": "amplified_range",
    "district": "amplified_range:d12",
@@ -7496,7 +7502,7 @@
    "tier": null
   },
   {
-   "id": 453,
+   "id": 452,
    "name": "John Mayer",
    "region": "amplified_range",
    "district": "amplified_range:pinned",
@@ -8919,7 +8925,7 @@
    "tier": null
   },
   {
-   "id": 450,
+   "id": 449,
    "name": "Moby",
    "region": "outer_isles",
    "district": "outer_isles:d5",
@@ -9237,7 +9243,7 @@
    "tier": "Strong"
   },
   {
-   "id": 451,
+   "id": 450,
    "name": "Norah Jones",
    "region": "quiet_woods",
    "district": "quiet_woods:pinned",
@@ -9585,31 +9591,7 @@
    "tier": null
   },
   {
-   "id": 321,
-   "name": "Rasputina",
-   "region": "outer_isles",
-   "district": "outer_isles:override",
-   "size": "waystation",
-   "auto_size": "waystation",
-   "score": 3.0,
-   "xy": [
-    933.0,
-    280.0
-   ],
-   "region_uv": [
-    0.6875,
-    2.7708
-   ],
-   "flags": {
-    "unvisited": true
-   },
-   "src": "potential: Union Stage 2027-04-15",
-   "times_seen": 0,
-   "vip": 0,
-   "tier": "Strong"
-  },
-  {
-   "id": 323,
+   "id": 322,
    "name": "Rebecca Porter",
    "region": "heartland",
    "district": "heartland:d6",
@@ -9631,7 +9613,7 @@
    "tier": null
   },
   {
-   "id": 324,
+   "id": 323,
    "name": "Rebirth Brass Band",
    "label": "Rebirth",
    "region": "river_port",
@@ -9654,7 +9636,7 @@
    "tier": "Lower"
   },
   {
-   "id": 326,
+   "id": 325,
    "name": "Rhiannon Giddens",
    "region": "quiet_woods",
    "district": "quiet_woods:override",
@@ -9676,7 +9658,7 @@
    "tier": "Strong"
   },
   {
-   "id": 327,
+   "id": 326,
    "name": "Rich Ruth",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -9698,7 +9680,7 @@
    "tier": null
   },
   {
-   "id": 329,
+   "id": 328,
    "name": "Rival Sons",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -9720,7 +9702,7 @@
    "tier": null
   },
   {
-   "id": 330,
+   "id": 329,
    "name": "Robben Ford",
    "region": "amplified_range",
    "district": "amplified_range:d4",
@@ -9744,7 +9726,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 331,
+   "id": 330,
    "name": "Robert Cray Band",
    "label": "Robert Cray",
    "region": "amplified_range",
@@ -9769,7 +9751,7 @@
    "tier": null
   },
   {
-   "id": 332,
+   "id": 331,
    "name": "Robert Jon & The Wreck",
    "label": "Robert Jon",
    "region": "amplified_range",
@@ -9792,7 +9774,7 @@
    "tier": "Strong"
   },
   {
-   "id": 333,
+   "id": 332,
    "name": "Robert Randolph",
    "region": "slide_foothills",
    "district": "slide_foothills:d1",
@@ -9814,7 +9796,7 @@
    "tier": "Strong"
   },
   {
-   "id": 335,
+   "id": 334,
    "name": "Roger Waters",
    "region": "amplified_range",
    "district": "amplified_range:d7",
@@ -9836,7 +9818,7 @@
    "tier": null
   },
   {
-   "id": 337,
+   "id": 336,
    "name": "Ruthie Foster",
    "region": "delta_coast",
    "district": "delta_coast:d5",
@@ -9858,7 +9840,7 @@
    "tier": "Strong"
   },
   {
-   "id": 338,
+   "id": 337,
    "name": "Sabine McCalla",
    "region": "quiet_woods",
    "district": "quiet_woods:d2",
@@ -9880,7 +9862,7 @@
    "tier": "Medium"
   },
   {
-   "id": 339,
+   "id": 338,
    "name": "Sadia Bangura",
    "region": "delta_coast",
    "district": "delta_coast:d6",
@@ -9902,7 +9884,7 @@
    "tier": null
   },
   {
-   "id": 340,
+   "id": 339,
    "name": "Sadurn",
    "region": "outer_isles",
    "district": "outer_isles:arrivals",
@@ -9924,7 +9906,7 @@
    "tier": null
   },
   {
-   "id": 342,
+   "id": 341,
    "name": "Sam Amidon",
    "region": "quiet_woods",
    "district": "quiet_woods:d4",
@@ -9946,7 +9928,7 @@
    "tier": null
   },
   {
-   "id": 344,
+   "id": 343,
    "name": "Samantha Fish",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -9971,7 +9953,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 347,
+   "id": 346,
    "name": "Sarah McLachlan",
    "region": "quiet_woods",
    "district": "quiet_woods:d1",
@@ -9993,7 +9975,7 @@
    "tier": null
   },
   {
-   "id": 349,
+   "id": 348,
    "name": "Scott Tournet",
    "region": "amplified_range",
    "district": "amplified_range:d1",
@@ -10015,7 +9997,7 @@
    "tier": null
   },
   {
-   "id": 352,
+   "id": 351,
    "name": "Selwyn Birchwood",
    "region": "slide_foothills",
    "district": "slide_foothills:d1",
@@ -10037,7 +10019,7 @@
    "tier": "Strong"
   },
   {
-   "id": 353,
+   "id": 352,
    "name": "Sgt. Splendor",
    "region": "slide_foothills",
    "district": "slide_foothills:pinned",
@@ -10059,7 +10041,7 @@
    "tier": null
   },
   {
-   "id": 354,
+   "id": 353,
    "name": "Shakey Graves",
    "region": "quiet_woods",
    "district": "quiet_woods:d6",
@@ -10081,7 +10063,7 @@
    "tier": "Strong"
   },
   {
-   "id": 355,
+   "id": 354,
    "name": "Shaw Davis & The Black Ties",
    "label": "Black Ties",
    "region": "amplified_range",
@@ -10104,7 +10086,7 @@
    "tier": "Strong"
   },
   {
-   "id": 356,
+   "id": 355,
    "name": "Shawn James",
    "region": "quiet_woods",
    "district": "quiet_woods:d10",
@@ -10126,7 +10108,7 @@
    "tier": "Strong"
   },
   {
-   "id": 357,
+   "id": 356,
    "name": "Shawn Pittman",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -10150,7 +10132,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 358,
+   "id": 357,
    "name": "Shemekia Copeland",
    "region": "delta_coast",
    "district": "delta_coast:d1",
@@ -10172,7 +10154,7 @@
    "tier": "Strong"
   },
   {
-   "id": 359,
+   "id": 358,
    "name": "Shovels & Rope",
    "region": "heartland",
    "district": "heartland:d2",
@@ -10194,7 +10176,7 @@
    "tier": "Strong"
   },
   {
-   "id": 361,
+   "id": 360,
    "name": "Sierra Hull",
    "region": "heartland",
    "district": "heartland:d5",
@@ -10216,7 +10198,7 @@
    "tier": "Medium"
   },
   {
-   "id": 362,
+   "id": 361,
    "name": "Sir Chloe",
    "region": "amplified_range",
    "district": "amplified_range:d13",
@@ -10238,7 +10220,7 @@
    "tier": null
   },
   {
-   "id": 363,
+   "id": 362,
    "name": "Skribe",
    "region": "delta_coast",
    "district": "delta_coast:pinned",
@@ -10260,7 +10242,7 @@
    "tier": null
   },
   {
-   "id": 364,
+   "id": 363,
    "name": "Slash",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -10282,7 +10264,7 @@
    "tier": null
   },
   {
-   "id": 365,
+   "id": 364,
    "name": "Sona Jobarteh",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -10304,7 +10286,7 @@
    "tier": null
   },
   {
-   "id": 366,
+   "id": 365,
    "name": "Sonny Landreth",
    "region": "slide_foothills",
    "district": "slide_foothills:outskirts",
@@ -10326,7 +10308,7 @@
    "tier": "Strong"
   },
   {
-   "id": 367,
+   "id": 366,
    "name": "Soul Coughing",
    "region": "amplified_range",
    "district": "amplified_range:override",
@@ -10348,7 +10330,7 @@
    "tier": null
   },
   {
-   "id": 368,
+   "id": 367,
    "name": "Soul Miners Union",
    "region": "amplified_range",
    "district": "amplified_range:d5",
@@ -10370,7 +10352,7 @@
    "tier": null
   },
   {
-   "id": 370,
+   "id": 369,
    "name": "Southern Avenue",
    "region": "delta_coast",
    "district": "delta_coast:d6",
@@ -10394,7 +10376,7 @@
    "tier": "Strong"
   },
   {
-   "id": 371,
+   "id": 370,
    "name": "Sparkbird",
    "region": "quiet_woods",
    "district": "quiet_woods:d8",
@@ -10416,7 +10398,7 @@
    "tier": "Strong"
   },
   {
-   "id": 372,
+   "id": 371,
    "name": "Spartan Jet-Plex",
    "region": "quiet_woods",
    "district": "quiet_woods:d8",
@@ -10438,7 +10420,7 @@
    "tier": null
   },
   {
-   "id": 373,
+   "id": 372,
    "name": "Spring Heeled Jack",
    "region": "river_port",
    "district": "river_port:d6",
@@ -10460,7 +10442,7 @@
    "tier": null
   },
   {
-   "id": 375,
+   "id": 374,
    "name": "St. Paul & The Broken Bones",
    "label": "Broken Bones",
    "region": "river_port",
@@ -10485,7 +10467,7 @@
    "tier": "Medium"
   },
   {
-   "id": 377,
+   "id": 376,
    "name": "Stephen Wilson Jr",
    "region": "heartland",
    "district": "heartland:override",
@@ -10507,7 +10489,7 @@
    "tier": null
   },
   {
-   "id": 378,
+   "id": 377,
    "name": "Steve Earle",
    "region": "heartland",
    "district": "heartland:d6",
@@ -10529,7 +10511,7 @@
    "tier": null
   },
   {
-   "id": 379,
+   "id": 378,
    "name": "Steve Miller Band",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -10553,7 +10535,7 @@
    "tier": null
   },
   {
-   "id": 380,
+   "id": 379,
    "name": "Steve Vai",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -10575,7 +10557,7 @@
    "tier": "Strong"
   },
   {
-   "id": 381,
+   "id": 380,
    "name": "Stevie Nicks",
    "region": "quiet_woods",
    "district": "quiet_woods:override",
@@ -10597,7 +10579,7 @@
    "tier": null
   },
   {
-   "id": 446,
+   "id": 445,
    "name": "Sting",
    "region": "amplified_range",
    "district": "amplified_range:d7",
@@ -10622,7 +10604,7 @@
    "legacy_shows": 4
   },
   {
-   "id": 382,
+   "id": 381,
    "name": "Sue Foley",
    "region": "amplified_range",
    "district": "amplified_range:d1",
@@ -10646,7 +10628,7 @@
    "tier": "Strong"
   },
   {
-   "id": 383,
+   "id": 382,
    "name": "Sugar Ray",
    "region": "amplified_range",
    "district": "amplified_range:d8",
@@ -10668,7 +10650,7 @@
    "tier": null
   },
   {
-   "id": 384,
+   "id": 383,
    "name": "Sugaray Rayford",
    "region": "river_port",
    "district": "river_port:override",
@@ -10692,7 +10674,7 @@
    "tier": "Strong"
   },
   {
-   "id": 385,
+   "id": 384,
    "name": "Sunny War",
    "region": "delta_coast",
    "district": "delta_coast:override",
@@ -10716,7 +10698,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 387,
+   "id": 386,
    "name": "Sushi Soucy",
    "region": "quiet_woods",
    "district": "quiet_woods:d8",
@@ -10738,7 +10720,7 @@
    "tier": null
   },
   {
-   "id": 388,
+   "id": 387,
    "name": "Suzanne Vega",
    "region": "quiet_woods",
    "district": "quiet_woods:d1",
@@ -10760,7 +10742,7 @@
    "tier": "Strong"
   },
   {
-   "id": 389,
+   "id": 388,
    "name": "Sweet Leda",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -10782,7 +10764,7 @@
    "tier": null
   },
   {
-   "id": 390,
+   "id": 389,
    "name": "Tab Benoit",
    "region": "river_port",
    "district": "river_port:override",
@@ -10804,7 +10786,7 @@
    "tier": "Strong"
   },
   {
-   "id": 392,
+   "id": 391,
    "name": "Taj Farrant",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -10826,7 +10808,7 @@
    "tier": "Strong"
   },
   {
-   "id": 393,
+   "id": 392,
    "name": "Taj Mahal",
    "region": "delta_coast",
    "district": "delta_coast:d2",
@@ -10850,7 +10832,7 @@
    "tier": "Strong"
   },
   {
-   "id": 394,
+   "id": 393,
    "name": "TajMo: The Taj Mahal & Keb' Mo' Band",
    "label": "TajMo",
    "region": "delta_coast",
@@ -10873,7 +10855,7 @@
    "tier": null
   },
   {
-   "id": 395,
+   "id": 394,
    "name": "Tal Wilkenfeld",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -10895,7 +10877,7 @@
    "tier": "Lower"
   },
   {
-   "id": 396,
+   "id": 395,
    "name": "Talia Segal",
    "region": "outer_isles",
    "district": "outer_isles:outskirts",
@@ -10919,7 +10901,7 @@
    "tier": null
   },
   {
-   "id": 397,
+   "id": 396,
    "name": "Tall Heights",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -10941,7 +10923,7 @@
    "tier": null
   },
   {
-   "id": 398,
+   "id": 397,
    "name": "Taylor Ashton",
    "region": "quiet_woods",
    "district": "quiet_woods:d3",
@@ -10963,7 +10945,7 @@
    "tier": "Medium"
   },
   {
-   "id": 399,
+   "id": 398,
    "name": "Tedeschi Trucks Band",
    "label": "Tedeschi Trucks",
    "region": "slide_foothills",
@@ -11544,7 +11526,7 @@
    "tier": null
   },
   {
-   "id": 325,
+   "id": 324,
    "name": "The Record Company",
    "label": "Record Company",
    "region": "amplified_range",
@@ -11569,7 +11551,7 @@
    "tier": "Medium"
   },
   {
-   "id": 336,
+   "id": 335,
    "name": "The Roots",
    "label": "Roots",
    "region": "outer_isles",
@@ -11593,7 +11575,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 351,
+   "id": 350,
    "name": "The Secret Sisters",
    "label": "Secret Sisters",
    "region": "heartland",
@@ -11616,7 +11598,7 @@
    "tier": null
   },
   {
-   "id": 360,
+   "id": 359,
    "name": "The Side Cars Band",
    "label": "Side Cars",
    "region": "outer_isles",
@@ -11639,7 +11621,7 @@
    "tier": null
   },
   {
-   "id": 369,
+   "id": 368,
    "name": "The Soul Rebels",
    "label": "Soul Rebels",
    "region": "river_port",
@@ -11662,7 +11644,7 @@
    "tier": "Medium"
   },
   {
-   "id": 376,
+   "id": 375,
    "name": "The Steepwater Band",
    "label": "Steepwater",
    "region": "slide_foothills",
@@ -11685,7 +11667,7 @@
    "tier": null
   },
   {
-   "id": 400,
+   "id": 399,
    "name": "The Teskey Brothers",
    "label": "Teskey Brothers",
    "region": "delta_coast",
@@ -11710,7 +11692,7 @@
    "tier": "Medium"
   },
   {
-   "id": 420,
+   "id": 419,
    "name": "The Wailin' Jennys",
    "region": "quiet_woods",
    "district": "quiet_woods:d5",
@@ -11734,7 +11716,7 @@
    "tier": "Strong"
   },
   {
-   "id": 422,
+   "id": 421,
    "name": "The War and Treaty",
    "label": "War and Treaty",
    "region": "heartland",
@@ -11757,7 +11739,7 @@
    "tier": "Strong"
   },
   {
-   "id": 427,
+   "id": 426,
    "name": "The Wildmans",
    "label": "Wildmans",
    "region": "heartland",
@@ -11780,7 +11762,7 @@
    "tier": "Medium"
   },
   {
-   "id": 429,
+   "id": 428,
    "name": "The Wood Brothers",
    "label": "Wood Brothers",
    "region": "heartland",
@@ -11803,7 +11785,7 @@
    "tier": "Strong"
   },
   {
-   "id": 401,
+   "id": 400,
    "name": "They Might Be Giants",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -11825,7 +11807,7 @@
    "tier": null
   },
   {
-   "id": 402,
+   "id": 401,
    "name": "Tiera Kennedy",
    "region": "heartland",
    "district": "heartland:d1",
@@ -11847,7 +11829,7 @@
    "tier": null
   },
   {
-   "id": 403,
+   "id": 402,
    "name": "Tinsley Ellis",
    "region": "amplified_range",
    "district": "amplified_range:d4",
@@ -11871,7 +11853,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 405,
+   "id": 404,
    "name": "Tommy Castro & the Painkillers",
    "label": "Tommy Castro",
    "region": "amplified_range",
@@ -11896,7 +11878,7 @@
    "tier": null
   },
   {
-   "id": 406,
+   "id": 405,
    "name": "Tommy Emmanuel",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -11918,7 +11900,7 @@
    "tier": "Strong"
   },
   {
-   "id": 407,
+   "id": 406,
    "name": "Tommy Prine",
    "region": "heartland",
    "district": "heartland:outskirts",
@@ -11940,7 +11922,7 @@
    "tier": null
   },
   {
-   "id": 409,
+   "id": 408,
    "name": "Tori Amos",
    "region": "quiet_woods",
    "district": "quiet_woods:d1",
@@ -11962,7 +11944,7 @@
    "tier": null
   },
   {
-   "id": 410,
+   "id": 409,
    "name": "Tracy Chapman",
    "region": "quiet_woods",
    "district": "quiet_woods:d5",
@@ -11986,7 +11968,7 @@
    "tier": "Medium"
   },
   {
-   "id": 411,
+   "id": 410,
    "name": "Trappers Pass",
    "region": "heartland",
    "district": "heartland:override",
@@ -12008,7 +11990,7 @@
    "tier": null
   },
   {
-   "id": 412,
+   "id": 411,
    "name": "Trombone Shorty & Orleans Avenue",
    "label": "Trombone Shorty",
    "region": "river_port",
@@ -12031,7 +12013,7 @@
    "tier": "Strong"
   },
   {
-   "id": 413,
+   "id": 412,
    "name": "Valerie June",
    "region": "heartland",
    "district": "heartland:d3",
@@ -12055,7 +12037,7 @@
    "tier": "Strong"
   },
   {
-   "id": 414,
+   "id": 413,
    "name": "Valley",
    "region": "outer_isles",
    "district": "outer_isles:d1",
@@ -12077,7 +12059,7 @@
    "tier": null
   },
   {
-   "id": 415,
+   "id": 414,
    "name": "Vanessa Collier",
    "region": "river_port",
    "district": "river_port:override",
@@ -12101,7 +12083,7 @@
    "tier": "Strong"
   },
   {
-   "id": 419,
+   "id": 418,
    "name": "ViRG",
    "region": "outer_isles",
    "district": "outer_isles:outskirts",
@@ -12123,7 +12105,7 @@
    "tier": null
   },
   {
-   "id": 417,
+   "id": 416,
    "name": "Victor Wooten",
    "region": "river_port",
    "district": "river_port:d3",
@@ -12145,7 +12127,7 @@
    "tier": null
   },
   {
-   "id": 418,
+   "id": 417,
    "name": "Violent Femmes",
    "region": "amplified_range",
    "district": "amplified_range:d10",
@@ -12167,7 +12149,7 @@
    "tier": null
   },
   {
-   "id": 421,
+   "id": 420,
    "name": "Walter Trout",
    "region": "amplified_range",
    "district": "amplified_range:d4",
@@ -12191,7 +12173,7 @@
    "tier": "Strong"
   },
   {
-   "id": 424,
+   "id": 423,
    "name": "Waxahatchee",
    "region": "quiet_woods",
    "district": "quiet_woods:d7",
@@ -12215,7 +12197,7 @@
    "tier": "Medium"
   },
   {
-   "id": 425,
+   "id": 424,
    "name": "Weyes Blood",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -12237,7 +12219,7 @@
    "tier": null
   },
   {
-   "id": 426,
+   "id": 425,
    "name": "Whitney Mongé",
    "region": "quiet_woods",
    "district": "quiet_woods:override",
@@ -12259,7 +12241,7 @@
    "tier": "Medium"
   },
   {
-   "id": 428,
+   "id": 427,
    "name": "Willie Nelson",
    "region": "heartland",
    "district": "heartland:d7",
@@ -12283,7 +12265,7 @@
    "tier": null
   },
   {
-   "id": 430,
+   "id": 429,
    "name": "Wu-Tang Clan",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -12305,7 +12287,7 @@
    "tier": null
   },
   {
-   "id": 432,
+   "id": 431,
    "name": "Yasmin Williams",
    "region": "quiet_woods",
    "district": "quiet_woods:d4",
@@ -12327,7 +12309,7 @@
    "tier": "Strong"
   },
   {
-   "id": 433,
+   "id": 432,
    "name": "Yola (DJ)",
    "region": "heartland",
    "district": "heartland:d1",
@@ -12349,7 +12331,7 @@
    "tier": null
   },
   {
-   "id": 434,
+   "id": 433,
    "name": "Young Dubliners",
    "region": "outer_isles",
    "district": "outer_isles:d4",
@@ -12371,7 +12353,7 @@
    "tier": "Strong"
   },
   {
-   "id": 435,
+   "id": 434,
    "name": "Yutzi",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -12393,7 +12375,7 @@
    "tier": null
   },
   {
-   "id": 436,
+   "id": 435,
    "name": "Z-Trip",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -12415,7 +12397,7 @@
    "tier": null
   },
   {
-   "id": 442,
+   "id": 441,
    "name": "ZZ Top",
    "region": "amplified_range",
    "district": "amplified_range:d3",
@@ -12437,7 +12419,7 @@
    "tier": null
   },
   {
-   "id": 443,
+   "id": 442,
    "name": "ZZ Ward",
    "region": "river_port",
    "district": "river_port:d7",
@@ -12461,7 +12443,7 @@
    "tier": "Strong"
   },
   {
-   "id": 437,
+   "id": 436,
    "name": "Zach Bryan",
    "region": "heartland",
    "district": "heartland:d7",
@@ -12483,7 +12465,7 @@
    "tier": null
   },
   {
-   "id": 438,
+   "id": 437,
    "name": "Zach Person",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -12505,7 +12487,7 @@
    "tier": null
   },
   {
-   "id": 439,
+   "id": 438,
    "name": "Zakk Wylde",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -12527,7 +12509,7 @@
    "tier": null
   },
   {
-   "id": 440,
+   "id": 439,
    "name": "Zedicus & Abyssinia Roots",
    "label": "Zedicus",
    "region": "outer_isles",
@@ -12550,7 +12532,7 @@
    "tier": null
   },
   {
-   "id": 441,
+   "id": 440,
    "name": "Ziggy Marley",
    "region": "river_port",
    "district": "river_port:d1",
