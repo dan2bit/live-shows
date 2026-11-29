@@ -95,10 +95,32 @@ The rhbl account cannot see the dan2bit inbox, so receipt gaps are inferred:
 An impulse buy with no prior trigger is undetectable until forwarded — say so
 only if Dan asks why something was missed.
 
-### 2d — Report
+### 2d — Items-to-bring nudge
+
+For each `live_shows_current.tsv` row with Status `upcoming` and a show date
+inside the next **14 days**, list the unsigned ledger items for its bill:
+`python3 tools/items/ledger.py bring --show YYYY-MM-DD` from a checkout, or
+read `data/items.tsv` for received physical rows with no entry in
+`data/show_goals/item_signatures.tsv` whose artist is the headliner, a
+supporting act, or tied to one by an `of <band>` attribution in the signature
+logs.
+
+Where items come back, read the show's Dan Concert Calendar event
+(`redhat.bootlegs@gmail.com`, never `primary`). If its description has no
+`Bring:` line, nudge: "[Artist] is in N days - unsigned items for this bill:
+[items]. Nothing on the calendar event yet." An event that already carries a
+`Bring:` line, `Bring: nothing` included, means the question was asked: skip
+it silently, as for a show with no unsigned items.
+
+The nudge is a prompt only. What to bring is Dan's choice, and writing it to
+the event follows `CALENDAR_WORKFLOWS.md` -> Show-Goals Check, Step D, on his
+go-ahead. If calendar tools are unavailable, list the items without the event
+check and say the events could not be read.
+
+### 2e — Report
 
 Present one compact summary: queue table, days-since-last-run, and any nudges
-from 2b/2c. Recommend a run order — Routines 1 and 2 first (rare,
+from 2b/2c/2d. Recommend a run order — Routines 1 and 2 first (rare,
 high-stakes writes), then the bulk sift of 3/4/5, then 6, then the automated
 digests 7/8/9 and Bandcamp mail 10 — and let Dan pick.
 Do not start processing threads until Dan chooses.

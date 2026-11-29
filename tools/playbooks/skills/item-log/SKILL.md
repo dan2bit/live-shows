@@ -129,9 +129,29 @@ explicitly surfaced, not assumed.
   Accept "none yet" - leave `photo_ref` as `-`. Nothing else is needed: the
   item then shows up in `python3 tools/items/ledger.py needs-photo`, and Dan
   can file the photo later from a `Photos:` issue comment with `item=N`.
+- **Exception - an unsigned CD or LP gets no photo prompt.** A release is
+  photographed once it is signed, not before: leave `photo_ref` as `-`, do
+  not ask, and do not list it as an expected photo on a photo issue.
+  `needs-photo` leaves it out until it has a signature row. Unsigned picks,
+  setlists and posters are still prompted for.
 - **Duplicate-URL check:** if the supplied photo URL already appears on a
   DIFFERENT item, flag it as a probable paste error and re-confirm before
   proceeding.
+
+## Unsigned items and the bring list
+
+An unsigned item Dan might get signed later is an ordinary ledger row with no
+signature rows - "I still have an unsigned X" is an Insert like any other.
+There is no separate list and no flag saying an item is wanted signed.
+
+- `python3 tools/items/ledger.py bring [--show DATE | --artist NAME]` lists
+  the unsigned physical items for the acts on an upcoming bill. It is a
+  prompt: Dan decides each time what to bring, and the choice goes on that
+  show's calendar event as a `Bring:` line (`CALENDAR_WORKFLOWS.md`,
+  Show-Goals Check, Step D).
+- When show notes say an item came back signed, find its existing row and
+  add the signature row(s) with the signing show's date and venue. Never add
+  a second item for it. Then prompt for the photo, which is owed from now.
 
 ## Step 4 - Preview before committing
 
