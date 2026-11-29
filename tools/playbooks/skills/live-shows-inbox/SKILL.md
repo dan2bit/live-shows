@@ -83,6 +83,14 @@ The rhbl account cannot see the dan2bit inbox, so receipt gaps are inferred:
    Private Notes carry an `in-page purchase YYYY-MM-DD` marker but no order
    number → search `label:ticket-receipt` (processed or not) for the artist;
    no thread → Dan bought via the site modal and never forwarded the receipt.
+   **A paper ticket has no receipt to forward.** Skip a row silently when its
+   Private Notes say `paper ticket`, `will call` or `no email receipt` (any
+   case), or when the public row's `Ticket Access` says paper. Skip a row whose
+   show date is already past as well: a missing receipt for a show that has
+   happened is not worth a nudge. When Dan answers a nudge with "paper
+   ticket", offer to append `paper ticket, no email receipt` to that row's
+   Private Notes (private repo `main`, on his go-ahead) so later triage
+   stays quiet.
 2. **Buy row past its window:** a `Buy` decision in `live_shows_potential.tsv`
    whose `Watching For` on-sale date is past → either bought-but-not-forwarded
    or not yet bought. Nudge either way.
