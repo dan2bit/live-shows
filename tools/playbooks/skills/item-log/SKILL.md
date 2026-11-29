@@ -149,6 +149,11 @@ There is no separate list and no flag saying an item is wanted signed.
   prompt: Dan decides each time what to bring, and the choice goes on that
   show's calendar event as a `Bring:` line (`CALENDAR_WORKFLOWS.md`,
   Show-Goals Check, Step D).
+- `bring` also lists one kind of signed item: a release of a joint billing
+  that one of its principals has not signed yet, marked
+  `signed, not yet by <name>`. File such a release under the billing's name
+  (`Blood Brothers`), with each signer `of <billing>`; the principals come
+  from the `joint-set` rows of `data/bill_annotations.tsv`.
 - An item Dan approves for a show is also recorded in
   `data/show_goals/bring.tsv` with
   `python3 tools/items/ledger.py bring --show DATE --approve N`. That row is

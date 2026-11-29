@@ -144,6 +144,10 @@ python3 tools/items/ledger.py bring --show YYYY-MM-DD
 
 It matches the headliner and every supporting act, plus items tied to an act by an
 `of <band>` attribution in the signature logs (a member's solo CD for the band's show).
+It also lists a signed release of a joint billing that one of its principals has not signed
+yet (a Blood Brothers CD signed by Mike Zito comes up for an Albert Castiglia show), marked
+`signed, not yet by <name>`. The principals come from the `joint-set` rows of
+`data/bill_annotations.tsv`.
 Without a checkout, the same answer comes from reading `data/items.tsv` for rows with no
 entry in `data/show_goals/item_signatures.tsv`.
 
