@@ -53,7 +53,12 @@ bring answers "what could go to this show to be signed?". It lists every
 received, unsigned physical item whose artist is on an upcoming bill, as
 headliner or support, or is tied to an act on it by an `of <band>` attribution
 in the item, hat or book signature logs (a member's solo CD for the band's
-show, and the other way round). With no argument it covers every upcoming show
+show, and the other way round). It also lists a signed item of a joint
+billing that one of the billing's principals has not signed yet, for that
+principal's own show or the billing's: the `joint-set` principal rows of
+data/bill_annotations.tsv name them, and the line says whose signature the
+item still lacks. No other signed item is listed. With no
+argument it covers every upcoming show
 in data/live_shows_current.tsv; --show narrows it to one night and --artist
 asks about named acts instead. It only lists. Nothing is marked as wanted or
 brought in the ledger itself: the choice is made by hand each time and written
@@ -91,6 +96,9 @@ PLANS = REPO_ROOT / "data" / "show_goals" / "bring.tsv"
 MEMBER_LOGS = (SIGNATURES,
                REPO_ROOT / "data" / "show_goals" / "hat_signatures.tsv",
                REPO_ROOT / "data" / "show_goals" / "book_signatures.tsv")
+# Joint billings: a `principal` row with shape `joint-set` names an act that
+# performs under the billing's name.
+BILLINGS = REPO_ROOT / "data" / "bill_annotations.tsv"
 
 ITEM_COLS = ["item_id", "artist", "title", "kind", "acquired", "paid", "acquired_date",
              "venue", "status", "photo_ref", "source_key", "notes"]
@@ -354,13 +362,40 @@ def _memberships(nf):
     return pairs
 
 
+def _principals(nf):
+    """[(act, act keys, billing keys)] for each principal of a joint-set
+    billing: acts that perform as one, so a release under the billing's name
+    is theirs together. Co-bills with separate or alternating sets are left
+    out. A billing is keyed by its own name, not by the acts named inside it."""
+    out, seen = [], set()
+    for r in _rows(BILLINGS):
+        act = (r.get("Act") or "").strip()
+        billing = (r.get("Billing") or "").strip()
+        if not (act and billing) or (act, billing) in seen:
+            continue
+        if ((r.get("Role") or "").strip() == "principal"
+                and (r.get("Shape") or "").strip() == "joint-set"):
+            seen.add((act, billing))
+            out.append((act, set(nf.identity_keys(act)), set(nf.identity_keys(billing))))
+    return out
+
+
 def _matcher():
-    """A function (acts) -> [(item, via, act)]: the unsigned items for those
-    acts, in item order. `act` is the act on the bill the item matched; `via`
-    repeats it when the link is a membership and not the item's own artist."""
+    """A function (acts) -> [(item, via, act, lacks)]: the items those acts
+    could sign, in item order. `act` is the act on the bill the item matched;
+    `via` repeats it when the link is a membership and not the item's own
+    artist; `lacks` is empty for an unsigned item and, for a signed one, names
+    the principal who has not signed it."""
     nf = _name_forms()
     pairs = _memberships(nf)
+    principals = _principals(nf)
     pool = [(it, _keys(nf, it["artist"])) for it in unsigned_items()]
+    sigs = load_signatures()
+    signed = [(it, _keys(nf, it["artist"]),
+               [set(nf.identity_keys(g["signer"])) for g in sigs[it["item_id"]]])
+              for it in load_items()
+              if it["status"] == "received" and it["kind"] not in DIGITAL_KINDS
+              and it["item_id"] in sigs]
 
     def match(acts):
         found = {}
@@ -374,17 +409,31 @@ def _matcher():
                     related |= band
             for it, keys in pool:
                 if keys & own:
-                    found[it["item_id"]] = (it, "", act)
+                    found[it["item_id"]] = (it, "", act, "")
                 elif keys & related and it["item_id"] not in found:
-                    found[it["item_id"]] = (it, act, act)
+                    found[it["item_id"]] = (it, act, act, "")
+            # A signed item of a joint billing still lacks one of its
+            # principals: listed for that principal, billed alone or named
+            # inside the billing, and for the billing itself.
+            for party in [act] + [c for c in nf.bill_components(act) if c != act]:
+                mine = set(nf.identity_keys(party.strip(" ()")))
+                for name, who, billing in principals:
+                    if not (mine & who or mine & billing):
+                        continue
+                    for it, keys, signers in signed:
+                        if it["item_id"] in found or not keys & billing:
+                            continue
+                        if any(g & who for g in signers):
+                            continue
+                        found[it["item_id"]] = (it, "" if mine & billing else act, act, name)
         return [found[k] for k in sorted(found, key=int)]
 
     return match, nf
 
 
 def bring(show=None, artists=None):
-    """Unsigned items that could go to a show to be signed, as
-    [{"date", "bill", "venue", "items": [(item, via, act)]}]. `artists` asks about
+    """Items that could go to a show to be signed, as
+    [{"date", "bill", "venue", "items": [(item, via, act, lacks)]}]. `artists` asks about
     named acts; otherwise upcoming shows are read from live_shows_current.tsv,
     all of them or only the night `show` names. Shows with nothing to bring
     are left out."""
@@ -419,7 +468,7 @@ def approve(show, item_ids):
         sys.exit("--approve needs --show YYYY-MM-DD")
     offered = {}
     for b in bring(show):
-        for it, via, act in b["items"]:
+        for it, via, act, lacks in b["items"]:
             offered[it["item_id"]] = (it, act)
     rows = _read(PLANS, PLAN_COLS) if PLANS.exists() else []
     have = set((r["show_date"], r["item_id"]) for r in rows)
@@ -427,7 +476,7 @@ def approve(show, item_ids):
     for raw in item_ids:
         item_id = str(raw).strip()
         if item_id not in offered:
-            sys.exit("item %s is not an unsigned item for the bill on %s; "
+            sys.exit("item %s is not an item `bring` lists for the bill on %s; "
                      "see `ledger.py bring --show %s`" % (item_id, show, show))
         it, act = offered[item_id]
         if (show, item_id) in have:
@@ -550,7 +599,7 @@ def main():
     p.add_argument("--markdown", action="store_true", help="a checklist to paste into an issue")
     p.add_argument("--with-unsigned-releases", action="store_true",
                    help="also list unsigned CDs and LPs, which wait for a signature")
-    p = sub.add_parser("bring", help="unsigned items from the acts on an upcoming bill")
+    p = sub.add_parser("bring", help="items the acts on an upcoming bill could sign")
     p.add_argument("--show", metavar="DATE", help="only the show on this night (YYYY-MM-DD)")
     p.add_argument("--artist", action="append", help="ask about this act instead; repeatable")
     p.add_argument("--approve", action="append", metavar="ITEM",
@@ -614,10 +663,11 @@ def main():
         bills = bring(args.show, args.artist)
         for b in bills:
             print("  ".join(x for x in (b["date"], b["bill"], "(%s)" % b["venue"] if b["venue"] else "") if x))
-            for it, via, act in b["items"]:
+            for it, via, act, lacks in b["items"]:
+                why = "signed, not yet by %s" % lacks if lacks else "via %s" % via if via else ""
                 print(("  %4s  %-26s  %-40s  %s" % (it["item_id"], it["artist"][:26], _label(it)[:40],
-                                                    "via %s" % via if via else "")).rstrip())
-        print("%d bill(s) with unsigned items. Choose what to bring by hand; the choice goes on "
+                                                    why)).rstrip())
+        print("%d bill(s) with items to bring. Choose what to bring by hand; the choice goes on "
               "the calendar event as a `Bring:` line." % len(bills), file=sys.stderr)
     elif args.cmd == "show":
         it = get_item(args.item)
