@@ -602,6 +602,64 @@ def _backoff(attempt: int, reason: str) -> None:
     time.sleep(delay)
 
 
+EXPECTED_HANDLE = os.environ.get("YOUTUBE_CHANNEL_HANDLE", "dan2bit")
+
+
+def channel_identity(youtube):
+    """(title, handle, channel id) of the channel the token acts as, or None.
+
+    None means the identity owns no channel at all, which is what choosing a
+    plain Google account in the consent flow produces.
+    """
+    resp = youtube.channels().list(part="snippet", mine=True).execute()
+    items = resp.get("items", [])
+    if not items:
+        return None
+    snippet = items[0]["snippet"]
+    return snippet.get("title", "?"), snippet.get("customUrl", ""), items[0]["id"]
+
+
+def require_channel(youtube) -> None:
+    """Exit unless the token acts as the expected channel.
+
+    Asked once, before the first upload: a token for the wrong identity fails
+    every clip the same way, and each failed attempt still counts against the
+    day's upload allowance.
+    """
+    identity = channel_identity(youtube)
+    fix = ("Delete token.json next to this script, run --auth-only, and pick "
+           f"the @{EXPECTED_HANDLE} brand channel in the consent screen.")
+    if identity is None:
+        sys.exit("STOPPED before uploading: the token is for an identity that "
+                 "owns no channel - the wrong account was chosen in the "
+                 f"consent flow.\n{fix}")
+    title, handle, _ = identity
+    if handle.lstrip("@").lower() != EXPECTED_HANDLE.lower():
+        sys.exit(f"STOPPED before uploading: the token is for {title} "
+                 f"({handle or 'no handle'}), not @{EXPECTED_HANDLE}.\n{fix}\n"
+                 "(Set YOUTUBE_CHANNEL_HANDLE if a different channel is meant.)")
+
+
+def run_stopper(error) -> str:
+    """Why this error will repeat for every remaining clip, or "" if it won't.
+
+    "quota" is the daily upload allowance; "auth" is a token that cannot act
+    on the channel. Either one makes the rest of the queue pointless, and
+    every further attempt is spent for nothing.
+    """
+    status = getattr(getattr(error, "resp", None), "status", None)
+    text = str(error)
+    if type(error).__name__ == "RefreshError" or "invalid_grant" in text:
+        return "auth"
+    if status == 429 or any(mark in text for mark in
+                            ("Quota exceeded", "quotaExceeded",
+                             "uploadLimitExceeded", "dailyLimitExceeded")):
+        return "quota"
+    if status in (401, 403):
+        return "auth"
+    return ""
+
+
 def pending_uploads(rows: list[dict]) -> list[dict]:
     """Rows still needing an upload: marked got, with no Video ID yet.
 
@@ -731,7 +789,12 @@ def stage_upload(args, show: dict, youtube) -> None:
         queue = queue[:args.limit]
         print(f"  --limit {args.limit}: uploading {len(queue)} this run")
 
+    if not args.dry_run:
+        require_channel(youtube)
+
     log_rows = []
+    failed   = 0
+    stopped  = ""
     for index, row in enumerate(queue, start=1):
         file_path = os.path.join(clip_dir, row["Clip"])
         title     = build_title(row, show)
@@ -765,6 +828,10 @@ def stage_upload(args, show: dict, youtube) -> None:
             row["Upload Status"] = "failed:upload"
             _persist(path, rows, dry_run=False)
             log_rows.append(_log_row(show, row, "", "failed", 0))
+            failed += 1
+            stopped = run_stopper(error)
+            if stopped:
+                break
             continue
 
         elapsed = time.monotonic() - started
@@ -793,6 +860,18 @@ def stage_upload(args, show: dict, youtube) -> None:
         print("  All clips uploaded. Monetization and Submit Rating are next, "
               "in Studio.")
     print(f"  Log: {LOG_TSV}")
+    if stopped == "quota":
+        sys.exit("\nSTOPPED: the day's upload allowance for this API project is "
+                 "used up, so the remaining clips were not attempted.\n"
+                 "It resets at midnight Pacific time. Re-run after that to "
+                 "continue; nothing uploaded so far is lost.")
+    if stopped == "auth":
+        sys.exit("\nSTOPPED: the token cannot act on the channel, so the "
+                 "remaining clips were not attempted.\n"
+                 "Delete token.json next to this script, run --auth-only, and "
+                 f"pick the @{EXPECTED_HANDLE} brand channel.")
+    if failed:
+        sys.exit(1)
 
 
 def _persist(path: str, rows: list[dict], dry_run: bool) -> None:
@@ -1068,20 +1147,20 @@ def stage_auth_only() -> None:
     see the videos. See HOWTO_CHANNEL.md → Account split.
     """
     youtube = get_authenticated_service()
-    resp = youtube.channels().list(part="snippet", mine=True).execute()
-    items = resp.get("items", [])
-    if not items:
+    identity = channel_identity(youtube)
+    if identity is None:
         sys.exit("Authenticated, but this identity owns NO channel — the "
                  "wrong account was chosen in the consent flow.\n"
-                 "rm token.json and re-run; pick the @dan2bit brand channel.")
-    snippet = items[0]["snippet"]
-    handle = snippet.get("customUrl", "")
-    print(f"Authenticated as: {snippet.get('title', '?')} "
+                 f"rm token.json and re-run; pick the @{EXPECTED_HANDLE} "
+                 "brand channel.")
+    title, handle, channel_id = identity
+    print(f"Authenticated as: {title} "
           + (f"({handle})" if handle else "")
-          + f"\n  channel id: {items[0]['id']}")
-    if handle and handle.lstrip("@").lower() != "dan2bit":
-        print("  WARNING: this is not @dan2bit. If that is unexpected, "
-              "rm token.json and re-consent as the brand channel.")
+          + f"\n  channel id: {channel_id}")
+    if handle.lstrip("@").lower() != EXPECTED_HANDLE.lower():
+        print(f"  WARNING: this is not @{EXPECTED_HANDLE}, and --upload will "
+              "refuse to run as it. rm token.json and re-consent as the "
+              "brand channel.")
 
 
 # ── cli ────────────────────────────────────────────────────────────────────
