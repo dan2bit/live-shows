@@ -312,6 +312,11 @@ if it's genuinely dead.
 queue, so re-running picks it up. Transient server errors retry automatically with
 backoff; a permanent one (bad file, rejected metadata) needs a look.
 
+**"A VPN is connected" on Upload.** The button checks `scutil --nc list` before
+anything else and stops if a VPN service is connected, because large clips crawl
+through a tunnel. Disconnect and press again. `yt_drop.py upload DIR --allow-vpn`
+skips the check. The by-hand `youtube_upload_show.py --upload` does not check.
+
 **`invalid_grant` on upload.** Token is stale. `rm token.json`, re-run, and in the
 browser pick the **@dan2bit brand channel** — not the gmail account, not
 redhat.bootlegs. (Cloud project is administered as rhbl; consent is as the brand

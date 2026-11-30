@@ -28,7 +28,8 @@ SUBCOMMANDS
                     inbox/.processed/ instead)
   rescan DIR        re-run the scan on a folder (with --show DATE), then buttons
   buttons DIR       (re)write the .command files and README for a folder
-  upload DIR        lint -> --upload --dry-run -> confirm -> --upload
+  upload DIR        VPN check -> lint -> --upload --dry-run -> confirm -> --upload
+                    (--allow-vpn skips the VPN check)
   edit DIR          --identify then --edit
   publish DIR       lint -> --apply --dry-run -> confirm -> --apply --publish
                     -> youtube_fetch.py -> youtube_create_playlists.py
@@ -443,8 +444,40 @@ def _token_hint(out):
               "consent screen - not the gmail account, not redhat.bootlegs.")
 
 
+def connected_vpns():
+    """Names of the VPN services macOS reports as connected.
+
+    Multi-gigabyte clips crawl through a tunnel, and stopping a run that is
+    already under way is messier than not starting it, so Upload asks first.
+    `scutil --nc list` prints one line per VPN service the system knows about,
+    with its state in parentheses and its name in quotes. Anywhere scutil is
+    missing or fails, the answer is "none": the check never blocks an upload
+    it cannot reason about.
+    """
+    try:
+        r = subprocess.run(["scutil", "--nc", "list"], capture_output=True,
+                           text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    names = []
+    for line in r.stdout.splitlines():
+        if "(Connected)" not in line:
+            continue
+        m = re.search(r'"([^"]+)"', line)
+        names.append(m.group(1) if m else line.strip())
+    return names
+
+
 def cmd_upload(args):
     folder = os.path.abspath(os.path.expanduser(args.dir))
+    if not getattr(args, "allow_vpn", False):
+        vpns = connected_vpns()
+        if vpns:
+            print("A VPN is connected: " + ", ".join(vpns) + "\n"
+                  "Disconnect it and press Upload again. Nothing was uploaded.\n"
+                  "(To upload through the VPN anyway, run this script's upload "
+                  "command with --allow-vpn.)")
+            return 1
     sidecar, meta = _require_manifest(folder)
     print(f"{meta.get('artist')} - {meta.get('show_date')} - {meta.get('venue', '')}")
     print(f"manifest: {manifest_triple(sidecar)[0]}\n")
@@ -659,8 +692,9 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("intake")
     p = sub.add_parser("rescan"); p.add_argument("dir"); p.add_argument("--show"); p.add_argument("--ask-date", action="store_true")
-    for name in ("buttons", "upload", "edit", "publish", "open-manifest"):
+    for name in ("buttons", "edit", "publish", "open-manifest"):
         sub.add_parser(name).add_argument("dir")
+    p = sub.add_parser("upload"); p.add_argument("dir"); p.add_argument("--allow-vpn", action="store_true")
     p = sub.add_parser("cleanup"); p.add_argument("dir"); p.add_argument("--force", action="store_true")
     sub.add_parser("install").add_argument("--inbox")
     sub.add_parser("uninstall")
