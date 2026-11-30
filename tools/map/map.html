@@ -107,6 +107,12 @@
   body.editing .stl.unplaced .halo{display:block;stroke:#FF2FA0;stroke-width:1.7;stroke-dasharray:3 1.6;}
   body.editing .stl.unpinned .halo{display:block;stroke:#FF2FA0;stroke-width:1;stroke-dasharray:1 2;opacity:.6;}
   body.editing.strays .stl.stray .halo{display:block;stroke:#C9962E;stroke-width:1.4;stroke-dasharray:4 2;}
+  /* needs-pin view: with the editor's toggle on, every settlement that carries none of the
+     three placement flags steps back and stops taking the pointer, so what is left to pin is
+     what can be seen and clicked. A finder hit and the selected mark stay lit: the first is how
+     a pinned settlement is brought back, the second keeps a mark adjustable after its pin
+     clears its flags. Routes, water and region labels are untouched - they are the landmarks. */
+  body.editing.needspin .stl:not(.unplaced):not(.unpinned):not(.stray):not(.found):not(.editsel){opacity:.12;pointer-events:none;}
   .stl.ruin .dot{fill:none;stroke:#7a5a33;stroke-width:1.5;stroke-dasharray:4.5 3.5;}
   .stl.ruin text{opacity:.7;font-style:italic;}
   /* Paper-white on the tinted dot. Strokes are non-scaling so the glyph keeps its
@@ -305,6 +311,7 @@
     </select>
     <button id="exclOv" title="not an act the map should know about - leaves the map on the next rebuild" style="margin-top:5px;font-family:'Special Elite',monospace;font-size:11px;border:1.5px solid var(--ink);background:transparent;padding:3px 8px;cursor:pointer;">exclude from map</button>
     <label style="display:block;font-size:11.5px;margin-top:5px;"><input type="checkbox" id="showStrays" checked> region strays (amber)</label>
+    <label style="display:block;font-size:11.5px;margin-top:3px;" title="dim every settlement that is already pinned inside its region"><input type="checkbox" id="needsPin"> needs a pin only <span id="needsPinN" style="opacity:.75"></span></label>
   </div>
   <div id="legend">
     <div class="lgrow"><span class="lgk">features</span><label><input type="checkbox" data-t="maplabels" checked> labels</label><label><input type="checkbox" data-t="routes" checked> routes</label></div>
@@ -1433,6 +1440,12 @@
       halo.setAttribute('class','halo');halo.setAttribute('r',(R[st.size]||2)+3.4);
       g.insertBefore(halo,g.querySelector('text'));
     }
+    needsPinCount();
+  }
+  // how many marks still carry a placement flag - the needs-pin toggle's worklist size
+  function needsPinCount(){
+    const n=gStl.querySelectorAll('.stl.unplaced:not(.excluded),.stl.unpinned:not(.excluded),.stl.stray:not(.excluded)').length;
+    document.getElementById('needsPinN').textContent=`(${n} left)`;
   }
   function pinHere(g,xy){
     const st=S.get(g.dataset.name);
@@ -1446,7 +1459,9 @@
   }
   let selected=null;
   function selectStl(g){
+    if(selected)selected.classList.remove('editsel');
     selected=g;
+    g.classList.add('editsel');
     const st=S.get(g.dataset.name);
     // auto_size is what the builder would say with no override; show it when an override
     // is doing something, so the reason for the override is visible at the point of editing
@@ -1474,6 +1489,14 @@
   });
   document.getElementById('showStrays').addEventListener('change',e=>document.body.classList.toggle('strays',e.target.checked));
   document.body.classList.add('strays');
+  // needs-pin view: off by default, and leaving edit mode turns it off
+  const needsPinCb=document.getElementById('needsPin');
+  needsPinCb.addEventListener('change',()=>document.body.classList.toggle('needspin',needsPinCb.checked));
+  editCb.addEventListener('change',()=>{
+    if(editCb.checked)needsPinCount();
+    else{needsPinCb.checked=false;document.body.classList.remove('needspin');}
+  });
+  needsPinCount();
   const isDecree=name=>overrides[name]&&overrides[name].size==='capital';
   ovSize.addEventListener('change',()=>{
     if(!selected)return;

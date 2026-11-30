@@ -41,6 +41,14 @@ sees the Pages copy. **save changes** writes each touched file as one Contents-A
 to `staging`, folding only this session's changes into the file as it stands there: pins
 and overrides by name, labels by `group:key`, routes by class + chain.
 An edit made while a save is running stays unsaved and goes out with the next save.
+
+**needs a pin only**, in the edit panel, dims every settlement that carries none of the
+placement flags (`unplaced`, `unpinned`, `stray`) and stops it taking clicks, so the
+remaining pinning work is what stands out; the count beside it is how many are left. A
+settlement dims as its pin clears its flags, except the one currently selected, which stays
+lit so it can still be nudged. A finder match lights a dimmed settlement back up. Routes,
+water and region labels stay as they are. The toggle is display only, starts off, and
+turns off when edit mode does.
 **discard** drops every unsaved edit by reloading the page: the dirty bookkeeping knows
 which keys changed, not what they were, and an authed load already reads `staging`, so a
 reload is exactly "back to the last save there", other tabs' saves included. The view and
