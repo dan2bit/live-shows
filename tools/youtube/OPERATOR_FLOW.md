@@ -317,6 +317,18 @@ anything else and stops if a VPN service is connected, because large clips crawl
 through a tunnel. Disconnect and press again. `yt_drop.py upload DIR --allow-vpn`
 skips the check. The by-hand `youtube_upload_show.py --upload` does not check.
 
+**"STOPPED before uploading: the token is for ...".** The upload asks the API
+which channel the token acts as before the first clip, and refuses to start as
+anything but the expected channel (`YOUTUBE_CHANNEL_HANDLE`, default `dan2bit`).
+`rm token.json`, run `--auth-only`, pick the brand channel.
+
+**"STOPPED: the day's upload allowance ... is used up".** Uploads have their own
+daily cap per API project, and a failed attempt counts against it too. The run
+stops at the first quota error instead of spending an attempt on every remaining
+clip. It resets at midnight Pacific; re-run after that and it resumes. The cap
+itself is in Cloud Console (as rhbl) under YouTube Data API v3, Quotas, "Video
+Uploads per day".
+
 **`invalid_grant` on upload.** Token is stale. `rm token.json`, re-run, and in the
 browser pick the **@dan2bit brand channel** — not the gmail account, not
 redhat.bootlegs. (Cloud project is administered as rhbl; consent is as the brand
