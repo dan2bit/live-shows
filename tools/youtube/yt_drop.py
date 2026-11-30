@@ -67,6 +67,7 @@ WHAT STAYS MANUAL
 
 import argparse
 import glob
+import io
 import json
 import os
 import plistlib
@@ -139,16 +140,20 @@ def run(cmd, cwd=SCRIPT_DIR, capture=False, env_extra=None):
     capture=True it is also returned, so a wrapper can look for a phrase
     (invalid_grant, a playlist URL) after the fact without going silent
     during a long upload. PYTHONUNBUFFERED keeps the child from block-
-    buffering its progress lines behind the pipe."""
+    buffering its progress lines behind the pipe. The pipe is read with
+    newline="" so a carriage return stays a carriage return: the upload
+    stage redraws its percentage in place with one, and translating it to a
+    line feed scrolls a new line for every chunk."""
     env = dict(os.environ, PYTHONUNBUFFERED="1", **(env_extra or {}))
     if not capture:
         p = subprocess.run(cmd, cwd=cwd, env=env)
         return p.returncode, ""
-    p = subprocess.Popen(cmd, cwd=cwd, env=env, text=True, bufsize=1,
+    p = subprocess.Popen(cmd, cwd=cwd, env=env,
                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     lines = []
     assert p.stdout is not None
-    for line in p.stdout:
+    for line in io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace",
+                                 newline=""):
         sys.stdout.write(line)
         sys.stdout.flush()
         lines.append(line)
