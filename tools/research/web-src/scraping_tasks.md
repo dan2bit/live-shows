@@ -2,7 +2,50 @@
 
 *BIT recommended shows list MONTHLY**
 
-1. log in as rhbl to bandsintown
+**ACCOUNT GATE - run this before fetching a single event, every time.** This view
+must come from the **rhbl** account. The same Chrome profile can also hold a
+**dan2bit** Bandsintown session, and a dan2bit scrape looks completely plausible: a
+logged-in page, no "Log In" link, a follow list full of the right genres, a
+believable row count. On 2026-11-30 a whole month's scrape was taken as dan2bit
+because the check was "the follows look like Dan's taste", which both accounts
+pass. Taste is not identity. Pass all three checks below or stop:
+
+1. **Canary: `10,000 Maniacs` must NOT be in the follow list.** dan2bit follows
+   them; rhbl does not. If the name appears, this is the wrong account: stop.
+2. **Follow count: about 211 or more.** Page `/u/trackedArtists` (endpoint under
+   the follows export below) to the end and count. The rhbl export in
+   `tools/research/follows/rhbl-bandsintown.tsv` had 210. A count far below that
+   means a logged-out or partial session. The count alone does NOT prove the
+   account: dan2bit follows about 340 (`tools/archive/dan2bit-bandsintown.tsv`),
+   which also clears the floor. That is why check 1 is the decisive one.
+3. **Overlap with the rhbl export.** Nearly every name in
+   `rhbl-bandsintown.tsv` should be in the live list (a handful of recent
+   unfollows is normal). Several of the first ten live names missing from the
+   export means the wrong account.
+
+If any check fails: do not fetch events, do not save a file, and ask Dan to sign
+Bandsintown in Chrome into rhbl (or name the profile that has it). Do not reason
+around a failed check. Put the result in the commit message, e.g. `account gate:
+rhbl, 214 follows, canary absent`.
+
+A console snippet for the gate, run from any bandsintown.com tab:
+
+```js
+let cur = '', names = [];
+do {
+  const r = await fetch('https://www.bandsintown.com/u/trackedArtists?max=50'
+    + (cur ? '&cursor=' + encodeURIComponent(cur) : ''), {credentials: 'include'});
+  const j = await r.json();
+  names.push(...(j.artists || []).map(a => a.name));
+  cur = j.nextCursorArtist || '';
+} while (cur);
+({count: names.length, canaryPresent: names.includes('10,000 Maniacs'),
+  first: names.slice(0, 10)})
+```
+
+Expected for rhbl: `canaryPresent: false`, `count` about 211 or more.
+
+1. log in as rhbl to bandsintown, and pass the account gate above
 2. open https://www.bandsintown.com/c/washington-dc?came_from=278&utm_medium=web&utm_source=city_page&utm_campaign=recommended_event&recommended_artists_filter=Recommended
 3. choose view all, and scroll until all the progressive disclosure is exposed
 
@@ -131,7 +174,9 @@ Flag any entry that is not a live-music event (trivia, private events, venue ren
 
 *Bandsintown scrape follows list ON CHANGE*
 
-1. log in as rhbl to bandsintown
+1. log in as rhbl to bandsintown, and pass the account gate in the BIT recommended
+   section above (canary `10,000 Maniacs` absent). An export taken from the dan2bit
+   session would overwrite the rhbl ledger with the wrong account's follows.
 2. open https://www.bandsintown.com/u/tracked-artists
 
 _Prompt_
