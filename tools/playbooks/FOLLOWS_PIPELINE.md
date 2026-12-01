@@ -61,6 +61,43 @@ Every promotion also:
 - adds a `data/show_goals/hat_eligibility.tsv` row for the artist if absent (see the hat protocol in `DATA_WRITE_PROTOCOLS.md`)
 - adds a `data/recommend_aliases.tsv` row when the platform display name differs from the ledger name - never a hand edit of the platform export, which is evidence of what the account follows
 
+## Promotion triggers
+
+A ticket purchase is enough signal on its own: when Dan buys a ticket for an artist
+who has a NAR row, promote them to `follows_master` in the same pass that records
+the purchase (Routine 1). Default tier is Medium unless the NAR row proposes another.
+
+## NAR upkeep cadence
+
+NAR has two exits, promotion and decline, and both delete the row (no tombstones,
+no archive file). Two recurring calendar events keep rows from piling up:
+
+- **Monthly research tranche** (third Saturday), in three parts:
+  1. **Desk triage of every row added since the last run** (recent inflow is about
+     25-30 a month). Claude fills the blank cells (Official Site, Bandcamp, USA
+     Touring, Most Recent Release) and suggests keep or decline from touring
+     footprint, release recency and the taste profile. Dan approves the declines
+     as a batch.
+  2. **Thin-row catch-up**: about 15 older rows a month that still lack touring or
+     release info, or say "research needed", get the same treatment until none are
+     left.
+  3. **Listening packet** for the top 5-8 survivors: the Bandcamp page and Spotify
+     artist link with suggested tracks (up to 3 for a prolific artist with a
+     discography, 1-2 for an emerging artist), the tour page or Bandsintown page
+     with any DMV dates, and the Last.fm similar-artists list with the ones already
+     in `follows_master` marked. Bandcamp collection and wishlist rows go first,
+     then `active` rows with the oldest `reviewed` date, then the strongest
+     `pending-review` signals. Dan listens and gives a verdict per artist: promote,
+     keep (Claude stamps `reviewed <date>` in `Source`), or decline.
+- **Quarterly decline review** (with the Festivals & Awards research event, first
+  Tuesday of Jan / Apr / Jul / Oct). Claude lists every `pending-review` row whose
+  newest signal is more than 90 days old and every `active` row whose newest
+  `reviewed` date or signal is more than 90 days old, each with a keep or decline
+  suggestion. Dan rules; declined rows are deleted.
+
+Every `active` row must carry a date in `Source` or `Signal` so the 90-day rule can
+see it; a row without one gets `reviewed <date>` the first time it is looked at.
+
 ## NAR columns
 
 ```
