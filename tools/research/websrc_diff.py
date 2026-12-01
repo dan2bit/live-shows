@@ -125,7 +125,7 @@ NOISE = re.compile(
     r"album release|record release|anniversary|feat)\b", re.I)
 
 PARENTHETICAL = re.compile(r"\([^()]*\)")
-QUOTES = re.compile(r"[\"'‘’“”]")
+QUOTES = re.compile(r"[\"'\u2018\u2019\u201c\u201d]")
 
 
 def key(s):
