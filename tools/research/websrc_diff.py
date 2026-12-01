@@ -66,6 +66,7 @@ from name_forms import norm as _norm, surface_forms  # noqa: E402  (path set abo
 
 WEBSRC = ROOT / "tools" / "research" / "web-src"
 ARCHIVE = ROOT / "tools" / "archive"
+ALIASES = ROOT / "data" / "recommend_aliases.tsv"
 
 HFTB_PAT = "rhbl-hereforthebands-dc-%s.tsv"
 BIT_PAT = "rhbl-bandsintown-dc-recommends-%s.tsv"
@@ -143,7 +144,60 @@ def key(s):
     return _norm((s or "").replace("&", " and "))
 
 
-def keys_of(s):
+def _form_keys(s):
+    """key() of every derivable spelling: surface_forms only, no alias table."""
+    return {k for k in (key(f) for f in surface_forms(s)) if k}
+
+
+_alias_cache = None
+
+
+def read_alias_pairs(path):
+    """[(alias_keys, canonical_keys)] from a recommend_aliases.tsv-shaped file.
+
+    Keyed with this file's own key(), not name_forms.identity_keys(): the two
+    normalizers disagree on "&" (key() folds it to "and", name_forms drops it),
+    so keys built by one never meet keys built by the other. Comment lines,
+    blank lines, a header row and rows without two cells are skipped. An absent
+    file is a valid state (a fork may keep no aliases) and yields no pairs.
+
+    >>> import tempfile
+    >>> with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False) as f:
+    ...     _ = f.write("# comment\\nAlias\\tCanonical\\nTommy Castro\\tTommy Castro & the Painkillers\\n")
+    >>> pairs = read_alias_pairs(Path(f.name))
+    >>> len(pairs)
+    1
+    >>> sorted(pairs[0][1])
+    ['tommy castro and the painkillers']
+    >>> read_alias_pairs(Path(f.name + ".absent"))
+    []
+    """
+    if not path.exists():
+        return []
+    pairs = []
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        parts = raw.split("\t")
+        if len(parts) < 2:
+            continue
+        alias, canon = parts[0].strip(), parts[1].strip()
+        if not alias or not canon or alias.lower() == "alias":
+            continue
+        a, c = _form_keys(alias), _form_keys(canon)
+        if a and c:
+            pairs.append((a, c))
+    return pairs
+
+
+def _alias_pairs():
+    global _alias_cache
+    if _alias_cache is None:
+        _alias_cache = read_alias_pairs(ALIASES)
+    return _alias_cache
+
+
+def keys_of(s, aliases=None):
     """Every identity key one name can legitimately be spelled under.
 
     Runs the repo's surface_forms expansion (de-invert "X, The", drop a trailing
@@ -151,15 +205,36 @@ def keys_of(s):
     tracking row filed as "Robert Cray Band" and reports a long-tracked artist as
     an untracked discovery.
 
+    Then expands through data/recommend_aliases.tsv, in both directions, for the
+    spellings no rule can derive. Without that, an act tracked under one side of
+    an alias row and billed under the other ("Tommy Castro" playing, "Tommy Castro
+    & the Painkillers" in artists.tsv) is reported as untracked - a false finding
+    that reads exactly like a real one. `aliases` overrides the table for tests.
+
     Identity only. surface_forms never splits a bill - that is acts() above, and
     the two must not be confused (see name_forms.py).
 
-    >>> sorted(keys_of("Robert Cray Band"))
+    >>> sorted(keys_of("Robert Cray Band", aliases=[]))
     ['robert cray', 'robert cray band']
-    >>> sorted(keys_of("Lone Bellow, The"))
+    >>> sorted(keys_of("Lone Bellow, The", aliases=[]))
     ['lone bellow', 'lone bellow the']
+    >>> pairs = [(_form_keys("Tommy Castro"), _form_keys("Tommy Castro & the Painkillers"))]
+    >>> sorted(keys_of("Tommy Castro", aliases=pairs))
+    ['tommy castro', 'tommy castro and the painkillers']
+    >>> sorted(keys_of("Tommy Castro & the Painkillers", aliases=pairs))
+    ['tommy castro', 'tommy castro and the painkillers']
+    >>> sorted(keys_of("Tommy Emmanuel", aliases=pairs))
+    ['tommy emmanuel']
     """
-    return {k for k in (key(f) for f in surface_forms(s)) if k}
+    keys = _form_keys(s)
+    if not keys:
+        return keys
+    for alias_keys, canon_keys in (_alias_pairs() if aliases is None else aliases):
+        if keys & alias_keys:
+            keys = keys | canon_keys
+        elif keys & canon_keys:
+            keys = keys | alias_keys
+    return keys
 
 
 def acts(bill):
