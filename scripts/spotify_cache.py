@@ -57,6 +57,9 @@ RATE LIMITS
     remaining artist into a false 'unresolved'. --max-backoff raises the ceiling
     for a scheduled run that would rather wait out a short throttle than lose the
     rest of its budget to it.
+    A 5xx (Spotify having a bad moment) is retried a couple of times with a short
+    backoff; if it persists, api_get raises ServerUnavailable, which takes the same
+    flush-and-bail path as a 429 so a mid-run outage keeps the checkpointed work.
     To keep request volume down per build: build_entry makes ONE call
     (latest_release); a stored or cached id skips the /search; and non-artist
     rows (festival/event names in the Artist column of Pass potentials, plus
@@ -339,6 +342,9 @@ SAVE_EVERY        = 25        # incremental checkpoint so a long run survives an
 SEARCH_MIN_SCORE  = 0.55      # min name-match confidence to accept a search hit
 MAX_BACKOFF       = 60        # cap 429 sleeps; longer Retry-After => bail (Dev-mode lockouts run hours); --max-backoff
 DEFAULT_RETRY_AFTER = 5       # assumed wait when a 429 carries no Retry-After header
+SERVER_RETRIES    = 2         # extra tries after a 5xx before bailing; each try spends one request of the --limit budget
+SERVER_BACKOFF    = 5         # first 5xx wait (s); each further wait is 3x the last
+SERVER_ERRORS     = (500, 502, 503, 504)   # transient 5xx statuses worth retrying
 
 # Last.fm enrichment (separately refreshable; only --refresh-lastfm uses these)
 LASTFM_API     = "https://ws.audioscrobbler.com/2.0/"
@@ -360,6 +366,19 @@ class RateLimited(Exception):
     def __init__(self, retry_after: int):
         self.retry_after = retry_after
         super().__init__(f"rate-limited; Retry-After {retry_after}s")
+
+
+class ServerUnavailable(RateLimited):
+    """Spotify kept answering 5xx through every retry. Subclasses RateLimited for
+    the same reason BudgetExhausted does: each sweep's `except RateLimited` flush,
+    save and re-raise path then protects the checkpoint with no further changes.
+    Only the top-level handler distinguishes it, because an outage clears by
+    itself and the fix is simply to re-run later."""
+
+    def __init__(self, status: int):
+        Exception.__init__(self, f"Spotify unavailable (HTTP {status})")
+        self.status = status
+        self.retry_after = 0
 
 
 class BudgetExhausted(RateLimited):
@@ -735,15 +754,18 @@ def _retry_after_seconds(resp) -> int:
 
 
 def api_get(path: str, params: dict, creds: tuple[str, str]) -> dict | None:
-    """GET {SPOTIFY_API}{path} with one 401 refresh-retry and CAPPED 429 backoff.
+    """GET {SPOTIFY_API}{path} with one 401 refresh-retry, CAPPED 429 backoff and
+    a short retry on transient 5xx.
 
-    Raises RateLimited when Spotify asks for a wait above MAX_BACKOFF (Dev-mode
+    Raises ServerUnavailable when a 5xx outlasts SERVER_RETRIES, and RateLimited
+    when Spotify asks for a wait above MAX_BACKOFF (Dev-mode
     lockouts run to hours) — the caller checkpoints and exits instead of sleeping
     for hours. Also raises once retries are exhausted while still throttled, so a
     sustained 429 doesn't churn every remaining artist into a false 'unresolved'.
     """
     url = f"{SPOTIFY_API}{path}"
     global _CALLS_MADE
+    server_errors = 0
     for attempt in range(4):
         if _CALL_BUDGET is not None and _CALLS_MADE >= _CALL_BUDGET:
             raise BudgetExhausted(0)
@@ -760,6 +782,15 @@ def api_get(path: str, params: dict, creds: tuple[str, str]) -> dict | None:
                 raise RateLimited(wait)
             print(f"    rate-limited; sleeping {wait + 1}s")
             time.sleep(wait + 1)
+            continue
+        if resp.status_code in SERVER_ERRORS:
+            server_errors += 1
+            if server_errors > SERVER_RETRIES:
+                raise ServerUnavailable(resp.status_code)
+            wait = SERVER_BACKOFF * 3 ** (server_errors - 1)
+            print(f"    HTTP {resp.status_code} from Spotify; retrying in {wait}s "
+                  f"({server_errors}/{SERVER_RETRIES})")
+            time.sleep(wait)
             continue
         if resp.status_code == 404:
             return None
@@ -2582,6 +2613,10 @@ if __name__ == "__main__":
               f"this one stopped. Exiting 0 — this is the expected end of a "
               f"scheduled run.")
         sys.exit(0)
+    except ServerUnavailable as e:
+        sys.exit(f"\n⚠ Spotify unavailable (HTTP {e.status}) after {SERVER_RETRIES} "
+                 f"retries. Progress through the last checkpoint is saved; re-run "
+                 f"once the API recovers.")
     except RateLimited as e:
         hrs = e.retry_after / 3600
         sys.exit(f"\n⚠ Spotify rate-limited (Retry-After ~{e.retry_after}s ≈ {hrs:.1f}h). "
