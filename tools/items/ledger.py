@@ -21,7 +21,11 @@ items.tsv columns
     paid           Y, N or ? - whether it was paid for (a VIP bundle item is Y)
     acquired_date  YYYY, YYYY-MM or YYYY-MM-DD, as precisely as is known
     venue          where it was acquired, when that was a show
-    status         received, or pending for an order not yet arrived
+    status         received, pending for an order not yet arrived, or given-away
+                   for an item bought and given to someone else. A given-away
+                   row stays in the ledger (deleting a Bandcamp row would let
+                   the next import add it back) but is not owned: it is left
+                   out of needs-photo, bring, owned and the purchase signal
     photo_ref      share link to the item's photo
     source_key     `bandcamp:<type>:<id>` for a Bandcamp purchase, else `-`
     notes          provenance and context; names only, never prices or orders
@@ -123,7 +127,8 @@ DIGITAL_KINDS = ("digital-album", "digital-track")
 PHOTO_ONCE_SIGNED = ("cd", "vinyl")
 ACQUIRED = ("show", "vip", "mail", "crowdfund", "bandcamp", "download", "raffle", "gift", "own", "")
 PAID = ("Y", "N", "?")
-STATUS = ("received", "pending")
+STATUS = ("received", "pending", "given-away")
+GIVEN_AWAY = "given-away"
 CONFIDENCE = ("high", "medium", "low", "")
 # Ledger kind -> the memorabilia/ leaf the photo library tags it with.
 SUBTYPE_OF = {"cd": "cd", "vinyl": "vinyl", "poster": "poster", "setlist": "setlist",
@@ -228,7 +233,7 @@ def validate(items=None, sigs=None):
         if not DATE.match(it["acquired_date"]):
             problems.append("%s: acquired_date is YYYY, YYYY-MM or YYYY-MM-DD" % where)
         if it["status"] not in STATUS:
-            problems.append("%s: status must be received or pending" % where)
+            problems.append("%s: status must be received, pending or given-away" % where)
         if it["photo_ref"] and not it["photo_ref"].startswith("https://"):
             problems.append("%s: photo_ref must be an https link" % where)
         if it["source_key"]:
@@ -451,7 +456,8 @@ def _owned_matcher():
     pairs = _memberships(nf)
     principals = _principals(nf)
     sigs = load_signatures()
-    pool = [(it, _keys(nf, it["artist"])) for it in load_items() if it["kind"] in RELEASES]
+    pool = [(it, _keys(nf, it["artist"])) for it in load_items()
+            if it["kind"] in RELEASES and it["status"] != GIVEN_AWAY]
 
     def match(acts):
         found = {}
@@ -740,7 +746,10 @@ def main():
         if problems:
             sys.exit("\n".join(problems))
         items, sigs = _all()
-        print("items ledger: %d items, %d signatures, clean." % (len(items), len(sigs)))
+        given = sum(1 for it in items if it["status"] == GIVEN_AWAY)
+        print("items ledger: %d items%s, %d signatures, clean."
+              % (len(items) - given, " (%d more given away)" % given if given else "",
+                 len(sigs)))
     elif args.cmd == "needs-photo":
         rows = needs_photo(args.since, args.kind, args.signed, args.with_unsigned_releases)
         for r in rows:

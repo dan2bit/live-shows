@@ -62,7 +62,10 @@ item_id | artist | title | kind | acquired | paid | acquired_date | venue | stat
   states it. For a show item, the show date.
 - **venue** - canonical Venue Name from `data/venues.tsv` when acquired at a
   show; `-` otherwise.
-- **status** - `received`, or `pending` for an order not yet arrived.
+- **status** - `received`, `pending` for an order not yet arrived, or
+  `given-away` for an item bought and given to someone else. A given-away row
+  stays in the ledger (deleting a Bandcamp row would let the next import re-add
+  it) but counts as not owned; its note says `gift`, never the recipient.
 - **photo_ref** - share link to the item's photo (see Step 3).
 - **source_key** - `-` for everything this skill adds.
 - **notes** - provenance and context (VIP bundle, pick branding, farewell-tour
