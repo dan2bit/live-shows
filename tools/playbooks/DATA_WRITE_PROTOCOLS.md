@@ -483,6 +483,55 @@ transaction by hand.
 
 ---
 
+## Listing a ticket for sale — who writes what
+
+A ticket that has been bought and is now offered for resale (a paper ticket handed
+over by email, or a listing on a resale platform) leaves `live_shows_current.tsv` the
+moment it is listed, not when it sells. An `upcoming` row says the show is on the
+schedule; while the ticket is for sale that is no longer true, and nothing removes
+the row automatically — the reconciler derives its state from current rows and never
+edits that file. A stale row keeps feeding the Prev/Next brackets of every Buy and Choose row and
+keeps the night blocked, which is exactly what listing the ticket was meant to undo.
+
+**Trigger:** Dan says a ticket to an upcoming show is now for sale (or a listing is
+created in conversation). Not Routine 6 — that fires when the ticket has *sold*.
+
+| Step | Write | Where |
+|---|---|---|
+| 1 | Remove the show's `upcoming` row | `data/live_shows_current.tsv` → `staging` |
+| 2 | Add a `Sell` row for the ticket | `data/live_shows_potential.tsv` → `staging` |
+| 3 | Add a dated line to the row's Private Notes (listed, where, asking price); keep the row | `dan2bit/live-shows-private → current_private.tsv` |
+| 4 | Delete the show event from the Dan Concert Calendar, if one exists | Google Calendar |
+| 5 | Verify | see below |
+
+**Rules:**
+
+- **Remove first, then add; both writes in the same commit when committing from a
+  clone.** The Sell row's `Artist` must not be the bare artist string of an
+  `upcoming` current row — the reconciler matches on exact Artist + first ISO date
+  and would take it for a purchase signal and delete it. The existing paper-ticket
+  rows carry `<Artist> (paper ticket)`; follow that. Removing the current row first
+  also means the show is never in both lists.
+- Build the Sell row from a field-array per the sentinel rule in the potentials
+  protocol below: `Decision` = `Sell`, `Watching For` = the ticket count, `Tier` =
+  `-`, `Ticket Service` = how the ticket was bought, `Purchase URL` = the resale
+  listing (the one place a Sell row may carry a reseller link) or `-`, `Event URL` =
+  the venue's own page, `Face Price` / `Fees Notes` = the asking price and terms,
+  Prev/Next brackets = `-`. Sort Buy → Choose → Sell → Pass.
+- `Notes` stays facts and reasons only, never status (#440): say how a buyer reaches
+  Dan, not that the ticket "was moved" or "is still available".
+- The private sidecar row is the cost basis for the eventual sale (Routine 6 Steps 3
+  and 4), so it is kept, not deleted. `spending.tsv` is untouched until the ticket
+  actually sells.
+- If the listing is withdrawn and Dan is going after all, reverse it: delete the Sell
+  row and re-append the `upcoming` row (the Routine 1 append, reusing the kept sidecar
+  row — its `in-page purchase` marker makes Routine 1 verify rather than duplicate).
+- **Verify:** run `scripts/validate_current.py`, `scripts/validate_potential.py` and
+  `scripts/check_brackets.py`, then grep both files for the show date: it must appear
+  in the Sell row and in no `upcoming` row for that artist.
+
+---
+
 ## `live_shows_potential.tsv` write protocol
 
 **19 columns — no exceptions.** `validate_potential.py` enforces this, along with the

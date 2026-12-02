@@ -1024,15 +1024,22 @@ Filter condition: forwards from `dan2bit@gmail.com` with `sold` in the subject. 
 AXS resales (Rams Head), StubHub, and Ticketmaster resales.
 
 This is the rarest routine — it fires only when a ticket previously purchased and
-tracked in `live_shows_current.tsv` has been resold.
+tracked has been resold. That ticket normally left `live_shows_current.tsv` when it was
+*listed* (`DATA_WRITE_PROTOCOLS.md` → Listing a ticket for sale), so by the time this
+routine runs its public footprint is a `Sell` row in `live_shows_potential.tsv`.
 
 **Step 1 — Parse the sale notification**
 
 Extract: artist, show date, venue, sale price, platform, net proceeds (after fees).
 
-**Step 2 — Update `live_shows_current.tsv`**
+**Step 2 — Clear the public rows**
 
-Remove the row (or update Status if a partial resale). Commit to `staging`.
+Remove the show's `Sell` row from `live_shows_potential.tsv` (partial resale: lower its
+`Watching For` ticket count instead). Commit to `staging`.
+
+If a matching `upcoming` row is still in `live_shows_current.tsv`, the listing step was
+missed: remove that row too (or update Status if a partial resale) and note the miss in
+the activity log.
 
 **Step 3 — Update `dan2bit/live-shows-private → current_private.tsv`**
 

@@ -139,8 +139,8 @@ routine search until someone notices it unlabeled in a general inbox sweep.
 ### Routine 6 — Ticket sold (resale)
 
 **Trigger:** Email tagged `ticket-sold` (forwards from dan2bit@gmail.com with `sold` in subject)
-**Data written:** `data/live_shows_current.tsv` (→ `staging`, remove/update row), `dan2bit/live-shows-private → current_private.tsv` (remove/update), `dan2bit/live-shows-private → spending.tsv` (negative cost row), Google Calendar (delete event)
-**Key rules:** Rarest routine; records net proceeds as a negative Ticket Cost in spending.tsv to offset the original purchase
+**Data written:** `data/live_shows_potential.tsv` (→ `staging`, remove/update the `Sell` row), `dan2bit/live-shows-private → current_private.tsv` (remove/update), `dan2bit/live-shows-private → spending.tsv` (negative cost row), Google Calendar (delete event if still present)
+**Key rules:** Rarest routine; records net proceeds as a negative Ticket Cost in spending.tsv to offset the original purchase. The ticket left `live_shows_current.tsv` when it was *listed*, not sold — see `DATA_WRITE_PROTOCOLS.md` → Listing a ticket for sale
 
 ### Routine 9 — Page watch alert
 
