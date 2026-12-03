@@ -16,8 +16,9 @@ Two guarantees, both learned by testing rather than assumed:
     unchanged page gives an identical file and git sees nothing to commit.
   * One page. The print layout is tuned to fit exactly one sheet. If the
     list grows past that this exits non-zero rather than quietly writing a
-    two-page file; the fix is print_column_count / the print font sizes in
-    tools/signers/.
+    two-page file; the fix is the print font size of the entry rows in
+    tools/signers/signers.template.html (print_column_count is not wired
+    into the template, so changing it has no effect).
 
 Usage (repo root, after render_signers.py):
     pip install weasyprint
@@ -78,9 +79,9 @@ def main():
         document = HTML(filename=str(rs.OUTPUT_HTML)).render()
     pages = len(document.pages)
     if pages != 1:
-        sys.exit(f"print layout is {pages} pages, must be exactly 1 - raise print_column_count "
-                  f"in tools/signers/signers.yaml or tighten the print font sizes in "
-                  f"tools/signers/signers.template.html, then rebuild.")
+        sys.exit(f"print layout is {pages} pages, must be exactly 1 - lower the print font size "
+                  f"of .entry and its spans in tools/signers/signers.template.html, then rebuild. "
+                  f"(print_column_count in signers.yaml is not wired into the template.)")
 
     out = rs.OUTPUT_HTML.parent / (variant or cfg)["print_pdf"]
     document.write_pdf(str(out))

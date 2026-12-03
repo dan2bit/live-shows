@@ -68,7 +68,8 @@ page_qr: static/signers-page-qr.svg
 print_page_size: letter
 print_fold: vertical
 print_content_width_in: 4.3
-# 1 unless the entry count no longer fits a single sheet at the template's
-# print font size - checked with an actual weasyprint render, not guessed.
-# Bump this (and re-check) if hat_signatures.tsv grows enough to overflow.
+# Reserved: the template does not use this value yet, so changing it has no
+# effect on the print sheet. A list that outgrows one sheet is fitted by the
+# print font size of the entry rows in signers.template.html, checked with an
+# actual weasyprint render.
 print_column_count: 1
