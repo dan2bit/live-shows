@@ -1288,9 +1288,17 @@ was written. Confirm them against the first real mails and tighten this step.
   confirm, write). Note which artists send these. If a follow turns out to carry the
   artist's mailing list, that is evidence for a `Direct Mail` equivalence, which #496
   has not yet decided. Do not set `Direct Mail` from it.
-- **Purchase receipts, download links, shipping notices** for dan2bit purchases: no
-  file action. Never copy prices or order details into the public repo. Merch bought
-  at or for a show goes through the `item-log` skill only if Dan says so.
+- **Purchase receipts** for dan2bit purchases: a receipt means the collection has
+  changed, so bring the items ledger up to date in the same pass. Run the collection +
+  wishlist export and then `python3 tools/items/ledger.py import-bandcamp`, both per
+  `tools/research/web-src/scraping_tasks.md` -> *Bandcamp collection + wishlist export*,
+  and commit the two changed files to `staging`. Once per routine run is enough however
+  many receipts are waiting; purchases usually arrive one album or track at a time.
+  Name the new items in the log draft. Nothing from the receipt itself is written:
+  never copy prices or order details into the public repo. A purchase that was a gift
+  is marked `given-away` in the ledger when Dan says so.
+- **Download links, shipping notices** with no receipt in the same run: no file action.
+  Merch bought at or for a show goes through the `item-log` skill only if Dan says so.
 - **Bandcamp-wide mail** (Bandcamp Daily, Bandcamp Friday, recommendations): no action.
   Bandcamp Friday dates are worth one line in the log draft.
 

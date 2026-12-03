@@ -249,9 +249,15 @@ twice, so the profile count includes that duplicate.
 
 *Bandcamp collection + wishlist export ON CHANGE*
 
+**When:** whenever a Bandcamp purchase receipt comes through the inbox (Routine 10 in
+`EMAIL_WORKFLOWS.md` runs this export and the ledger import in the same pass), and on
+request. There is no schedule: the export cannot run on GitHub-hosted runners.
+
 Same setup as the follows export: logged out, from a bandcamp.com tab, fan_id
 `4498338`. Works in Claude in Chrome and in the Claude desktop app's built-in browser
-(tested 2026-11-18); GitHub-hosted runners get a bot-challenge page. Page
+(tested 2026-11-18); GitHub-hosted runners get a bot-challenge page. The two endpoints
+also answer a plain HTTPS request with a browser User-Agent from the home machine, with
+no browser at all (tested 2026-12-02). Page
 `POST /api/fancollection/1/collection_items` and `.../wishlist_items` with the same
 body; each list is under `items`. Pages overlap, so dedupe on `item_type` + `item_id`
 within each source.
@@ -268,8 +274,11 @@ purchase history is personal data, and this file is public.
 
 Check the distinct row counts against the profile's own tab counts. When the rows are
 copied out of a browser session by hand, also compare a checksum computed in the page
-with one computed on the written file. Exports: 2026-11-07, 91 collection and 18
-wishlist rows; 2026-11-20, 118 and 19.
+with one computed on the written file. A re-export should reproduce every earlier row
+unchanged and in the same order, with the new purchases added; `label page` is a
+hand-set Note, so carry it over by `Key` for rows already in the file. Exports:
+2026-11-07, 91 collection and 18 wishlist rows; 2026-11-20, 118 and 19; 2026-12-02,
+121 and 19.
 
 Then add the new purchases to the items ledger:
 `python3 tools/items/ledger.py import-bandcamp`. Every `collection` row the
