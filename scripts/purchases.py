@@ -15,6 +15,8 @@ A release received as a gift counts too - a signed CD a friend brought back is
 music owned, the same as one that was bought. Mementos (a setlist, a thrown pick),
 raffle prizes and prints of the owner's own photos are in the ledger but are not purchases. Something that came inside a VIP
 package was paid for and counts. Status = pending counts: the money is committed.
+Status = given-away does not count: it was bought for someone else, so it says
+nothing about what the owner listens to.
 
 An item is credited to its `artist`. A signed item is also credited to every signer
 recorded without an "of <band>" attribution - a joint album signed by both of its
@@ -116,6 +118,8 @@ def load_purchases(root="."):
         # A release received as a gift counts like one that was bought: what the signal
         # measures is owning the artist's music, and a signed CD handed over by a
         # friend is that. Other unpaid things (mementos, raffle prizes) are not.
+        if _cell(r, "status") == "given-away":
+            continue
         gifted_release = _cell(r, "acquired") == "gift" and kind in _MUSIC_KINDS
         if not (_yes(r.get("paid")) or gifted_release):
             continue
