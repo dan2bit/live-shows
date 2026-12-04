@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Concert Wrapped</title>
+<link rel="icon" href="../static/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{height:100%;margin:0}
+body{background:#141210;color:#F5EDDC;font-family:Archivo,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+h1,p{margin:0}
+#fit{flex:1;width:100%;display:flex;justify-content:center;overflow:hidden}
+#stage{width:540px;height:960px;transform-origin:top center;flex:none}
+.slide{display:none}
+.slide.on{display:block}
+#nav{display:flex;align-items:center;gap:20px;padding:10px 0 14px;font-size:15px;font-weight:600}
+#nav button{font:inherit;color:#141210;background:#F2B824;border:0;min-width:88px;min-height:44px;cursor:pointer}
+#nav a{color:#F5EDDC}
+.s1{width:540px;height:960px;box-sizing:border-box;padding:48px;background:#F5EDDC;color:#141210;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.s2{display:flex;justify-content:space-between;font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#A31F18}
+.s3{display:flex;flex-direction:column;gap:12px}
+.s4{width:270px;height:270px;align-self:flex-end;margin:-40px -24px -56px 0}
+.s5{font-family:'Archivo Black', sans-serif;font-size:200px;line-height:0.82;letter-spacing:-8px}
+.s6{margin:12px 0 0;font-family:'Archivo Black', sans-serif;font-size:50px;line-height:1.02;text-transform:uppercase}
+.s7{margin:0;font-size:22px;line-height:1.35;font-weight:600}
+.s8{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.s9{width:540px;height:960px;box-sizing:border-box;padding:48px;background:#141210;color:#F5EDDC;display:flex;flex-direction:column;justify-content:space-between}
+.s10{font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#F2B824}
+.s11{display:flex;flex-direction:column;gap:28px}
+.s12{font-family:'Archivo Black', sans-serif;font-size:190px;line-height:0.85;letter-spacing:-6px;color:#F2B824}
+.s13{margin:8px 0 0;font-family:'Archivo Black', sans-serif;font-size:40px;line-height:1.05;text-transform:uppercase}
+.s14{margin:10px 0 0;font-size:20px;line-height:1.35}
+.s15{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px}
+.s16{background:#C8281F;padding:18px;display:flex;flex-direction:column;gap:4px}
+.s17{font-family:'Archivo Black', sans-serif;font-size:52px;line-height:1}
+.s18{font-size:16px;font-weight:600}
+.s19{background:#F5EDDC;color:#141210;padding:18px;display:flex;flex-direction:column;gap:4px}
+.s20{background:#F2B824;color:#141210;padding:18px;display:flex;flex-direction:column;gap:4px}
+.s21{width:540px;height:960px;box-sizing:border-box;padding:44px 48px;background:#F2B824;color:#141210;display:flex;flex-direction:column;justify-content:space-between}
+.s22{font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.s23{display:flex;flex-direction:column;gap:16px}
+.s24{margin:0;font-family:'Archivo Black', sans-serif;font-size:66px;line-height:0.92;letter-spacing:-2px;text-transform:uppercase}
+.s25{margin:0;font-size:20px;line-height:1.3;font-weight:600}
+.s26{display:flex;flex-direction:column;gap:8px}
+.s27{background:#141210;color:#F5EDDC;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.s28{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#F2B824}
+.s29{background:#C8281F;color:#F5EDDC;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.s30{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.s31{border-top:3px solid #141210;padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.s32{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.s33{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px 18px}
+.s34{display:flex;flex-direction:column;gap:2px}
+.s35{font-size:15px;font-weight:700}
+.s36{font-size:13px;line-height:1.3}
+.s37{width:540px;height:960px;box-sizing:border-box;padding:48px;background:#F5EDDC;color:#141210;display:flex;flex-direction:column;justify-content:space-between}
+.s38{font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#A31F18}
+.s39{display:flex;flex-direction:column;gap:24px}
+.s40{margin:0;font-family:'Archivo Black', sans-serif;font-size:58px;line-height:0.98;text-transform:uppercase}
+.s41{margin:0;font-size:20px;line-height:1.35}
+.s42{display:flex;flex-direction:column;gap:14px}
+.s43{display:flex;flex-direction:column;gap:5px}
+.s44{display:flex;justify-content:space-between;font-size:18px;font-weight:700}
+.s45{height:26px;width:100%;background:#C8281F}
+.s46{height:26px;width:82%;background:#141210}
+.s47{height:26px;width:64%;background:#141210}
+.s48{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px;border-top:3px solid #141210;padding-top:16px}
+.s49{display:flex;flex-direction:column;gap:4px}
+.s50{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#A31F18}
+.s51{font-size:17px;line-height:1.3;font-weight:600}
+.s52{width:540px;height:960px;box-sizing:border-box;padding:48px;background:#1F3A8A;color:#F5EDDC;display:flex;flex-direction:column;justify-content:space-between}
+.s53{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:8px;align-items:end;height:250px}
+.s54{display:flex;flex-direction:column;align-items:center;gap:6px}
+.s55{width:100%;height:44px;background:#F5EDDC}
+.s56{font-size:13px;font-weight:600}
+.s57{width:100%;height:88px;background:#F5EDDC}
+.s58{width:100%;height:154px;background:#F5EDDC}
+.s59{width:100%;height:110px;background:#F5EDDC}
+.s60{width:100%;height:198px;background:#F2B824}
+.s61{width:100%;height:66px;background:#F5EDDC}
+.s62{width:100%;height:132px;background:#F5EDDC}
+.s63{width:100%;height:176px;background:#F5EDDC}
+.s64{display:flex;flex-direction:column;gap:12px;border-top:3px solid #F5EDDC;padding-top:16px}
+.s65{display:flex;gap:14px;align-items:baseline}
+.s66{font-family:'Archivo Black', sans-serif;font-size:34px;color:#F2B824;min-width:64px}
+.s67{width:540px;height:960px;box-sizing:border-box;padding:48px;background:#C8281F;color:#F5EDDC;display:flex;flex-direction:column;justify-content:space-between}
+.s68{display:flex;flex-direction:column;gap:20px}
+.s69{display:flex;align-items:flex-end;gap:16px}
+.s70{font-family:'Archivo Black', sans-serif;font-size:170px;line-height:0.82;letter-spacing:-6px;color:#141210}
+.s71{margin:0 0 6px;font-family:'Archivo Black', sans-serif;font-size:34px;line-height:1.02;text-transform:uppercase}
+.s72{margin:0;font-size:20px;line-height:1.35;font-weight:600}
+.s73{background:#141210;padding:18px 20px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px 18px;font-size:16px;line-height:1.25;font-weight:600}
+.s74{display:flex;flex-direction:column}
+.s75{font-size:13px;font-weight:600;color:#F2B824}
+.s76{font-size:18px;line-height:1.3;font-weight:600}
+.s77{margin:0;font-family:'Archivo Black', sans-serif;font-size:50px;line-height:0.98;text-transform:uppercase}
+.s78{font-family:'Archivo Black', sans-serif;font-size:72px;line-height:0.95}
+.s79{font-size:16px;line-height:1.25;font-weight:600}
+.s80{display:flex;flex-direction:column;gap:6px}
+.s81{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#F2B824}
+.s82{font-size:18px;line-height:1.4;font-weight:600}
+.s83{display:flex;gap:14px;align-items:baseline;border-top:3px solid #F5EDDC;padding-top:14px}
+.s84{font-family:'Archivo Black', sans-serif;font-size:34px;color:#F2B824;min-width:52px}
+.s85{background:#141210;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.s86{display:flex;flex-direction:column;gap:22px}
+.s87{margin:0;font-family:'Archivo Black', sans-serif;font-size:54px;line-height:0.98;text-transform:uppercase}
+.s88{display:flex;gap:14px}
+.s89{font-family:'Archivo Black', sans-serif;font-size:22px;color:#F2B824;min-width:30px}
+.s90{font-size:18px;line-height:1.3}
+.s91{background:#F5EDDC;color:#141210;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.s92{width:540px;height:960px;box-sizing:border-box;padding:48px;background:#F2B824;color:#141210;display:flex;flex-direction:column;justify-content:space-between}
+.s93{margin:0;font-family:'Archivo Black', sans-serif;font-size:46px;line-height:0.98;text-transform:uppercase}
+.s94{margin:0;font-size:19px;line-height:1.35;font-weight:600}
+.s95{position:relative;width:444px;height:590px;background:#F5EDDC;border:3px solid #141210;box-sizing:border-box;overflow:hidden}
+.s96{position:absolute;left:0;top:0;width:438px;height:584px}
+.s97{position:absolute;left:14px;top:18px;width:190px;box-sizing:border-box;background:#FFFFFF;border:2px solid #141210;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.s98{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#A31F18}
+.s99{font-size:12.5px;line-height:1.3}
+.s100{position:absolute;left:232px;top:68px;width:192px;box-sizing:border-box;background:#FFFFFF;border:2px solid #141210;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.s101{position:absolute;left:14px;top:148px;width:190px;box-sizing:border-box;background:#FFFFFF;border:2px solid #141210;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.s102{position:absolute;left:232px;top:178px;width:192px;box-sizing:border-box;background:#FFFFFF;border:2px solid #141210;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.s103{position:absolute;left:14px;top:234px;width:190px;box-sizing:border-box;background:#141210;color:#F5EDDC;border:2px solid #141210;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.s104{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#F2B824}
+.s105{position:absolute;left:232px;top:288px;width:192px;box-sizing:border-box;background:#FFFFFF;border:2px solid #141210;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.s106{position:absolute;left:14px;top:344px;width:190px;box-sizing:border-box;background:#C8281F;color:#F5EDDC;border:2px solid #141210;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.s107{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.s108{font-size:12.5px;line-height:1.3;font-weight:600}
+.s109{position:absolute;left:232px;top:398px;width:192px;box-sizing:border-box;background:#FFFFFF;border:2px solid #141210;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.s110{position:absolute;left:14px;top:492px;width:190px;box-sizing:border-box;background:#FFFFFF;border:2px solid #141210;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+</style>
+</head>
+<body>
+<div id="fit"><main id="stage">
+<section class="slide"><div class="s1"><div class="s2"><span>Red Hat Bootlegs</span><span>Wrapped</span></div><div class="s3"><img src="../static/brand-hat.png" alt="The red hat" class="s4"><div class="s5">20<br>26</div><h1 class="s6">Dan's year in concerts</h1><p class="s7">68 shows, 26 rooms, one well-signed hat. Here's how it went.</p></div><div class="s8"><span>Jan 11 &ndash; Dec 19, 2026</span><span>1 / 9</span></div></div></section>
+<section class="slide"><div class="s9"><div class="s10">You showed up</div><div class="s11"><div><div class="s12">68</div><h1 class="s13">shows attended</h1><p class="s14">That's one every 5.4 days, all year long.</p></div><div class="s15"><div class="s16"><span class="s17">26</span><span class="s18">venues, 16 of them just once</span></div><div class="s19"><span class="s17">100+</span><span class="s18">acts, counting openers</span></div><div class="s19"><span class="s17">9</span><span class="s18">VIP and meet &amp; greet nights</span></div><div class="s20"><span class="s17">15</span><span class="s18">new signatures on the hat</span></div></div></div><div class="s8"><span>Jan 11 &ndash; Dec 19, 2026</span><span>2 / 9</span></div></div></section>
+<section class="slide"><div class="s21"><div class="s22">Your top artist</div><div class="s23"><h1 class="s24">Allison Russell</h1><p class="s25">Three times, three different ways.</p><div class="s26"><div class="s27"><span class="s28">Jun 9 &middot; Wolf Trap &middot; Guest</span><span class="s18">One voice among many at the John Prine Celebration</span></div><div class="s27"><span class="s28">Jul 5 &middot; Wolf Trap &middot; Support</span><span class="s18">Opening for Sarah McLachlan with new songs</span></div><div class="s29"><span class="s30">Oct 16 &middot; The Atlantis &middot; Headliner</span><span class="s18">VIP, on the rail, and two shout-outs for your guest</span></div></div><div class="s31"><span class="s32">Seen twice</span><div class="s33"><div class="s34"><span class="s35">Vanessa Collier</span><span class="s36">Headlined both: a Rams Head Valentine's show, then hometown night two at Collective Encore</span></div><div class="s34"><span class="s35">Ally Venable</span><span class="s36">Headlined both: Rams Head in April, a front table at Hamilton Live in November</span></div><div class="s34"><span class="s35">Daniel Donato</span><span class="s36">Wolf Trap co-bill with Molly Tuttle, then on the rail for night two at the Lincoln</span></div><div class="s34"><span class="s35">The War and Treaty</span><span class="s36">Short opening set at Wolf Trap, then a seated headline night at Rams Head</span></div><div class="s34"><span class="s35">Anna Moss</span><span class="s36">Solo co-bill at Jammin' Java, then opening for Fruition as Handmade Moments</span></div><div class="s34"><span class="s35">Albert Castiglia</span><span class="s36">Headline matinee at Rams Head, then at the Warner with Bill Murray's Blood Brothers</span></div><div class="s34"><span class="s35">Margaret Glaspy</span><span class="s36">Opened for Glen Hansard at the 9:30 Club, then her own headline night at The Atlantis</span></div><div class="s34"><span class="s35">Sue Foley</span><span class="s36">Headlined Hamilton Live, then a seated holiday co-bill with GA-20 at Capital One Hall</span></div></div></div></div><div class="s8"><span>Headline and support sets</span><span>3 / 9</span></div></div></section>
+<section class="slide"><div class="s37"><div class="s38">Your home rooms</div><div class="s39"><h1 class="s40">Annapolis kept calling</h1><p class="s41">Rams Head On Stage took the crown with 11 nights. Four rooms held half your year.</p><div class="s42"><div class="s43"><div class="s44"><span>Rams Head On Stage</span><span>11</span></div><div class="s45"></div></div><div class="s43"><div class="s44"><span>The Birchmere</span><span>9</span></div><div class="s46"></div></div><div class="s43"><div class="s44"><span>Hamilton Live</span><span>7</span></div><div class="s47"></div></div><div class="s43"><div class="s44"><span>Wolf Trap Filene Center</span><span>7</span></div><div class="s47"></div></div><div class="s43"><div class="s44"><span>9:30 Club &amp; The Atlantis</span><span>7</span></div><div class="s47"></div></div></div><div class="s48"><div class="s49"><span class="s50">Smallest room</span><span class="s51">A 50-seat living room at Sevareid House, twice</span></div><div class="s49"><span class="s50">Longest haul</span><span class="s51">Richmond for Gov't Mule, Hagerstown for Carolyn Wonderland</span></div></div></div><div class="s8"><span>26 venues in all</span><span>4 / 9</span></div></div></section>
+<section class="slide"><div class="s52"><div class="s10">Your busiest stretch</div><div class="s39"><h1 class="s40">August did not rest</h1><p class="s41">Nine shows in 31 days, five of them in the last eight.</p><div class="s53"><div class="s54"><span class="s35">2</span><div class="s55"></div><span class="s56">J</span></div><div class="s54"><span class="s35">4</span><div class="s57"></div><span class="s56">F</span></div><div class="s54"><span class="s35">7</span><div class="s58"></div><span class="s56">M</span></div><div class="s54"><span class="s35">5</span><div class="s59"></div><span class="s56">A</span></div><div class="s54"><span class="s35">5</span><div class="s59"></div><span class="s56">M</span></div><div class="s54"><span class="s35">5</span><div class="s59"></div><span class="s56">J</span></div><div class="s54"><span class="s35">7</span><div class="s58"></div><span class="s56">J</span></div><div class="s54"><span class="s35">9</span><div class="s60"></div><span class="s56">A</span></div><div class="s54"><span class="s35">3</span><div class="s61"></div><span class="s56">S</span></div><div class="s54"><span class="s35">6</span><div class="s62"></div><span class="s56">O</span></div><div class="s54"><span class="s35">8</span><div class="s63"></div><span class="s56">N</span></div><div class="s54"><span class="s35">7</span><div class="s58"></div><span class="s56">D</span></div></div><div class="s64"><div class="s65"><span class="s66">3</span><span class="s51">nights in a row, twice: Apr 18&ndash;20 and Aug 21&ndash;23</span></div><div class="s65"><span class="s66">24</span><span class="s51">days was your longest gap, Aug 28 to Sep 21</span></div><div class="s65"><span class="s66">1</span><span class="s51">show you never saw: you fainted outside the Anthony Gomes show, held up the start for everyone, and still got a signed CD</span></div></div></div><div class="s8"><span>68 shows across 12 months</span><span>5 / 9</span></div></div></section>
+<section class="slide"><div class="s67"><div class="s22">The hat got heavier</div><div class="s68"><div class="s69"><span class="s70">15</span><h1 class="s71">new signers in 2026</h1></div><p class="s72">Signatures 44 through 58. Four came from opening acts.</p><div class="s73"><span>Mohini Dey</span><span>Jesse Williams</span><span>Margaret Glaspy</span><span>Orianthi</span><span class="s74">Cary Ann Hearst<span class="s75">Shovels &amp; Rope</span></span><span class="s74">Laura Bergmann<span class="s75">The Family Crest</span></span><span>Anna Moss</span><span>Sabine McCalla</span><span>Whitney Mong&eacute;</span><span>Bella McCormick</span><span>Carolyn Wonderland</span><span>Autumn Nicholas</span><span class="s74">G DeGroot<span class="s75">Sadurn</span></span><span class="s74">Mimi Naja<span class="s75">Fruition</span></span><span class="s74">Tanya Trotter<span class="s75">The War and Treaty</span></span></div><div class="s49"><span class="s32">Signed mid-show</span><span class="s76">Orianthi signed it from the stage at Rams Head, then handed over the pick from her Voodoo Child cover.</span></div></div><div class="s8"><span>58 signatures since 2023</span><span>6 / 9</span></div></div></section>
+<section class="slide"><div class="s52"><div class="s10">Proof you were there</div><div class="s68"><h1 class="s77">You left with more than a ticket stub</h1><div class="s15"><div class="s20"><span class="s78">16</span><span class="s79">shows ended with a photo with the artist</span></div><div class="s19"><span class="s78">30</span><span class="s79">items signed, carrying 42 signatures</span></div></div><div class="s80"><span class="s81">What got signed</span><span class="s82">12 CDs &middot; 7 posters &middot; 2 LPs &middot; 2 setlists &middot; 2 photo prints &middot; 2 shirts &middot; 3 cards and keepsakes</span></div><div class="s83"><span class="s84">10</span><span class="s51">new signatures in the RHBS book, from Vanessa Collier in February to Samantha Fish in November</span></div><div class="s85"><span class="s81">Best inscriptions</span><span class="s51">Allison Russell's VIP poster, signed to you and your &ldquo;vibrant red hat.&rdquo;</span><span class="s51">Carolyn Wonderland drew an elaborate fish on her RHBS page in honor of Samantha Fish.</span></div></div><div class="s8"><span>Logged through Dec 1</span><span>7 / 9</span></div></div></section>
+<section class="slide"><div class="s9"><div class="s10">Only in the room</div><div class="s86"><h1 class="s87">You had to be there</h1><div class="s42"><div class="s88"><span class="s89">01</span><span class="s90">At JV's, Gabe Stillman left during the drum solo, walked to Baskin-Robbins, and came back eating the cone.</span></div><div class="s88"><span class="s89">02</span><span class="s90">Before Sadurn took the stage at The Atlantis, drummer Amelia Swain pranked bandmate John Cox by swapping his lap steel tone bar for a carrot.</span></div><div class="s88"><span class="s89">03</span><span class="s90">At Rams Head, Ghalia Volt played slide with her flask, then asked for your video of it.</span></div><div class="s88"><span class="s89">04</span><span class="s90">At Wolf Trap, Trombone Shorty's second line stopped at your seats to play a few bars.</span></div><div class="s88"><span class="s89">05</span><span class="s90">A woman at Union Stage took you for NPR's Bob Boilen. The Lone Bellow heard about it a month later at The Birchmere.</span></div></div><div class="s91"><span class="s50">Last chances</span><span class="s51">Fruition's farewell tour at Pearl Street, and Southern Avenue's final run with all three sisters at Rams Head.</span></div></div><div class="s8"><span>From your show notes</span><span>8 / 9</span></div></div></section>
+<section class="slide"><div class="s92"><div class="s22">Next stop: 2027</div><div class="s42"><h1 class="s93">The tour bus continues</h1><p class="s94">Twelve shows already booked, across nine rooms.</p><div class="s95"><svg aria-hidden="true" viewBox="0 0 438 584" class="s96"><path d="M-10 120 C70 150 110 250 150 330 C180 400 190 470 270 600" fill="none" stroke="#9DB4E8" stroke-width="16" stroke-linecap="round"></path><path d="M438 330 C400 380 410 470 380 584 L438 584 Z" fill="#9DB4E8"></path><path d="M222 300 L40 40 M222 300 L330 80 M222 300 L425 320 M222 300 L110 545" fill="none" stroke="#141210" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"></path><g fill="none" stroke="#C8281F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="344" y="520" width="56" height="30" rx="6" fill="#C8281F"></rect><path d="M352 528 h14 v9 h-14 Z M371 528 h14 v9 h-14 Z" stroke="#F5EDDC" stroke-width="2"></path><circle cx="357" cy="552" r="5" fill="#141210" stroke="#141210"></circle><circle cx="387" cy="552" r="5" fill="#141210" stroke="#141210"></circle></g></svg><div class="s97"><span class="s98">Frederick</span><span class="s35">New Spire Arts</span><span class="s99">Rabbitology in April</span></div><div class="s100"><span class="s98">Columbia</span><span class="s35">Collective Encore</span><span class="s99">Selwyn Birchwood in February</span></div><div class="s101"><span class="s98">U Street</span><span class="s35">Lincoln Theatre</span><span class="s99">Richard Thompson in January</span></div><div class="s102"><span class="s98">U Street</span><span class="s35">The Atlantis</span><span class="s99">Danielle Ponder in March</span></div><div class="s103"><span class="s104">Downtown DC &middot; 2 shows</span><span class="s35">Hamilton Live</span><span class="s99">Kermit Ruffins in January, Danielle Nicole in April</span></div><div class="s105"><span class="s98">Annapolis</span><span class="s35">Rams Head On Stage</span><span class="s99">Vanessa Collier matinee in February</span></div><div class="s106"><span class="s107">The Wharf &middot; 3 shows</span><span class="s35">The Anthem in Jan, Feb &amp; March</span><span class="s108">Grace Potter, Rhiannon Giddens, Lake Street Dive</span></div><div class="s109"><span class="s98">The Wharf</span><span class="s35">Union Stage</span><span class="s99">Rasputina in April</span></div><div class="s110"><span class="s98">Alexandria</span><span class="s35">The Birchmere</span><span class="s99">Robert Jon &amp; The Wreck in March</span></div></div></div><div class="s8"><span>Booked as of Dec 4, 2026</span><span>9 / 9</span></div></div></section>
+</main></div>
+<nav id="nav" aria-label="Slides">
+<button id="prev" type="button">Back</button>
+<span id="count" aria-live="polite"></span>
+<button id="next" type="button">Next</button>
+<a href="../">Site</a>
+</nav>
+<script>
+(function(){
+var s=document.querySelectorAll('.slide'),i=0,stage=document.getElementById('stage'),fit=document.getElementById('fit');
+function show(n){i=(n+s.length)%s.length;for(var k=0;k<s.length;k++)s[k].classList.toggle('on',k===i);document.getElementById('count').textContent=(i+1)+' / '+s.length;}
+function size(){var z=Math.min(fit.clientWidth/540,fit.clientHeight/960);stage.style.transform='scale('+z+')';}
+document.getElementById('prev').onclick=function(){show(i-1)};
+document.getElementById('next').onclick=function(){show(i+1)};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+var x0=null;
+fit.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+fit.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(i+(d<0?1:-1));x0=null},{passive:true});
+window.addEventListener('resize',size);size();show(0);
+})();
+</script>
+</body>
+</html>
