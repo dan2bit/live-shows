@@ -6,7 +6,9 @@ name: Cache-bust static assets
 # Host pages carrying these references: index.html (all five); the artist-graph
 # research page (artist-modal.js/.css via a ../../../ prefix); the festival
 # posters (artist-modal.js/.css via a ../ prefix) - both the templates under
-# tools/festival/ and the rendered pages under festival/; and the signers page
+# tools/festival/ and the rendered pages under festival/; the year-in-concerts
+# page festival/2026.html (artist-modal.js/.css via a ../ prefix), which is
+# hand-built and has no template; and the signers page
 # (artist-modal.js/.css via a ../ prefix) - the template under tools/signers/ and
 # its rendered signers/index.html. Each template and rendered page is kept in step
 # here so `render_posters.py --check` and `render_signers.py --check` stay clean
@@ -65,7 +67,7 @@ jobs:
           SHORT="${SHA:0:8}"
           HOSTS="index.html tools/research/graph/artist-graph.html \
                  tools/festival/poster_timeline.template.html tools/festival/poster_crescendo.template.html \
-                 festival/festival_poster.html festival/index.html \
+                 festival/festival_poster.html festival/index.html festival/2026.html \
                  tools/signers/signers.template.html signers/index.html"
 
           rewrite_hosts() {
