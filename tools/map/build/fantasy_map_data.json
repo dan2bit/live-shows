@@ -575,7 +575,7 @@
   }
  ],
  "meta": {
-  "generated_from": "2026-12-04",
+  "generated_from": "2026-12-05",
   "seed": 2026,
   "excluded": [
    "A Musical Celebration of John Prine",
@@ -585,10 +585,12 @@
    "Antoñio Villaronga",
    "Bev Stanton",
    "Big Meadow",
+   "Broke Royals",
    "Christian Crowley",
    "Cliff Eberhardt, John Gorka, Lucy Kaplansky, Patty Larkin",
    "Colin Hay",
    "Cory Wong",
+   "DJ Selah",
    "Damien Bethel",
    "Daryl Davis Presents a 100th Birthday Tribute to Chuck Berry",
    "Daryl Davis; guest guitarists incl. Guy Bouchie",
@@ -626,7 +628,9 @@
    "Squirrel Nut Zippers",
    "Still Standing",
    "Super City",
+   "The Goons",
    "The Nighthawks w",
+   "The Raging Nathans",
    "Tom Rush",
    "TopHouse",
    "Venna",
@@ -639,8 +643,10 @@
    "A.J. Croce",
    "Allman Betts Family Revival: A Decade of Revival",
    "Big Meadow",
+   "Broke Royals",
    "Colin Hay",
    "Cory Wong",
+   "DJ Selah",
    "Drivin N Cryin",
    "Elizabeth Cook",
    "Jess Williamson",
@@ -653,6 +659,8 @@
    "Riley Downing",
    "Sam Burchfield",
    "Super City",
+   "The Goons",
+   "The Raging Nathans",
    "Tom Rush",
    "TopHouse",
    "Venna",
@@ -673,7 +681,7 @@
    "SatchVai Band",
    "Tab Benoit & Anders Osborne"
   ],
-  "pins_hash": "a8b344718e",
+  "pins_hash": "143eff86dc",
   "overrides_hash": "e6ee1689d4",
   "decreed_capitals": {
    "delta_coast": "Shemekia Copeland",
@@ -1361,7 +1369,7 @@
    "unchanged": 45
   },
   "counts": {
-   "settlements": 406,
+   "settlements": 402,
    "graph_edges": 509,
    "districts": 66
   }
@@ -2705,7 +2713,6 @@
    "region": "amplified_range",
    "members": [
     "Billy Sheehan",
-    "Broke Royals",
     "Cage the Elephant",
     "Garret T. Willie",
     "Jared James Nichols",
@@ -3016,14 +3023,11 @@
    "region": "outer_isles",
    "members": [
     "Bruce Hornsby & The Noisemakers",
-    "DJ Selah",
     "Danny Burns",
     "Hozier",
     "Jessie's Girl",
     "Talia Segal",
     "The Dream Quartet",
-    "The Goons",
-    "The Raging Nathans",
     "ViRG",
     "kitchen"
    ],
@@ -4701,30 +4705,6 @@
    "tier": null
   },
   {
-   "id": 69,
-   "name": "Broke Royals",
-   "region": "amplified_range",
-   "district": "amplified_range:outskirts",
-   "size": "waystation",
-   "auto_size": "waystation",
-   "score": 0.0,
-   "xy": [
-    689.3,
-    228.7
-   ],
-   "region_uv": [
-    0.2123,
-    0.5948
-   ],
-   "flags": {
-    "unvisited": true
-   },
-   "src": "on the potentials list",
-   "times_seen": 0,
-   "vip": 0,
-   "tier": null
-  },
-  {
    "id": 71,
    "name": "Bruce Hornsby & The Noisemakers",
    "region": "outer_isles",
@@ -5342,30 +5322,6 @@
    "flags": {},
    "src": "seen as support for LL Cool J (2023-10-15)",
    "times_seen": 1,
-   "vip": 0,
-   "tier": null
-  },
-  {
-   "id": 120,
-   "name": "DJ Selah",
-   "region": "outer_isles",
-   "district": "outer_isles:outskirts",
-   "size": "waystation",
-   "auto_size": "waystation",
-   "score": 0.0,
-   "xy": [
-    900.0,
-    62.0
-   ],
-   "region_uv": [
-    0.5,
-    0.5
-   ],
-   "flags": {
-    "unvisited": true
-   },
-   "src": "on the potentials list",
-   "times_seen": 0,
    "vip": 0,
    "tier": null
   },
@@ -11235,12 +11191,12 @@
    "auto_size": "waystation",
    "score": 0.0,
    "xy": [
-    889.9,
-    104.8
+    900.0,
+    62.0
    ],
    "region_uv": [
-    0.4423,
-    0.9463
+    0.5,
+    0.5
    ],
    "flags": {
     "unvisited": true
@@ -11295,30 +11251,6 @@
    "flags": {},
    "src": "history pass: seen as support",
    "times_seen": 1,
-   "vip": 0,
-   "tier": null
-  },
-  {
-   "id": 165,
-   "name": "The Goons",
-   "region": "outer_isles",
-   "district": "outer_isles:outskirts",
-   "size": "waystation",
-   "auto_size": "waystation",
-   "score": 0.0,
-   "xy": [
-    900.0,
-    62.0
-   ],
-   "region_uv": [
-    0.5,
-    0.5
-   ],
-   "flags": {
-    "unvisited": true
-   },
-   "src": "on the potentials list",
-   "times_seen": 0,
    "vip": 0,
    "tier": null
   },
@@ -11549,30 +11481,6 @@
    "flags": {},
    "src": "seen as support for Amythyst Kiah (2025-07-21)",
    "times_seen": 1,
-   "vip": 0,
-   "tier": null
-  },
-  {
-   "id": 322,
-   "name": "The Raging Nathans",
-   "region": "outer_isles",
-   "district": "outer_isles:outskirts",
-   "size": "waystation",
-   "auto_size": "waystation",
-   "score": 0.0,
-   "xy": [
-    900.0,
-    62.0
-   ],
-   "region_uv": [
-    0.5,
-    0.5
-   ],
-   "flags": {
-    "unvisited": true
-   },
-   "src": "on the potentials list",
-   "times_seen": 0,
    "vip": 0,
    "tier": null
   },
