@@ -226,11 +226,16 @@ ID-DRIFT AUDIT (--audit-ids / --repoint)
     (or fast_track.tsv) carries a Spotify URL for that artist, updates it
     there too — a stored URL wins over both cache and search in
     resolve_artist_id(), so leaving it stale would silently revert the
-    repoint on the next rebuild. Both latest_release_checked and
-    images_checked are cleared (not just image_url/latest_release) after an
-    id change, mirroring the null-preserve pattern the images/releases passes
-    already use: a stale checked-date would let --stale-days skip the very
-    entry that most needs re-pulling under the corrected id.
+    repoint on the next rebuild. Everything pulled under the old id is
+    dropped: latest_release and previous_release (both name the wrong
+    artist's records, and a monthly list reads either one), and
+    latest_release_checked, since a stale checked-date would let --stale-days
+    skip the very entry that most needs re-pulling under the corrected id.
+    The portrait is repaired in the same run: one GET /artists/{id} under the
+    new id sets image_url and stamps images_checked. With no credentials set,
+    no portrait on the new profile, or a failed pull, both are left null and
+    unstamped, which is the --heal-only set, so the scheduled heal picks the
+    entry up; the id correction itself never depends on that call.
 
     Unlike every --refresh-*/--new-artist/--add-artist pass, where --dry-run
     is an OPT-IN preview of a batch of otherwise-automatic changes, --repoint
@@ -1610,7 +1615,27 @@ def _parse_repoint_args(specs: list[str]) -> list[tuple[str, str]]:
     return pairs
 
 
-def repoint_ids(cache: dict, pairs: list[tuple[str, str]], args) -> None:
+def _repoint_portrait(new_id: str, creds) -> tuple[str, str]:
+    """(portrait url or "", one-line note) for a freshly repointed id.
+
+    Never raises: the repoint is a decision already made, and a rate limit, an
+    outage or a network error on this one call must not stop the id correction
+    from being written. Any failure reads as "no portrait", which leaves the
+    entry in the --heal-only set."""
+    if creds is None:
+        return "", ("not fetched (no Spotify credentials set) — left null for "
+                    "--refresh-images --heal-only")
+    try:
+        img = artist_image(new_id, creds)
+    except (RateLimited, requests.RequestException) as exc:
+        return "", f"not fetched ({exc}) — left null for --refresh-images --heal-only"
+    time.sleep(DELAY)
+    if not img:
+        return "", "none on the new profile — left null for --refresh-images --heal-only"
+    return img, "set from the new profile"
+
+
+def repoint_ids(cache: dict, pairs: list[tuple[str, str]], args, creds=None) -> None:
     """--repoint: apply one or more manual 'Name=canonicalID' corrections.
 
     Unlike every other write path in this script, --repoint WRITES BY DEFAULT —
@@ -1622,18 +1647,22 @@ def repoint_ids(cache: dict, pairs: list[tuple[str, str]], args) -> None:
 
     For each pair:
       1. Update the cache entry: spotify_id, spotify_url. Clear latest_release /
-         latest_release_checked / image_url / images_checked so the normal
-         --refresh-images / --refresh-releases passes re-fetch fresh data under
-         the corrected id, rather than displaying stale cached values that were
-         pulled under the WRONG id (the checked-dates being fresh would also
-         make --stale-days skip re-fetching them).
-      2. If artists.tsv (checked first) or fast_track.tsv carries a Spotify URL
+         latest_release_checked and drop previous_release, so the normal
+         --refresh-releases pass re-fetches under the corrected id rather than
+         displaying values that were pulled under the WRONG id (a fresh
+         checked-date would also make --stale-days skip the entry).
+      2. Repair the portrait: with `creds`, pull it under the new id (one call)
+         and set image_url / images_checked. Without creds, on an empty pull,
+         or when the pull fails, both are left null so the --heal-only pass
+         retries; a failed pull never blocks or undoes the id correction.
+      3. If artists.tsv (checked first) or fast_track.tsv carries a Spotify URL
          for this artist, rewrite it too — a stored URL wins over both the cache
          and a fresh /search in resolve_artist_id(), so leaving it stale would
          silently revert the repoint on the very next build/refresh.
     An artist not already in the cache is added as a fresh skeleton entry
     (sources left empty — run a normal build afterward to populate them
     properly; --repoint's job is the id correction, not full onboarding).
+    --dry-run makes no Spotify calls.
     """
     print(f"Repointing {len(pairs)} artist(s)" + (" [DRY RUN]" if args.dry_run else "") + "\n")
 
@@ -1665,21 +1694,27 @@ def repoint_ids(cache: dict, pairs: list[tuple[str, str]], args) -> None:
             print("    [DRY RUN] no changes written")
             continue
 
-        cache[name] = {
+        img, img_note = _repoint_portrait(new_id, creds)
+        new_entry = {
             **(entry or {"sources": []}),
             "spotify_id": new_id,
             "spotify_url": new_url,
             "latest_release": None,
             "latest_release_checked": None,
-            "image_url": None,
-            "images_checked": None,
+            "image_url": img or None,
+            "images_checked": date.today().isoformat() if img else None,
         }
+        # Pulled under the old id, like latest_release: it names the wrong
+        # artist's record, and a monthly list reads it.
+        new_entry.pop("previous_release", None)
+        cache[name] = new_entry
         for path, idx, header, _old in tsv_hits:
             _rewrite_tsv_url(path, idx, header, new_url)
 
         changed += 1
-        print("    ✓ applied — re-run --refresh-images / --refresh-releases "
-              "(or --new-artist) to re-populate under the new id")
+        print(f"    portrait:  {img_note}")
+        print("    ✓ applied — the next --refresh-releases run re-populates the "
+              "latest release under the new id")
 
     if args.dry_run:
         print("\n[DRY RUN] no changes written.")
@@ -2428,15 +2463,19 @@ def main() -> None:
         prune_cache(cache, args)
         return
 
-    # --repoint is pure local edits (cache + TSV rewrite) — it trusts the id the
-    # person supplied and never calls the Spotify API to verify it, so it must
-    # not require SPOTIFY_CLIENT_ID/SECRET to be set. Sits ABOVE the credential
-    # check for that reason (unlike --audit-ids, which does call /search and so
-    # sits below it, alongside every other Spotify-backed mode).
+    # --repoint trusts the id the person supplied and never calls the Spotify
+    # API to verify it, so it must not REQUIRE SPOTIFY_CLIENT_ID/SECRET. Sits
+    # ABOVE the credential check for that reason (unlike --audit-ids, which
+    # cannot work without /search). When credentials are set it uses them for
+    # one thing, the portrait under the new id; without them the portrait is
+    # left for the heal pass.
     if args.repoint:
         cache = load_cache()
         pairs = _parse_repoint_args(args.repoint)
-        repoint_ids(cache, pairs, args)
+        rp_id = os.environ.get("SPOTIFY_CLIENT_ID", "")
+        rp_secret = os.environ.get("SPOTIFY_CLIENT_SECRET", "")
+        repoint_ids(cache, pairs, args,
+                    creds=(rp_id, rp_secret) if rp_id and rp_secret else None)
         return
 
     client_id     = os.environ.get("SPOTIFY_CLIENT_ID", "")
