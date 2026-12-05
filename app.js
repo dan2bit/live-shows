@@ -1553,9 +1553,39 @@ async function openHistory(){
 function switchTab(name){
   document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.dataset.tab===name);});
   document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+name);});
-  if(name==='history')openHistory();
   if(name==='tourhere')loadTourHere();
+  if(name==='history')return openHistory();   // a promise, so a caller that needs the loaded years can await it
 }
+// ── Hash routing: a link can open the site on a tab ────
+// #panel-<tab> opens that tab. #inner-attended, #inner-upcoming and #inner-upcoming-next open
+// Shows on that inner tab; #inner-hist-<year> opens History on that year. These are the ids the
+// tabs and panels already carry, so a link is just the id of what it should show. Every other
+// hash is left alone: #artist/<slug> belongs to artist-modal.js. A tab that config has hidden,
+// or a name that matches nothing, changes nothing - the page stays on the tab it was showing.
+// Read-only: switching tabs by hand does not rewrite the address bar.
+function _routeTabVisible(name){
+  var t=document.querySelector('.tab[data-tab="'+name+'"]');
+  return !!(t&&t.style.display!=='none'&&document.getElementById('panel-'+name));
+}
+async function applyHashRoute(){
+  var h=(location.hash||'').slice(1),m;
+  if(!h||h.indexOf('artist/')===0)return;
+  if((m=/^panel-([a-z]+)$/.exec(h))){if(_routeTabVisible(m[1]))switchTab(m[1]);return;}
+  if((m=/^inner-(attended|upcoming|upcoming-next)$/.exec(h))){
+    if(!_routeTabVisible('shows'))return;
+    switchTab('shows');
+    if(document.getElementById('inner-'+m[1]))switchInnerTab(m[1]);
+    return;
+  }
+  if((m=/^inner-hist-(\d{4})$/.exec(h))){
+    if(!_routeTabVisible('history'))return;
+    await switchTab('history');
+    var yr=HISTORY_YEARS.filter(function(y){return String(y)===m[1];})[0];
+    if(yr!==undefined)switchHistoryTab(yr);
+  }
+}
+var _hashRouted=false;
+window.addEventListener('hashchange',applyHashRoute);
 function openAboutModal(){document.getElementById('aboutModal').classList.add('open');}
 function closeAboutModal(){document.getElementById('aboutModal').classList.remove('open');}
 function openAuthModal(){document.getElementById('patInput').value='';document.getElementById('authModal').classList.add('open');}
@@ -1680,6 +1710,9 @@ async function loadData(){
     renderShows();renderPotential();
     document.getElementById('fetchedAt').textContent='data fetched as of '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
   }catch(e){var msg=hatErrorHtml('Error: '+e.message);document.getElementById('showsContent').innerHTML=msg;document.getElementById('potContent').innerHTML=msg;}
+  // First load only: honor a tab link once the panels exist and config has settled which tabs show.
+  // A later reload (signing in or out) must not yank the reader back to the tab they arrived on.
+  if(!_hashRouted){_hashRouted=true;_bootReady.then(applyHashRoute);}
 }
 if(localStorage.getItem(PAT_KEY)){authed=true;document.getElementById('authBtn').classList.add('authed');}
 var defaultTab='shows';
@@ -1687,7 +1720,7 @@ document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active
 document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+defaultTab);});
 // Delegated artist-name click -> artist modal (survives re-renders)
 document.addEventListener('click',function(e){var t=e.target;var b=t&&t.closest?t.closest('.artist-link'):null;if(b&&b.dataset.artist&&typeof openArtistModal==='function')openArtistModal(b.dataset.artist);});
-(async function boot(){
+var _bootReady=(async function boot(){
   await loadConfig();
   applyConfig(SITE_CONFIG);
   applyTheme(SITE_CONFIG);
