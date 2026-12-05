@@ -48,12 +48,17 @@ name: Daily release refresh (spotify_cache)
 #     A burst throttle asks for a few minutes: a window day spends many more
 #     calls than the trickle, and at the default 2s spacing a run of about 75
 #     calls tripped it and bailed with most of the day's budget unspent. A
-#     rolling-day wait asks for up to an hour or two: the ceiling counts the
+#     rolling-day wait asks for up to several hours: the ceiling counts the
 #     trailing 24 hours, and the cron's real start time drifts by hours, so a
 #     run that starts sooner than 24 hours after the previous one finds that
-#     day's calls still counted and is told to wait until they age out. Two
-#     hours covers that drift; the job simply idles until then. Anything
-#     longer still bails with the checkpoint saved.
+#     day's calls still counted and is told to wait until they age out. The
+#     wait asked for is exactly the time until the previous run's calls leave
+#     the trailing day. Five hours covers most of that drift and leaves room
+#     for the run itself inside the six-hour job limit; the job simply idles
+#     until then, holding the artist-spotify-cache group while it does.
+#     Bailing instead wastes the day: only the few calls left under the
+#     ceiling get through, and the next cron is a day away. Anything longer
+#     than five hours still bails with the checkpoint saved.
 #   - Budget: RAMP_CAP every window day, never more than what is pending. No
 #     reserves are needed inside the window: the weekly new-artist resolve
 #     skips while it is open, and the portrait heal runs on the 8th, after the
@@ -157,7 +162,7 @@ jobs:
           if [ "$EVENT_NAME" = "schedule" ]; then
             RAMP_CAP=90             # most refresh requests a window day may spend
             WINDOW_DELAY=4          # seconds between calls inside the window
-            WINDOW_MAX_BACKOFF=7200 # longest 429 wait slept through, not bailed on
+            WINDOW_MAX_BACKOFF=18000 # longest 429 wait slept through, not bailed on
 
             # RAMP_TODAY exists so the calendar maths can be exercised for any
             # date; a real run leaves it unset and uses the UTC date.
