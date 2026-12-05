@@ -1275,22 +1275,36 @@ volume (see #496).
 The dan2bit account follows off-profile acts too (family, friends, DC punk), so not
 every mail is about a tracked artist. Check before acting.
 
-**Step 1 — Classify each mail.** The formats were not yet confirmed when this routine
-was written. Confirm them against the first real mails and tighten this step.
-- **New release / pre-order** from a followed artist or label: handle per Routine 4
-  Step 2's "new music releases" rule (surface in conversation; no file action). An
-  untracked artist on a release is research-queue material only if they fit the
-  taste profile. A label's release from an artist on no ledger is a NAR candidate per
-  the Routine 3 NAR-triage logic.
-- **Artist message / mailing-list mail** ("<artist> posted a message", or mail sent
-  from the artist's own Bandcamp list): treat it like Routine 4 artist mail. Tour
-  dates, presale codes and DMV shows go through the same checks (calendar conflict,
-  confirm, write). Note which artists send these. If a follow turns out to carry the
-  artist's mailing list, that is evidence for a `Direct Mail` equivalence, which #496
-  has not yet decided. Do not set `Direct Mail` from it.
-- **Purchase receipts** for dan2bit purchases: a receipt means the collection has
-  changed, so bring the items ledger up to date in the same pass. Run the collection +
-  wishlist export and then `python3 tools/items/ledger.py import-bandcamp`, both per
+**Step 1 — Classify each mail.** Formats confirmed 2026-12-05 against the first real
+batch (16 threads). Every mail comes from `noreply@bandcamp.com`, addressed to dan2bit.
+The subject line says which kind it is:
+- **New release / pre-order** from a followed artist or label (subjects `New release
+  from <artist or label>`, `New releases from <label>` for a digest of several, `New
+  from <artist>: <item>` for merch and limited pressings, and `New from <label>, who
+  brought you <purchase>` when the label mails you because of something you bought):
+  handle per Routine 4 Step 2's "new music releases" rule (surface in conversation; no
+  file action). An untracked artist on a release is research-queue material only if
+  they fit the taste profile. A label's release from an artist on no ledger is a NAR
+  candidate per the Routine 3 NAR-triage logic. Label digests are mostly off-profile;
+  check names against the ledgers before proposing anything.
+- **Artist message / mailing-list mail** (subject `New message from <artist>`; the
+  artist's text is quoted in the body, and the same message often arrives twice in
+  one thread a few seconds apart, so read it once): treat it like Routine 4 artist
+  mail. Tour dates, presale codes and DMV shows go through the same checks (calendar
+  conflict, confirm, write). Most are Bandcamp Friday sale codes and merch. Note which
+  artists send these (first batch: Allison Russell, Valerie June, Mikaela Davis,
+  Sparkbird). If a follow turns out to carry the artist's mailing list, that is
+  evidence for a `Direct Mail` equivalence, which #496 has not yet decided. Do not set
+  `Direct Mail` from it.
+- **Purchase receipts** for dan2bit purchases (subject `Thank you!`, body `Thanks for
+  purchasing from <label>`): a receipt means the collection has changed, so bring the
+  items ledger up to date in the same pass. First run
+  `python3 tools/items/ledger.py import-bandcamp --dry-run` against a fresh pull of
+  `staging`; if it reports `0 new Bandcamp item(s)` and the receipt's item `Key` is
+  already in the ledger, an earlier export caught the purchase and no re-export is
+  needed (2026-12-05: a Dec 3 receipt was already item 287). Otherwise run the
+  collection + wishlist export and then
+  `python3 tools/items/ledger.py import-bandcamp`, both per
   `tools/research/web-src/scraping_tasks.md` -> *Bandcamp collection + wishlist export*,
   and commit the two changed files to `staging`. Once per routine run is enough however
   many receipts are waiting; purchases usually arrive one album or track at a time.
@@ -1299,8 +1313,13 @@ was written. Confirm them against the first real mails and tighten this step.
   is marked `given-away` in the ledger when Dan says so.
 - **Download links, shipping notices** with no receipt in the same run: no file action.
   Merch bought at or for a show goes through the `item-log` skill only if Dan says so.
+- **Fan-activity mail** (`<fan> bought new music on Bandcamp`, from another Bandcamp
+  fan the account follows): no action.
 - **Bandcamp-wide mail** (Bandcamp Daily, Bandcamp Friday, recommendations): no action.
-  Bandcamp Friday dates are worth one line in the log draft.
+  Bandcamp Friday dates are worth one line in the log draft. The 2027 Bandcamp Fridays
+  (announced 2026-12-02) are Feb 5, Mar 5, May 7, Aug 6, Sep 3, Oct 1, Nov 5 and Dec 3.
+  Never copy a receipt's card digits, payment id, price or download link into a log
+  draft or any file.
 
 **Step 2 — Activity log draft** (subject: `[LOG] Routine 10 — Bandcamp — YYYY-MM-DD`).
 
