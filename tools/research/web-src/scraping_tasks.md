@@ -241,8 +241,8 @@ is true.
 Write `tools/research/follows/dan2bit-bandcamp.tsv`:
 `Name | Bandcamp URL | Kind | Location | Date Followed`. Use the full page URL,
 including custom domains (Sparkbird, Whitney Mongé). `-` marks empty cells. Put the
-export date in the commit message. The file is a record of the dan2bit fan account;
-`reconcile_follows.py` and `follows_reminder.py` do not read it (see `FOLLOWS_PIPELINE.md`).
+export date in the commit message. Then run `python3 tools/research/reconcile_follows.py`.
+Bandcamp drift is reported in one direction only (see `FOLLOWS_PIPELINE.md`).
 
 First export 2026-11-07: 89 artists, 10 labels, 3 fans, 21 genres. The profile says
 "following 125", and the genre endpoint returned 22 entries with "roots" listed
