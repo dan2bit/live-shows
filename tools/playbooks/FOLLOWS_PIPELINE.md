@@ -120,6 +120,19 @@ upkeep** in `EMAIL_WORKFLOWS.md`).
 
 `follows-watch.yml` mails `[follows] N new - add to BIT/Seated` on any push to
 `main` that adds a `follows_master` or `fast_track` row (`scripts/follows_reminder.py`).
-The flag is set by hand when the follow is done. `reconcile_follows.py` against a
-fresh export - Workflow 1-B - is what closes the loop; between exports the mail
-carries the export ages so the staleness of the yardstick is always visible.
+Seated is skipped for a row whose note says `NOT ON SEATED`; Bandcamp is listed (as a
+dan2bit follow, link only) when `artists.tsv` has the artist's own page. The mail
+carries three things: a summary line per artist, per-service link lists, and a
+paste-in **Claude in Chrome prompt** that follows the missing artists on Bandsintown
+and Seated and regenerates `rhbl-bandsintown.tsv` / `rhbl-seated.tsv`.
+
+The loop, in order:
+
+1. Paste the prompt into Claude in Chrome.
+2. Bring the exported file(s) back to a live-shows session. One commit pass writes the
+   exports (export date in the message) and sets the `follows_master` flags to Y.
+3. `reconcile_follows.py` should come back empty. Flags set ahead of a fresh export
+   show up as `flagged Y, not followed` in the next drift mail, so do both together.
+
+Between exports the mail footer shows the export ages and marks anything over 30 days
+`STALE`.

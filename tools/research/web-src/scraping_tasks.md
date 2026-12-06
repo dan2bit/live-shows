@@ -222,7 +222,8 @@ The artist search is an in-page overlay with no results URL.
 
 **After either export:** `python3 tools/research/reconcile_follows.py` from the repo
 root reports ledger-vs-platform drift (empty output = clean). This is Workflow 1-B
-in `ANALYSIS_WORKFLOWS.md`.
+in `ANALYSIS_WORKFLOWS.md`. The `[follows]` reminder mail embeds these same two
+prompts, pre-filled with the artists to follow.
 
 *Bandcamp follows export ON CHANGE*
 
