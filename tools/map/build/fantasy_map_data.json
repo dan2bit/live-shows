@@ -676,7 +676,7 @@
    "Tab Benoit & Anders Osborne"
   ],
   "pins_hash": "143eff86dc",
-  "overrides_hash": "983fae60d0",
+  "overrides_hash": "7ea68cf196",
   "decreed_capitals": {
    "delta_coast": "Shemekia Copeland",
    "outer_isles": "AJR",
@@ -768,18 +768,6 @@
      "at": "2026-09-25"
     },
     "class": "unchanged"
-   },
-   {
-    "name": "Eddie 9V",
-    "override": "village",
-    "auto": "village",
-    "score": 4.0,
-    "basis": {
-     "size": "waystation",
-     "score": 1,
-     "at": "2026-09-25"
-    },
-    "class": "redundant"
    },
    {
     "name": "Emmylou Harris",
@@ -921,15 +909,9 @@
    },
    {
     "name": "Joe Satriani",
+    "class": "orphan",
     "override": "village",
-    "auto": "town",
-    "score": 6.0,
-    "basis": {
-     "size": "town",
-     "score": 6,
-     "at": "2026-09-25"
-    },
-    "class": "unchanged"
+    "region": null
    },
    {
     "name": "Kermit Ruffins",
@@ -965,7 +947,7 @@
     "name": "Larkin Poe",
     "override": "capital",
     "auto": "capital",
-    "score": 29.9,
+    "score": 23.9,
     "class": "decree"
    },
    {
@@ -1279,7 +1261,7 @@
     "name": "Trombone Shorty & Orleans Avenue",
     "override": "capital",
     "auto": "capital",
-    "score": 21.0,
+    "score": 18.0,
     "class": "decree"
    },
    {
@@ -1358,14 +1340,13 @@
   "override_audit_counts": {
    "decree": 4,
    "flipped": 1,
-   "orphan": 7,
-   "redundant": 1,
+   "orphan": 8,
    "still-promotion": 4,
-   "unchanged": 44
+   "unchanged": 43
   },
   "counts": {
-   "settlements": 403,
-   "graph_edges": 510,
+   "settlements": 401,
+   "graph_edges": 507,
    "districts": 66
   }
  },
@@ -2591,13 +2572,12 @@
    "id": "amplified_range:d2",
    "region": "amplified_range",
    "members": [
+    "Ally Venable Band",
     "Buddy Guy",
     "Christone 'Kingfish' Ingram",
     "Dylan Triplett",
     "Gary Clark Jr.",
-    "Gary Hoey",
     "Henri Brown",
-    "Joe Satriani",
     "Kenny Wayne Shepherd",
     "Marcus King",
     "Mato Nanji",
@@ -2613,17 +2593,17 @@
    "id": "amplified_range:d3",
    "region": "amplified_range",
    "members": [
-    "Artur Menezes",
     "Billy Gibbons",
-    "Eric Gales",
-    "J & The Causeways",
-    "Jackie Venson",
+    "Blackberry Smoke",
+    "Bywater Call",
+    "Eddie 9V",
+    "GA-20",
+    "JJ Grey & Mofro",
     "Joanne Shaw Taylor",
-    "Joe Bonamassa",
     "Larry McCray",
-    "Robert Cray Band",
-    "Shaw Davis & The Black Ties",
-    "Soul Miners Union",
+    "Leroy from the North",
+    "Robert Jon & The Wreck",
+    "The Record Company",
     "ZZ Top"
    ],
    "seat": "Joanne Shaw Taylor",
@@ -2650,30 +2630,20 @@
    "id": "amplified_range:d5",
    "region": "amplified_range",
    "members": [
-    "Blackberry Smoke",
-    "Bywater Call",
-    "Eddie 9V",
-    "GA-20",
-    "JJ Grey & Mofro",
-    "Leroy from the North",
-    "Robert Jon & The Wreck",
-    "The Record Company"
+    "Artur Menezes",
+    "Eric Gales",
+    "J & The Causeways",
+    "Jackie Venson",
+    "Joe Bonamassa",
+    "Robert Cray Band",
+    "Shaw Davis & The Black Ties",
+    "Soul Miners Union"
    ],
-   "seat": "Gov't Mule",
-   "suggested_name": "Mule Crag"
+   "seat": "Joe Bonamassa",
+   "suggested_name": "Bonamassa Crag"
   },
   {
    "id": "amplified_range:d6",
-   "region": "amplified_range",
-   "members": [
-    "Ally Venable Band",
-    "Ana Popović"
-   ],
-   "seat": "Ana Popović",
-   "suggested_name": "Popovi Pass"
-  },
-  {
-   "id": "amplified_range:d7",
    "region": "amplified_range",
    "members": [
     "Peter Gabriel",
@@ -2681,10 +2651,10 @@
     "Sting"
    ],
    "seat": "Peter Gabriel",
-   "suggested_name": "Gabriel Summit"
+   "suggested_name": "Gabriel Pass"
   },
   {
-   "id": "amplified_range:d8",
+   "id": "amplified_range:d7",
    "region": "amplified_range",
    "members": [
     "Barenaked Ladies",
@@ -2692,17 +2662,26 @@
     "Sugar Ray"
    ],
    "seat": "Sugar Ray",
-   "suggested_name": "Ray Overdrive"
+   "suggested_name": "Ray Summit"
   },
   {
-   "id": "amplified_range:d9",
+   "id": "amplified_range:d8",
    "region": "amplified_range",
    "members": [
     "Eric Clapton",
     "Mark Knopfler"
    ],
    "seat": "Mark Knopfler",
-   "suggested_name": "Knopfler Ridge"
+   "suggested_name": "Knopfler Overdrive"
+  },
+  {
+   "id": "amplified_range:d9",
+   "region": "amplified_range",
+   "members": [
+    "Ana Popović"
+   ],
+   "seat": "Ana Popović",
+   "suggested_name": "Popovi Ridge"
   },
   {
    "id": "amplified_range:outskirts",
@@ -2711,6 +2690,7 @@
     "Billy Sheehan",
     "Cage the Elephant",
     "Garret T. Willie",
+    "Gary Hoey",
     "Jared James Nichols",
     "Joan Jett & The Blackhearts",
     "Jontavious Willis",
@@ -3466,7 +3446,7 @@
     0.3246
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Shovels & Rope (2024-04-10)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
@@ -3636,8 +3616,8 @@
    "name": "Allison Russell",
    "region": "quiet_woods",
    "district": "quiet_woods:d1",
-   "size": "city",
-   "auto_size": "city",
+   "size": "capital",
+   "auto_size": "capital",
    "score": 24.8,
    "xy": [
     471.9,
@@ -3660,7 +3640,7 @@
    "name": "Ally Venable Band",
    "label": "Ally Venable",
    "region": "amplified_range",
-   "district": "amplified_range:d6",
+   "district": "amplified_range:d2",
    "size": "city",
    "auto_size": "city",
    "score": 26.7,
@@ -3798,7 +3778,7 @@
    "id": 21,
    "name": "Ana Popović",
    "region": "amplified_range",
-   "district": "amplified_range:d6",
+   "district": "amplified_range:d9",
    "size": "city",
    "auto_size": "city",
    "score": 17.4,
@@ -3913,9 +3893,9 @@
    "name": "Anna Moss",
    "region": "quiet_woods",
    "district": "quiet_woods:d2",
-   "size": "town",
-   "auto_size": "town",
-   "score": 8.3,
+   "size": "village",
+   "auto_size": "village",
+   "score": 5.3,
    "xy": [
     537.7,
     399.7
@@ -3925,8 +3905,8 @@
     0.8647
    ],
    "flags": {},
-   "src": "history pass: seen as support",
-   "times_seen": 2,
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
+   "times_seen": 1,
    "vip": 0,
    "tier": null
   },
@@ -4016,7 +3996,7 @@
     0.625
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Medium"
@@ -4025,7 +4005,7 @@
    "id": 32,
    "name": "Artur Menezes",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d5",
    "size": "village",
    "auto_size": "village",
    "score": 4.0,
@@ -4038,7 +4018,7 @@
     0.9144
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Eric Gales (2024-02-20)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Medium"
@@ -4082,7 +4062,7 @@
     0.0915
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Allison Russell (2026-10-16)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
@@ -4091,7 +4071,7 @@
    "id": 37,
    "name": "Barenaked Ladies",
    "region": "amplified_range",
-   "district": "amplified_range:d8",
+   "district": "amplified_range:d7",
    "size": "village",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -4104,7 +4084,7 @@
     0.708
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
@@ -4148,7 +4128,7 @@
     0.6824
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
@@ -4170,7 +4150,7 @@
     0.4907
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Sierra Hull (2026-09-21)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
@@ -4294,7 +4274,7 @@
    "district": "amplified_range:d3",
    "size": "town",
    "auto_size": "town",
-   "score": 8.0,
+   "score": 6.0,
    "xy": [
     815.3,
     181.4
@@ -4306,9 +4286,9 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
-   "vip": 1,
+   "vip": 0,
    "tier": "Strong"
   },
   {
@@ -4362,7 +4342,7 @@
    "id": 52,
    "name": "Blackberry Smoke",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "village",
    "auto_size": "village",
    "score": 4.0,
@@ -4448,7 +4428,7 @@
    "tier": null
   },
   {
-   "id": 453,
+   "id": 450,
    "name": "Bob Dylan",
    "region": "heartland",
    "district": "heartland:pinned",
@@ -4563,7 +4543,7 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
@@ -4651,7 +4631,7 @@
     0.0987
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
@@ -4673,7 +4653,7 @@
     0.8419
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Marcus King (2024-09-19), Willie Nelson (2022-09-17)",
    "times_seen": 2,
    "vip": 0,
    "tier": null
@@ -4743,7 +4723,7 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Legacy",
@@ -4766,7 +4746,7 @@
     0.0087
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
@@ -4775,7 +4755,7 @@
    "id": 74,
    "name": "Bywater Call",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "town",
    "auto_size": "town",
    "score": 9.0,
@@ -4788,7 +4768,7 @@
     0.5664
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
@@ -4881,7 +4861,7 @@
     0.125
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Ana Popović (2024-10-16), Selwyn Birchwood (2024-09-18) +1 more",
    "times_seen": 3,
    "vip": 0,
    "tier": "Medium"
@@ -4903,7 +4883,7 @@
     0.6572
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
@@ -5037,7 +5017,7 @@
     0.1081
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Rhiannon Giddens (2024-03-18)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
@@ -5153,7 +5133,7 @@
     0.9152
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Gary Clark Jr. (2026-06-06), Buddy Guy (2025-06-21) +2 more",
    "times_seen": 8,
    "vip": 0,
    "tier": "Strong"
@@ -5205,7 +5185,7 @@
    "tier": null
   },
   {
-   "id": 451,
+   "id": 448,
    "name": "Counting Crows",
    "region": "amplified_range",
    "district": "amplified_range:pinned",
@@ -5248,7 +5228,7 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
@@ -5294,13 +5274,13 @@
     0.5635
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 118,
+   "id": 117,
    "name": "DJ Jazzy Jeff",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -5338,7 +5318,7 @@
     0.6369
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Greensky Bluegrass (2023-01-28)",
    "times_seen": 9,
    "vip": 0,
    "tier": "Strong",
@@ -5361,7 +5341,7 @@
     0.526
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
@@ -5411,7 +5391,7 @@
    "tier": "Strong"
   },
   {
-   "id": 448,
+   "id": 445,
    "name": "David Bowie",
    "region": "amplified_range",
    "district": "amplified_range:pinned",
@@ -5436,7 +5416,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 107,
+   "id": 106,
    "name": "David Jacobs-Strain and Bob Beach",
    "region": "delta_coast",
    "district": "delta_coast:pinned",
@@ -5452,13 +5432,13 @@
     -0.5769
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 108,
+   "id": 107,
    "name": "David Moore",
    "region": "quiet_woods",
    "district": "quiet_woods:d4",
@@ -5474,13 +5454,13 @@
     0.7054
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Jake Xerxes Fussell (2024-10-13)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 109,
+   "id": 108,
    "name": "De La Soul",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -5502,7 +5482,7 @@
    "tier": null
   },
   {
-   "id": 110,
+   "id": 109,
    "name": "Deanna Bogart",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -5524,7 +5504,7 @@
    "tier": null
   },
   {
-   "id": 111,
+   "id": 110,
    "name": "Derrick Dove & The Peacekeepers",
    "label": "Derrick Dove",
    "region": "delta_coast",
@@ -5549,7 +5529,7 @@
    "tier": "Medium"
   },
   {
-   "id": 113,
+   "id": 112,
    "name": "Devon Allman",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -5571,7 +5551,7 @@
    "tier": null
   },
   {
-   "id": 114,
+   "id": 113,
    "name": "Diana Silvers",
    "region": "river_port",
    "district": "river_port:d1",
@@ -5593,7 +5573,7 @@
    "tier": null
   },
   {
-   "id": 115,
+   "id": 114,
    "name": "Dior Ashley Brown and the Filthy Animals",
    "label": "Dior Brown",
    "region": "river_port",
@@ -5616,7 +5596,7 @@
    "tier": null
   },
   {
-   "id": 120,
+   "id": 119,
    "name": "Dominique Fils-Aimé",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -5640,7 +5620,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 122,
+   "id": 121,
    "name": "Drive-By Truckers",
    "region": "heartland",
    "district": "heartland:d9",
@@ -5665,7 +5645,7 @@
    "tier": null
   },
   {
-   "id": 125,
+   "id": 124,
    "name": "DuPont Brass",
    "region": "river_port",
    "district": "river_port:arrivals",
@@ -5681,13 +5661,13 @@
     0.8288
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 124,
+   "id": 123,
    "name": "Dumpstaphunk",
    "region": "river_port",
    "district": "river_port:d1",
@@ -5709,7 +5689,7 @@
    "tier": "Lower"
   },
   {
-   "id": 126,
+   "id": 125,
    "name": "Dylan Triplett",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -5731,7 +5711,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 127,
+   "id": 126,
    "name": "Eastern Standard Time",
    "region": "river_port",
    "district": "river_port:d6",
@@ -5753,10 +5733,10 @@
    "tier": null
   },
   {
-   "id": 128,
+   "id": 127,
    "name": "Eddie 9V",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "village",
    "auto_size": "village",
    "score": 4.0,
@@ -5775,7 +5755,7 @@
    "tier": "Medium"
   },
   {
-   "id": 129,
+   "id": 128,
    "name": "Eli Kollman",
    "region": "quiet_woods",
    "district": "quiet_woods:d3",
@@ -5797,7 +5777,7 @@
    "tier": null
   },
   {
-   "id": 130,
+   "id": 129,
    "name": "Elvis Costello & The Imposters",
    "label": "Elvis Costello",
    "region": "quiet_woods",
@@ -5814,14 +5794,14 @@
     0.0455
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": null,
    "legacy_shows": 1
   },
   {
-   "id": 131,
+   "id": 130,
    "name": "Emmylou Harris",
    "region": "heartland",
    "district": "heartland:d4",
@@ -5845,7 +5825,7 @@
    "tier": "Legacy"
   },
   {
-   "id": 132,
+   "id": 131,
    "name": "Enter the Haggis",
    "region": "outer_isles",
    "district": "outer_isles:d2",
@@ -5863,13 +5843,13 @@
    "flags": {
     "ruin": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 4,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 133,
+   "id": 132,
    "name": "Eric Bibb",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -5893,10 +5873,10 @@
    "tier": "Medium"
   },
   {
-   "id": 134,
+   "id": 133,
    "name": "Eric Clapton",
    "region": "amplified_range",
-   "district": "amplified_range:d9",
+   "district": "amplified_range:d8",
    "size": "village",
    "auto_size": "waystation",
    "score": 2.0,
@@ -5918,13 +5898,13 @@
    "tier": "Legacy"
   },
   {
-   "id": 135,
+   "id": 134,
    "name": "Eric Gales",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d5",
    "size": "city",
    "auto_size": "city",
-   "score": 17.4,
+   "score": 14.4,
    "xy": [
     733.0,
     249.3
@@ -5934,13 +5914,13 @@
     0.6772
    ],
    "flags": {},
-   "src": "history pass: seen as support",
-   "times_seen": 4,
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
+   "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 136,
+   "id": 135,
    "name": "Eric Johanson",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -5956,13 +5936,13 @@
     0.6233
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Samantha Fish & Jesse Dayton (2023-12-03)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 137,
+   "id": 136,
    "name": "Eric Johnson",
    "region": "quiet_woods",
    "district": "quiet_woods:override",
@@ -5984,7 +5964,7 @@
    "tier": null
   },
   {
-   "id": 139,
+   "id": 138,
    "name": "Evan Nicole Bell",
    "region": "delta_coast",
    "district": "delta_coast:outskirts",
@@ -6008,7 +5988,7 @@
    "tier": "Strong"
   },
   {
-   "id": 140,
+   "id": 139,
    "name": "Every Breath You Take",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -6024,13 +6004,13 @@
     0.3146
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 5,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 143,
+   "id": 142,
    "name": "Fancy Hagood",
    "region": "heartland",
    "district": "heartland:override",
@@ -6052,7 +6032,7 @@
    "tier": null
   },
   {
-   "id": 144,
+   "id": 143,
    "name": "Fantastic Negrito",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -6076,10 +6056,10 @@
    "tier": "Medium"
   },
   {
-   "id": 145,
+   "id": 144,
    "name": "Fastball",
    "region": "amplified_range",
-   "district": "amplified_range:d8",
+   "district": "amplified_range:d7",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -6098,7 +6078,7 @@
    "tier": null
   },
   {
-   "id": 443,
+   "id": 440,
    "name": "Foreigner",
    "region": "amplified_range",
    "district": "amplified_range:d12",
@@ -6123,7 +6103,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 147,
+   "id": 146,
    "name": "Free Nationals",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -6145,7 +6125,7 @@
    "tier": null
   },
   {
-   "id": 148,
+   "id": 147,
    "name": "Fruition",
    "region": "quiet_woods",
    "district": "quiet_woods:d2",
@@ -6161,16 +6141,16 @@
     0.2598
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Medium"
   },
   {
-   "id": 149,
+   "id": 148,
    "name": "GA-20",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 1.0,
@@ -6191,7 +6171,7 @@
    "tier": "Medium"
   },
   {
-   "id": 150,
+   "id": 149,
    "name": "Gabe Stillman",
    "region": "amplified_range",
    "district": "amplified_range:d4",
@@ -6207,13 +6187,13 @@
     0.674
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 151,
+   "id": 150,
    "name": "Gaelic Storm",
    "region": "outer_isles",
    "district": "outer_isles:d4",
@@ -6229,13 +6209,13 @@
     0.7823
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 152,
+   "id": 151,
    "name": "Galactic",
    "region": "river_port",
    "district": "river_port:d1",
@@ -6251,13 +6231,13 @@
     0.5981
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 153,
+   "id": 152,
    "name": "Garret T. Willie",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -6281,7 +6261,7 @@
    "tier": "Strong"
   },
   {
-   "id": 154,
+   "id": 153,
    "name": "Gary Clark Jr.",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -6297,16 +6277,16 @@
     0.7764
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 155,
+   "id": 154,
    "name": "Gary Hoey",
    "region": "amplified_range",
-   "district": "amplified_range:d2",
+   "district": "amplified_range:outskirts",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 1.0,
@@ -6327,7 +6307,7 @@
    "tier": "Medium"
   },
   {
-   "id": 156,
+   "id": 155,
    "name": "George Clinton & Parliament-Funkadelic",
    "label": "Parliament",
    "region": "river_port",
@@ -6346,13 +6326,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 157,
+   "id": 156,
    "name": "Ghalia Volt",
    "region": "slide_foothills",
    "district": "slide_foothills:outskirts",
@@ -6368,13 +6348,13 @@
     0.6953
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Samantha Fish (2024-11-20), The Allman Betts Band (2023-12-05)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Medium"
   },
   {
-   "id": 158,
+   "id": 157,
    "name": "Gigi Perez",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -6396,7 +6376,7 @@
    "tier": null
   },
   {
-   "id": 159,
+   "id": 158,
    "name": "Gillian Welch",
    "region": "heartland",
    "district": "heartland:d4",
@@ -6421,7 +6401,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 160,
+   "id": 159,
    "name": "Glen Hansard",
    "region": "quiet_woods",
    "district": "quiet_woods:d7",
@@ -6439,13 +6419,13 @@
    "flags": {
     "ruin": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 161,
+   "id": 160,
    "name": "Glenn Yoder",
    "region": "quiet_woods",
    "district": "quiet_woods:d9",
@@ -6467,7 +6447,7 @@
    "tier": null
   },
   {
-   "id": 162,
+   "id": 161,
    "name": "Glom",
    "region": "quiet_woods",
    "district": "quiet_woods:d6",
@@ -6489,7 +6469,7 @@
    "tier": null
   },
   {
-   "id": 164,
+   "id": 163,
    "name": "Gov't Mule",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -6505,13 +6485,13 @@
     0.2839
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 165,
+   "id": 164,
    "name": "Grace Bowers",
    "region": "river_port",
    "district": "river_port:override",
@@ -6535,7 +6515,7 @@
    "tier": "Strong"
   },
   {
-   "id": 446,
+   "id": 443,
    "name": "Grateful Dead",
    "region": "heartland",
    "district": "heartland:pinned",
@@ -6560,7 +6540,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 166,
+   "id": 165,
    "name": "Greensky Bluegrass",
    "region": "heartland",
    "district": "heartland:pinned",
@@ -6576,14 +6556,14 @@
     0.6275
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong",
    "legacy_shows": 1
   },
   {
-   "id": 167,
+   "id": 166,
    "name": "Haggis X-1",
    "region": "outer_isles",
    "district": "outer_isles:d2",
@@ -6607,7 +6587,7 @@
    "tier": "Strong"
   },
   {
-   "id": 168,
+   "id": 167,
    "name": "Handmade Moments",
    "region": "quiet_woods",
    "district": "quiet_woods:d2",
@@ -6629,7 +6609,7 @@
    "tier": null
   },
   {
-   "id": 169,
+   "id": 168,
    "name": "Hannah Honeycutt",
    "region": "quiet_woods",
    "district": "quiet_woods:d9",
@@ -6651,7 +6631,7 @@
    "tier": null
   },
   {
-   "id": 170,
+   "id": 169,
    "name": "Hayes Carll",
    "region": "heartland",
    "district": "heartland:d2",
@@ -6673,7 +6653,7 @@
    "tier": null
   },
   {
-   "id": 172,
+   "id": 171,
    "name": "Henri Brown",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -6695,7 +6675,7 @@
    "tier": null
   },
   {
-   "id": 174,
+   "id": 173,
    "name": "Honeyfunk",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -6711,13 +6691,13 @@
     0.3094
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 176,
+   "id": 175,
    "name": "Houndmouth",
    "region": "quiet_woods",
    "district": "quiet_woods:d6",
@@ -6741,7 +6721,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 177,
+   "id": 176,
    "name": "House of Hamill",
    "region": "outer_isles",
    "district": "outer_isles:d2",
@@ -6765,7 +6745,7 @@
    "tier": "Medium"
   },
   {
-   "id": 179,
+   "id": 178,
    "name": "Hozier",
    "region": "outer_isles",
    "district": "outer_isles:outskirts",
@@ -6781,13 +6761,13 @@
     1.8562
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 180,
+   "id": 179,
    "name": "I'm With Her",
    "region": "quiet_woods",
    "district": "quiet_woods:d5",
@@ -6809,7 +6789,7 @@
    "tier": "Medium"
   },
   {
-   "id": 182,
+   "id": 181,
    "name": "Indigo Girls",
    "region": "quiet_woods",
    "district": "quiet_woods:d5",
@@ -6825,14 +6805,14 @@
     0.6049
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": null,
    "legacy_shows": 1
   },
   {
-   "id": 183,
+   "id": 182,
    "name": "Ivan Neville",
    "region": "river_port",
    "district": "river_port:d1",
@@ -6856,11 +6836,11 @@
    "tier": "Lower"
   },
   {
-   "id": 185,
+   "id": 184,
    "name": "J & The Causeways",
    "label": "Causeways",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d5",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -6879,7 +6859,7 @@
    "tier": null
   },
   {
-   "id": 184,
+   "id": 183,
    "name": "J. P. Soars",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -6895,17 +6875,17 @@
     0.6831
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 204,
+   "id": 203,
    "name": "JJ Grey & Mofro",
    "label": "JJ Grey",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "town",
    "auto_size": "town",
    "score": 9.0,
@@ -6918,13 +6898,13 @@
     0.6668
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Trombone Shorty & Orleans Avenue (2025-07-24)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 186,
+   "id": 185,
    "name": "Jack White",
    "region": "amplified_range",
    "district": "amplified_range:override",
@@ -6948,10 +6928,10 @@
    "tier": "Strong"
   },
   {
-   "id": 187,
+   "id": 186,
    "name": "Jackie Venson",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d5",
    "size": "city",
    "auto_size": "city",
    "score": 14.8,
@@ -6966,13 +6946,13 @@
    "flags": {
     "harbormistress": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 188,
+   "id": 187,
    "name": "Jah Works",
    "region": "river_port",
    "district": "heartland:outskirts",
@@ -6994,7 +6974,7 @@
    "tier": null
   },
   {
-   "id": 189,
+   "id": 188,
    "name": "Jaime Wyatt",
    "region": "heartland",
    "district": "heartland:override",
@@ -7016,7 +6996,7 @@
    "tier": "Medium"
   },
   {
-   "id": 190,
+   "id": 189,
    "name": "Jake Blount",
    "region": "quiet_woods",
    "district": "quiet_woods:override",
@@ -7032,13 +7012,13 @@
     0.1558
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 191,
+   "id": 190,
    "name": "Jake Xerxes Fussell",
    "region": "quiet_woods",
    "district": "quiet_woods:d4",
@@ -7054,13 +7034,13 @@
     0.1433
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 193,
+   "id": 192,
    "name": "Jared James Nichols",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -7084,7 +7064,7 @@
    "tier": "Medium"
   },
   {
-   "id": 194,
+   "id": 193,
    "name": "Jason Isbell and the 400 Unit",
    "region": "heartland",
    "district": "heartland:d9",
@@ -7109,7 +7089,7 @@
    "tier": "Strong"
   },
   {
-   "id": 196,
+   "id": 195,
    "name": "Jax Hollow",
    "region": "amplified_range",
    "district": "amplified_range:pinned",
@@ -7125,13 +7105,13 @@
     0.712
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 198,
+   "id": 197,
    "name": "Jesse Dayton",
    "region": "river_port",
    "district": "river_port:override",
@@ -7153,7 +7133,7 @@
    "tier": "Medium"
   },
   {
-   "id": 200,
+   "id": 199,
    "name": "Jessie Baylin",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -7175,7 +7155,7 @@
    "tier": null
   },
   {
-   "id": 201,
+   "id": 200,
    "name": "Jessie's Girl",
    "region": "outer_isles",
    "district": "outer_isles:outskirts",
@@ -7191,13 +7171,13 @@
     0.225
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 202,
+   "id": 201,
    "name": "Jimmie Vaughan",
    "region": "amplified_range",
    "district": "amplified_range:d11",
@@ -7215,13 +7195,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 447,
+   "id": 444,
    "name": "Jimmy Buffett",
    "region": "river_port",
    "district": "river_port:pinned",
@@ -7246,7 +7226,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 203,
+   "id": 202,
    "name": "Jimmy Hall",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -7268,7 +7248,7 @@
    "tier": null
   },
   {
-   "id": 205,
+   "id": 204,
    "name": "Joan Jett & The Blackhearts",
    "label": "Joan Jett",
    "region": "amplified_range",
@@ -7287,13 +7267,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as support for Alanis Morissette (2024-06-29)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 206,
+   "id": 205,
    "name": "Joanna Connor",
    "region": "amplified_range",
    "district": "amplified_range:d1",
@@ -7317,7 +7297,7 @@
    "tier": "Strong"
   },
   {
-   "id": 207,
+   "id": 206,
    "name": "Joanne Shaw Taylor",
    "region": "amplified_range",
    "district": "amplified_range:d3",
@@ -7333,13 +7313,13 @@
     0.5096
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 208,
+   "id": 207,
    "name": "Jobi Riccio",
    "region": "heartland",
    "district": "heartland:pinned",
@@ -7361,10 +7341,10 @@
    "tier": null
   },
   {
-   "id": 209,
+   "id": 208,
    "name": "Joe Bonamassa",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d5",
    "size": "town",
    "auto_size": "town",
    "score": 6.0,
@@ -7377,35 +7357,13 @@
     0.4116
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 210,
-   "name": "Joe Satriani",
-   "region": "amplified_range",
-   "district": "amplified_range:d2",
-   "size": "village",
-   "auto_size": "town",
-   "score": 6.0,
-   "xy": [
-    822.3,
-    194.8
-   ],
-   "region_uv": [
-    0.5923,
-    0.4592
-   ],
-   "flags": {},
-   "src": "",
-   "times_seen": 2,
-   "vip": 0,
-   "tier": null
-  },
-  {
-   "id": 444,
+   "id": 441,
    "name": "Joe Walsh",
    "region": "amplified_range",
    "district": "amplified_range:d12",
@@ -7430,7 +7388,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 211,
+   "id": 209,
    "name": "Joey Landreth",
    "region": "slide_foothills",
    "district": "slide_foothills:d2",
@@ -7454,7 +7412,7 @@
    "tier": "Medium"
   },
   {
-   "id": 212,
+   "id": 210,
    "name": "John Hiatt",
    "region": "heartland",
    "district": "heartland:d6",
@@ -7472,13 +7430,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 452,
+   "id": 449,
    "name": "John Mayer",
    "region": "amplified_range",
    "district": "amplified_range:pinned",
@@ -7503,7 +7461,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 213,
+   "id": 211,
    "name": "John Nemeth",
    "region": "delta_coast",
    "district": "delta_coast:outskirts",
@@ -7527,7 +7485,7 @@
    "tier": "Medium"
   },
   {
-   "id": 214,
+   "id": 212,
    "name": "John Primer",
    "region": "delta_coast",
    "district": "delta_coast:d4",
@@ -7545,19 +7503,19 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Medium-Strong"
   },
   {
-   "id": 216,
+   "id": 214,
    "name": "Jon Batiste",
    "region": "river_port",
    "district": "river_port:d1",
    "size": "city",
    "auto_size": "city",
-   "score": 16.4,
+   "score": 14.4,
    "xy": [
     635.9,
     553.4
@@ -7567,13 +7525,13 @@
     0.5538
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
-   "vip": 1,
+   "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 217,
+   "id": 215,
    "name": "Jon Muq",
    "region": "river_port",
    "district": "river_port:override",
@@ -7595,7 +7553,7 @@
    "tier": null
   },
   {
-   "id": 218,
+   "id": 216,
    "name": "Jon Spencer",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -7617,7 +7575,7 @@
    "tier": null
   },
   {
-   "id": 219,
+   "id": 217,
    "name": "Jontavious Willis",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -7641,7 +7599,7 @@
    "tier": "Medium"
   },
   {
-   "id": 220,
+   "id": 218,
    "name": "Josh Hoyer & Soul Colossal",
    "label": "Josh Hoyer",
    "region": "river_port",
@@ -7666,7 +7624,7 @@
    "tier": "Medium"
   },
   {
-   "id": 221,
+   "id": 219,
    "name": "Josh Ritter",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -7690,7 +7648,7 @@
    "tier": "Medium"
   },
   {
-   "id": 222,
+   "id": 220,
    "name": "Joy Oladokun",
    "region": "quiet_woods",
    "district": "quiet_woods:d1",
@@ -7714,7 +7672,7 @@
    "tier": "Medium"
   },
   {
-   "id": 223,
+   "id": 221,
    "name": "Judith Hill",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -7730,13 +7688,13 @@
     0.6365
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Buddy Guy (2025-06-21), JJ Grey & Mofro (2024-04-13)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 224,
+   "id": 222,
    "name": "Judy Blank",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -7752,13 +7710,13 @@
     0.1728
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for The Heavy Heavy (2025-06-13)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 226,
+   "id": 224,
    "name": "Kaia Kater",
    "region": "quiet_woods",
    "district": "quiet_woods:d1",
@@ -7782,7 +7740,7 @@
    "tier": "Medium"
   },
   {
-   "id": 227,
+   "id": 225,
    "name": "Kara Jackson",
    "region": "quiet_woods",
    "district": "quiet_woods:d1",
@@ -7804,7 +7762,7 @@
    "tier": null
   },
   {
-   "id": 228,
+   "id": 226,
    "name": "Kashus Culpepper",
    "region": "heartland",
    "district": "heartland:outskirts",
@@ -7828,7 +7786,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 229,
+   "id": 227,
    "name": "Kat Riggins",
    "region": "delta_coast",
    "district": "delta_coast:outskirts",
@@ -7852,7 +7810,7 @@
    "tier": "Strong"
   },
   {
-   "id": 230,
+   "id": 228,
    "name": "Kate Davis",
    "region": "outer_isles",
    "district": "outer_isles:d3",
@@ -7868,20 +7826,20 @@
     2.4708
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 4,
    "vip": 0,
    "tier": "Strong",
    "legacy_shows": 1
   },
   {
-   "id": 231,
+   "id": 229,
    "name": "Keb' Mo'",
    "region": "delta_coast",
    "district": "delta_coast:d2",
-   "size": "city",
-   "auto_size": "city",
-   "score": 14.4,
+   "size": "town",
+   "auto_size": "town",
+   "score": 11.4,
    "xy": [
     183.5,
     595.9
@@ -7893,13 +7851,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
-   "times_seen": 3,
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
+   "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 233,
+   "id": 231,
    "name": "Kelli Baker Band",
    "label": "Baker",
    "region": "amplified_range",
@@ -7922,7 +7880,7 @@
    "tier": null
   },
   {
-   "id": 234,
+   "id": 232,
    "name": "Kenny Wayne Shepherd",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -7938,14 +7896,14 @@
     0.8064
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong",
    "legacy_shows": 1
   },
   {
-   "id": 235,
+   "id": 233,
    "name": "Kent Burnside",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -7967,7 +7925,7 @@
    "tier": null
   },
   {
-   "id": 236,
+   "id": 234,
    "name": "Kim Wilson",
    "region": "delta_coast",
    "district": "delta_coast:outskirts",
@@ -7992,7 +7950,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 237,
+   "id": 235,
    "name": "King Solomon Hicks",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -8014,7 +7972,7 @@
    "tier": "Medium"
   },
   {
-   "id": 238,
+   "id": 236,
    "name": "Kingsley Flood",
    "region": "quiet_woods",
    "district": "quiet_woods:d9",
@@ -8030,13 +7988,13 @@
     0.2933
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 5,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 239,
+   "id": 237,
    "name": "Kirk Fletcher",
    "region": "amplified_range",
    "district": "amplified_range:d4",
@@ -8060,7 +8018,7 @@
    "tier": "Medium"
   },
   {
-   "id": 256,
+   "id": 254,
    "name": "LL Cool J",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -8076,13 +8034,13 @@
     0.1344
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 241,
+   "id": 239,
    "name": "La Unica",
    "region": "outer_isles",
    "district": "outer_isles:d4",
@@ -8104,7 +8062,7 @@
    "tier": null
   },
   {
-   "id": 242,
+   "id": 240,
    "name": "Lake Street Dive",
    "region": "river_port",
    "district": "river_port:d2",
@@ -8120,13 +8078,13 @@
     0.5846
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Medium"
   },
   {
-   "id": 243,
+   "id": 241,
    "name": "Langhorne Slim",
    "region": "heartland",
    "district": "heartland:d7",
@@ -8142,19 +8100,19 @@
     0.339
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 244,
+   "id": 242,
    "name": "Larkin Poe",
    "region": "slide_foothills",
    "district": "slide_foothills:outskirts",
    "size": "capital",
    "auto_size": "capital",
-   "score": 29.9,
+   "score": 23.9,
    "xy": [
     598.2,
     360.3
@@ -8164,13 +8122,13 @@
     0.3403
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Slash (2024-08-07), Indigo Girls (2023-06-07) +1 more",
    "times_seen": 6,
-   "vip": 3,
+   "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 246,
+   "id": 244,
    "name": "Larry McCray",
    "region": "amplified_range",
    "district": "amplified_range:d3",
@@ -8194,20 +8152,20 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 248,
+   "id": 246,
    "name": "Leroy from the North",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
    "xy": [
-    723.0,
-    236.5
+    726.2,
+    287.5
    ],
    "region_uv": [
-    0.3086,
-    0.6262
+    0.3177,
+    0.83
    ],
    "flags": {
     "unpinned": true
@@ -8218,7 +8176,7 @@
    "tier": null
   },
   {
-   "id": 249,
+   "id": 247,
    "name": "Leyla McCalla",
    "region": "quiet_woods",
    "district": "quiet_woods:d2",
@@ -8242,7 +8200,7 @@
    "tier": "Medium"
   },
   {
-   "id": 250,
+   "id": 248,
    "name": "Liam St. John",
    "region": "quiet_woods",
    "district": "quiet_woods:override",
@@ -8264,7 +8222,7 @@
    "tier": null
   },
   {
-   "id": 251,
+   "id": 249,
    "name": "Lightnin' Malcolm",
    "region": "amplified_range",
    "district": "amplified_range:d1",
@@ -8286,7 +8244,7 @@
    "tier": "Medium"
   },
   {
-   "id": 252,
+   "id": 250,
    "name": "Lilly Hiatt",
    "region": "heartland",
    "district": "heartland:override",
@@ -8310,7 +8268,7 @@
    "tier": "Strong"
   },
   {
-   "id": 253,
+   "id": 251,
    "name": "Lindsay Lou",
    "region": "heartland",
    "district": "heartland:d2",
@@ -8326,13 +8284,13 @@
     0.4093
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for The Wood Brothers (2024-11-16), The Lone Bellow (2023-05-23)",
    "times_seen": 2,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 255,
+   "id": 253,
    "name": "Liz Phair",
    "region": "quiet_woods",
    "district": "quiet_woods:d11",
@@ -8348,13 +8306,13 @@
     0.3866
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 258,
+   "id": 256,
    "name": "Los Lobos",
    "region": "heartland",
    "district": "heartland:d6",
@@ -8372,13 +8330,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 260,
+   "id": 258,
    "name": "Lucinda Williams",
    "region": "heartland",
    "district": "heartland:d4",
@@ -8402,7 +8360,7 @@
    "tier": "Strong"
   },
   {
-   "id": 261,
+   "id": 259,
    "name": "Lucius",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -8424,13 +8382,13 @@
    "tier": "Strong"
   },
   {
-   "id": 262,
+   "id": 260,
    "name": "Lucky Chops",
    "region": "river_port",
    "district": "river_port:d3",
-   "size": "town",
-   "auto_size": "town",
-   "score": 7.2,
+   "size": "village",
+   "auto_size": "village",
+   "score": 5.2,
    "xy": [
     576.4,
     571.2
@@ -8440,13 +8398,13 @@
     0.6679
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
-   "vip": 1,
+   "vip": 0,
    "tier": null
   },
   {
-   "id": 263,
+   "id": 261,
    "name": "Lucy Dacus",
    "region": "quiet_woods",
    "district": "quiet_woods:d13",
@@ -8470,7 +8428,7 @@
    "tier": "Medium"
   },
   {
-   "id": 264,
+   "id": 262,
    "name": "Lyle Lovett",
    "region": "heartland",
    "district": "heartland:d6",
@@ -8488,13 +8446,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 265,
+   "id": 263,
    "name": "Lynn Hollyfield",
    "region": "heartland",
    "district": "heartland:d10",
@@ -8510,13 +8468,13 @@
     0.1695
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Whitney Mongé (2026-08-22)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 254,
+   "id": 252,
    "name": "Līve",
    "region": "amplified_range",
    "district": "amplified_range:arrivals",
@@ -8532,14 +8490,14 @@
     0.7828
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": null,
    "legacy_shows": 1
   },
   {
-   "id": 266,
+   "id": 264,
    "name": "Maggie Rose",
    "region": "heartland",
    "district": "heartland:d1",
@@ -8555,35 +8513,13 @@
     0.753
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 267,
-   "name": "Mali Obomsawin",
-   "region": "quiet_woods",
-   "district": "quiet_woods:pinned",
-   "size": "hamlet",
-   "auto_size": "hamlet",
-   "score": 3.0,
-   "xy": [
-    435.4,
-    256.2
-   ],
-   "region_uv": [
-    0.3703,
-    0.2241
-   ],
-   "flags": {},
-   "src": "",
-   "times_seen": 1,
-   "vip": 0,
-   "tier": null
-  },
-  {
-   "id": 268,
+   "id": 265,
    "name": "Mallow Hill",
    "region": "delta_coast",
    "district": "delta_coast:override",
@@ -8605,7 +8541,7 @@
    "tier": null
   },
   {
-   "id": 269,
+   "id": 266,
    "name": "Marc Broussard",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -8629,7 +8565,7 @@
    "tier": "Medium"
   },
   {
-   "id": 270,
+   "id": 267,
    "name": "Marcus King",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -8645,13 +8581,13 @@
     0.8308
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 271,
+   "id": 268,
    "name": "Margaret Glaspy",
    "region": "quiet_woods",
    "district": "quiet_woods:d7",
@@ -8667,13 +8603,13 @@
     0.5683
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Glen Hansard (2026-04-12)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 272,
+   "id": 269,
    "name": "Margo Price",
    "region": "heartland",
    "district": "heartland:d1",
@@ -8695,10 +8631,10 @@
    "tier": "Strong"
   },
   {
-   "id": 273,
+   "id": 270,
    "name": "Mark Knopfler",
    "region": "amplified_range",
-   "district": "amplified_range:d9",
+   "district": "amplified_range:d8",
    "size": "town",
    "auto_size": "town",
    "score": 9.0,
@@ -8718,7 +8654,7 @@
    "legacy_shows": 2
   },
   {
-   "id": 275,
+   "id": 272,
    "name": "Mathias Lattin",
    "region": "delta_coast",
    "district": "delta_coast:d3",
@@ -8740,7 +8676,7 @@
    "tier": "Medium"
   },
   {
-   "id": 276,
+   "id": 273,
    "name": "Mato Nanji",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -8762,7 +8698,7 @@
    "tier": null
   },
   {
-   "id": 277,
+   "id": 274,
    "name": "Matteo Mancuso",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -8778,13 +8714,13 @@
     0.5179
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 278,
+   "id": 275,
    "name": "Mavis Staples",
    "region": "delta_coast",
    "district": "delta_coast:override",
@@ -8802,13 +8738,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as support for Trombone Shorty & Orleans Avenue (2026-07-18), Trombone Shorty & Orleans…",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 279,
+   "id": 276,
    "name": "Mikaela Davis",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -8824,13 +8760,13 @@
     0.6808
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 280,
+   "id": 277,
    "name": "Mike Campbell & The Dirty Knobs",
    "label": "Mike Campbell",
    "region": "amplified_range",
@@ -8855,13 +8791,13 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 281,
+   "id": 278,
    "name": "Mike Zito",
    "region": "slide_foothills",
    "district": "slide_foothills:outskirts",
    "size": "city",
    "auto_size": "city",
-   "score": 15.0,
+   "score": 12.0,
    "xy": [
     672.6,
     362.1
@@ -8871,13 +8807,13 @@
     0.3479
    ],
    "flags": {},
-   "src": "history pass: seen as support",
-   "times_seen": 4,
+   "src": "seen as support for Tab Benoit & Anders Osborne (2024-07-18)",
+   "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 282,
+   "id": 279,
    "name": "Miko Marks",
    "region": "delta_coast",
    "district": "delta_coast:outskirts",
@@ -8901,7 +8837,7 @@
    "tier": "Strong"
   },
   {
-   "id": 283,
+   "id": 280,
    "name": "Mitch Ryder",
    "region": "amplified_range",
    "district": "amplified_range:d1",
@@ -8925,7 +8861,7 @@
    "tier": null
   },
   {
-   "id": 449,
+   "id": 446,
    "name": "Moby",
    "region": "outer_isles",
    "district": "outer_isles:d5",
@@ -8950,7 +8886,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 284,
+   "id": 281,
    "name": "Modest Mouse",
    "region": "amplified_range",
    "district": "amplified_range:d10",
@@ -8972,7 +8908,7 @@
    "tier": null
   },
   {
-   "id": 285,
+   "id": 282,
    "name": "Mohini Dey",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -8988,13 +8924,13 @@
     0.3692
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 286,
+   "id": 283,
    "name": "Molly Tuttle",
    "region": "heartland",
    "district": "heartland:d5",
@@ -9010,13 +8946,13 @@
     0.4034
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Daniel Donato's Cosmic Country (2026-07-01)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Lower"
   },
   {
-   "id": 287,
+   "id": 284,
    "name": "MonoNeon",
    "region": "river_port",
    "district": "river_port:d3",
@@ -9038,7 +8974,7 @@
    "tier": null
   },
   {
-   "id": 288,
+   "id": 285,
    "name": "Morgan Wade",
    "region": "heartland",
    "district": "heartland:outskirts",
@@ -9060,7 +8996,7 @@
    "tier": null
   },
   {
-   "id": 289,
+   "id": 286,
    "name": "Mr. Sipp",
    "region": "delta_coast",
    "district": "delta_coast:d4",
@@ -9084,7 +9020,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 290,
+   "id": 287,
    "name": "Muireann Bradley",
    "region": "delta_coast",
    "district": "delta_coast:d1",
@@ -9100,13 +9036,13 @@
     -0.451
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 292,
+   "id": 289,
    "name": "Mystery Friends",
    "region": "outer_isles",
    "district": "outer_isles:d3",
@@ -9128,7 +9064,7 @@
    "tier": null
   },
   {
-   "id": 293,
+   "id": 290,
    "name": "Nas",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -9144,13 +9080,13 @@
     0.0271
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Wu-Tang Clan (2023-09-26)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 294,
+   "id": 291,
    "name": "Nat Myers",
    "region": "delta_coast",
    "district": "delta_coast:d2",
@@ -9174,7 +9110,7 @@
    "tier": "Medium"
   },
   {
-   "id": 296,
+   "id": 293,
    "name": "Nick Lowe & Los Straitjackets",
    "label": "Nick Lowe",
    "region": "quiet_woods",
@@ -9197,7 +9133,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 297,
+   "id": 294,
    "name": "Nicole Atkins",
    "region": "quiet_woods",
    "district": "quiet_woods:d3",
@@ -9219,7 +9155,7 @@
    "tier": "Medium"
   },
   {
-   "id": 298,
+   "id": 295,
    "name": "Nikki Hill",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -9243,7 +9179,7 @@
    "tier": "Strong"
   },
   {
-   "id": 450,
+   "id": 447,
    "name": "Norah Jones",
    "region": "quiet_woods",
    "district": "quiet_woods:pinned",
@@ -9268,7 +9204,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 301,
+   "id": 298,
    "name": "North Mississippi Allstars",
    "label": "NMAS",
    "region": "slide_foothills",
@@ -9285,13 +9221,13 @@
     0.589
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 302,
+   "id": 299,
    "name": "Oh He Dead",
    "region": "river_port",
    "district": "river_port:d2",
@@ -9307,13 +9243,13 @@
     0.159
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 303,
+   "id": 300,
    "name": "Oliver Wood",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -9329,13 +9265,13 @@
     0.8129
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Langhorne Slim (2025-01-22)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 305,
+   "id": 302,
    "name": "Orianthi",
    "region": "amplified_range",
    "district": "amplified_range:d1",
@@ -9353,13 +9289,13 @@
    "flags": {
     "harbormistress": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 306,
+   "id": 303,
    "name": "P!nk",
    "region": "amplified_range",
    "district": "amplified_range:override",
@@ -9383,7 +9319,7 @@
    "tier": "Medium"
   },
   {
-   "id": 307,
+   "id": 304,
    "name": "Patty Griffin",
    "region": "heartland",
    "district": "heartland:d4",
@@ -9405,7 +9341,7 @@
    "tier": null
   },
   {
-   "id": 308,
+   "id": 305,
    "name": "Peter Case",
    "region": "amplified_range",
    "district": "amplified_range:override",
@@ -9427,10 +9363,10 @@
    "tier": null
   },
   {
-   "id": 309,
+   "id": 306,
    "name": "Peter Gabriel",
    "region": "amplified_range",
-   "district": "amplified_range:d7",
+   "district": "amplified_range:d6",
    "size": "city",
    "auto_size": "city",
    "score": 18.0,
@@ -9452,7 +9388,7 @@
    "legacy_shows": 5
   },
   {
-   "id": 310,
+   "id": 307,
    "name": "Phoenix",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -9474,7 +9410,7 @@
    "tier": null
   },
   {
-   "id": 313,
+   "id": 310,
    "name": "Piper & The Hard Times",
    "label": "Piper",
    "region": "delta_coast",
@@ -9499,7 +9435,7 @@
    "tier": "Medium"
   },
   {
-   "id": 314,
+   "id": 311,
    "name": "Pixies",
    "region": "amplified_range",
    "district": "amplified_range:d10",
@@ -9515,13 +9451,13 @@
     0.5492
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 315,
+   "id": 312,
    "name": "Pokey LaFarge",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -9545,7 +9481,7 @@
    "tier": "Strong"
   },
   {
-   "id": 316,
+   "id": 313,
    "name": "Pretenders",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -9561,13 +9497,13 @@
     0.5716
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 317,
+   "id": 314,
    "name": "Queen Latifah",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -9591,7 +9527,7 @@
    "tier": null
   },
   {
-   "id": 318,
+   "id": 315,
    "name": "Quinn Sullivan",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -9616,7 +9552,7 @@
    "tier": "Medium"
   },
   {
-   "id": 322,
+   "id": 319,
    "name": "Rebecca Porter",
    "region": "heartland",
    "district": "heartland:d6",
@@ -9632,13 +9568,13 @@
     0.378
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for John Hiatt (2024-06-10)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 323,
+   "id": 320,
    "name": "Rebirth Brass Band",
    "label": "Rebirth",
    "region": "river_port",
@@ -9661,7 +9597,7 @@
    "tier": "Lower"
   },
   {
-   "id": 325,
+   "id": 322,
    "name": "Rhiannon Giddens",
    "region": "quiet_woods",
    "district": "quiet_woods:override",
@@ -9677,13 +9613,13 @@
     0.2402
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 326,
+   "id": 323,
    "name": "Rich Ruth",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -9705,7 +9641,7 @@
    "tier": null
   },
   {
-   "id": 328,
+   "id": 325,
    "name": "Rival Sons",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -9721,13 +9657,13 @@
     0.6868
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 329,
+   "id": 326,
    "name": "Robben Ford",
    "region": "amplified_range",
    "district": "amplified_range:d4",
@@ -9751,11 +9687,11 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 330,
+   "id": 327,
    "name": "Robert Cray Band",
    "label": "Robert Cray",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d5",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -9770,17 +9706,17 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 331,
+   "id": 328,
    "name": "Robert Jon & The Wreck",
    "label": "Robert Jon",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "town",
    "auto_size": "town",
    "score": 6.0,
@@ -9793,13 +9729,13 @@
     1.074
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 332,
+   "id": 329,
    "name": "Robert Randolph",
    "region": "slide_foothills",
    "district": "slide_foothills:d1",
@@ -9815,16 +9751,16 @@
     0.5403
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Slash (2024-08-07), Buddy Guy (2023-06-11)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 334,
+   "id": 331,
    "name": "Roger Waters",
    "region": "amplified_range",
-   "district": "amplified_range:d7",
+   "district": "amplified_range:d6",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -9837,13 +9773,13 @@
     0.536
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 336,
+   "id": 333,
    "name": "Ruthie Foster",
    "region": "delta_coast",
    "district": "delta_coast:d5",
@@ -9859,13 +9795,13 @@
     0.5356
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 337,
+   "id": 334,
    "name": "Sabine McCalla",
    "region": "quiet_woods",
    "district": "quiet_woods:d2",
@@ -9881,13 +9817,13 @@
     0.8737
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Anna Moss (2026-08-08)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Medium"
   },
   {
-   "id": 338,
+   "id": 335,
    "name": "Sadia Bangura",
    "region": "delta_coast",
    "district": "delta_coast:d6",
@@ -9903,13 +9839,13 @@
     0.1788
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Southern Avenue (2026-08-12)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 339,
+   "id": 336,
    "name": "Sadurn",
    "region": "outer_isles",
    "district": "outer_isles:arrivals",
@@ -9925,13 +9861,13 @@
     2.6344
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Shakey Graves (2023-11-13)",
    "times_seen": 3,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 341,
+   "id": 338,
    "name": "Sam Amidon",
    "region": "quiet_woods",
    "district": "quiet_woods:d4",
@@ -9953,13 +9889,13 @@
    "tier": null
   },
   {
-   "id": 343,
+   "id": 340,
    "name": "Samantha Fish",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
    "size": "city",
    "auto_size": "city",
-   "score": 31.5,
+   "score": 23.5,
    "xy": [
     710.9,
     441.1
@@ -9971,14 +9907,14 @@
    "flags": {
     "harbormistress": true
    },
-   "src": "history pass: seen as support",
-   "times_seen": 8,
-   "vip": 1,
+   "src": "seen as support for Experience Hendrix (Kenny Wayne Shepherd) (2025-04-05)",
+   "times_seen": 6,
+   "vip": 0,
    "tier": "Strong",
    "legacy_shows": 1
   },
   {
-   "id": 346,
+   "id": 343,
    "name": "Sarah McLachlan",
    "region": "quiet_woods",
    "district": "quiet_woods:d1",
@@ -9994,13 +9930,13 @@
     0.5973
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 348,
+   "id": 345,
    "name": "Scott Tournet",
    "region": "amplified_range",
    "district": "amplified_range:d1",
@@ -10022,7 +9958,7 @@
    "tier": null
   },
   {
-   "id": 351,
+   "id": 348,
    "name": "Selwyn Birchwood",
    "region": "slide_foothills",
    "district": "slide_foothills:d1",
@@ -10038,13 +9974,13 @@
     0.3839
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 4,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 352,
+   "id": 349,
    "name": "Sgt. Splendor",
    "region": "slide_foothills",
    "district": "slide_foothills:pinned",
@@ -10066,7 +10002,7 @@
    "tier": null
   },
   {
-   "id": 353,
+   "id": 350,
    "name": "Shakey Graves",
    "region": "quiet_woods",
    "district": "quiet_woods:d6",
@@ -10082,17 +10018,17 @@
     0.2661
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 354,
+   "id": 351,
    "name": "Shaw Davis & The Black Ties",
    "label": "Black Ties",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d5",
    "size": "town",
    "auto_size": "town",
    "score": 8.2,
@@ -10105,19 +10041,19 @@
     0.9076
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 355,
+   "id": 352,
    "name": "Shawn James",
    "region": "quiet_woods",
    "district": "quiet_woods:d10",
    "size": "town",
    "auto_size": "town",
-   "score": 13.5,
+   "score": 11.5,
    "xy": [
     582.8,
     231.7
@@ -10127,13 +10063,13 @@
     0.1147
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
-   "vip": 1,
+   "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 356,
+   "id": 353,
    "name": "Shawn Pittman",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -10157,7 +10093,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 357,
+   "id": 354,
    "name": "Shemekia Copeland",
    "region": "delta_coast",
    "district": "delta_coast:d1",
@@ -10173,13 +10109,13 @@
     0.4067
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 358,
+   "id": 355,
    "name": "Shovels & Rope",
    "region": "heartland",
    "district": "heartland:d2",
@@ -10195,13 +10131,13 @@
     0.3797
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for The Wood Brothers (2023-05-20)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 360,
+   "id": 357,
    "name": "Sierra Hull",
    "region": "heartland",
    "district": "heartland:d5",
@@ -10217,13 +10153,13 @@
     0.6839
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Medium"
   },
   {
-   "id": 361,
+   "id": 358,
    "name": "Sir Chloe",
    "region": "amplified_range",
    "district": "amplified_range:d13",
@@ -10245,7 +10181,7 @@
    "tier": null
   },
   {
-   "id": 362,
+   "id": 359,
    "name": "Skribe",
    "region": "delta_coast",
    "district": "delta_coast:pinned",
@@ -10267,7 +10203,7 @@
    "tier": null
   },
   {
-   "id": 363,
+   "id": 360,
    "name": "Slash",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -10283,13 +10219,13 @@
     0.6504
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 364,
+   "id": 361,
    "name": "Sona Jobarteh",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -10305,13 +10241,13 @@
     0.3699
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 365,
+   "id": 362,
    "name": "Sonny Landreth",
    "region": "slide_foothills",
    "district": "slide_foothills:outskirts",
@@ -10327,13 +10263,13 @@
     0.7525
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 366,
+   "id": 363,
    "name": "Soul Coughing",
    "region": "amplified_range",
    "district": "amplified_range:override",
@@ -10349,16 +10285,16 @@
     0.7556
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 367,
+   "id": 364,
    "name": "Soul Miners Union",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d5",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -10377,7 +10313,7 @@
    "tier": null
   },
   {
-   "id": 369,
+   "id": 366,
    "name": "Southern Avenue",
    "region": "delta_coast",
    "district": "delta_coast:d6",
@@ -10395,13 +10331,13 @@
    "flags": {
     "harbormistress": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 370,
+   "id": 367,
    "name": "Sparkbird",
    "region": "quiet_woods",
    "district": "quiet_woods:d8",
@@ -10417,13 +10353,13 @@
     0.1888
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 371,
+   "id": 368,
    "name": "Spartan Jet-Plex",
    "region": "quiet_woods",
    "district": "quiet_woods:d8",
@@ -10445,7 +10381,7 @@
    "tier": null
   },
   {
-   "id": 372,
+   "id": 369,
    "name": "Spring Heeled Jack",
    "region": "river_port",
    "district": "river_port:d6",
@@ -10467,7 +10403,7 @@
    "tier": null
   },
   {
-   "id": 374,
+   "id": 371,
    "name": "St. Paul & The Broken Bones",
    "label": "Broken Bones",
    "region": "river_port",
@@ -10492,7 +10428,7 @@
    "tier": "Medium"
   },
   {
-   "id": 376,
+   "id": 373,
    "name": "Stephen Wilson Jr",
    "region": "heartland",
    "district": "heartland:override",
@@ -10514,7 +10450,7 @@
    "tier": null
   },
   {
-   "id": 377,
+   "id": 374,
    "name": "Steve Earle",
    "region": "heartland",
    "district": "heartland:d6",
@@ -10530,13 +10466,13 @@
     0.5127
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 378,
+   "id": 375,
    "name": "Steve Miller Band",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -10554,19 +10490,19 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 379,
+   "id": 376,
    "name": "Steve Vai",
    "region": "amplified_range",
    "district": "amplified_range:d2",
    "size": "town",
    "auto_size": "town",
-   "score": 9.0,
+   "score": 6.0,
    "xy": [
     823.9,
     189.2
@@ -10577,12 +10513,12 @@
    ],
    "flags": {},
    "src": "",
-   "times_seen": 2,
+   "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 380,
+   "id": 377,
    "name": "Stevie Nicks",
    "region": "quiet_woods",
    "district": "quiet_woods:override",
@@ -10598,16 +10534,16 @@
     0.4951
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 445,
+   "id": 442,
    "name": "Sting",
    "region": "amplified_range",
-   "district": "amplified_range:d7",
+   "district": "amplified_range:d6",
    "size": "city",
    "auto_size": "city",
    "score": 12.0,
@@ -10629,7 +10565,7 @@
    "legacy_shows": 4
   },
   {
-   "id": 381,
+   "id": 378,
    "name": "Sue Foley",
    "region": "amplified_range",
    "district": "amplified_range:d1",
@@ -10647,16 +10583,16 @@
    "flags": {
     "harbormistress": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 4,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 383,
+   "id": 380,
    "name": "Sugar Ray",
    "region": "amplified_range",
-   "district": "amplified_range:d8",
+   "district": "amplified_range:d7",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -10675,7 +10611,7 @@
    "tier": null
   },
   {
-   "id": 384,
+   "id": 381,
    "name": "Sugaray Rayford",
    "region": "river_port",
    "district": "river_port:override",
@@ -10699,7 +10635,7 @@
    "tier": "Strong"
   },
   {
-   "id": 385,
+   "id": 382,
    "name": "Sunny War",
    "region": "delta_coast",
    "district": "delta_coast:override",
@@ -10723,7 +10659,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 387,
+   "id": 384,
    "name": "Sushi Soucy",
    "region": "quiet_woods",
    "district": "quiet_woods:d8",
@@ -10745,13 +10681,13 @@
    "tier": null
   },
   {
-   "id": 388,
+   "id": 385,
    "name": "Suzanne Vega",
    "region": "quiet_woods",
    "district": "quiet_woods:d1",
    "size": "city",
    "auto_size": "city",
-   "score": 18.4,
+   "score": 14.4,
    "xy": [
     357.6,
     340.1
@@ -10761,13 +10697,13 @@
     0.5987
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
-   "vip": 2,
+   "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 389,
+   "id": 386,
    "name": "Sweet Leda",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -10789,13 +10725,13 @@
    "tier": null
   },
   {
-   "id": 390,
+   "id": 387,
    "name": "Tab Benoit",
    "region": "river_port",
    "district": "river_port:override",
    "size": "city",
    "auto_size": "city",
-   "score": 21.0,
+   "score": 18.0,
    "xy": [
     665.7,
     559.6
@@ -10805,13 +10741,13 @@
     0.5936
    ],
    "flags": {},
-   "src": "history pass: seen as support",
-   "times_seen": 6,
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
+   "times_seen": 5,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 392,
+   "id": 389,
    "name": "Taj Farrant",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -10827,19 +10763,19 @@
     -0.0176
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 393,
+   "id": 390,
    "name": "Taj Mahal",
    "region": "delta_coast",
    "district": "delta_coast:d2",
    "size": "town",
    "auto_size": "town",
-   "score": 11.2,
+   "score": 8.2,
    "xy": [
     156.8,
     578.2
@@ -10851,13 +10787,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
-   "times_seen": 2,
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
+   "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 394,
+   "id": 391,
    "name": "TajMo: The Taj Mahal & Keb' Mo' Band",
    "label": "TajMo",
    "region": "delta_coast",
@@ -10874,13 +10810,13 @@
     0.4788
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 395,
+   "id": 392,
    "name": "Tal Wilkenfeld",
    "region": "river_port",
    "district": "river_port:outskirts",
@@ -10902,7 +10838,7 @@
    "tier": "Lower"
   },
   {
-   "id": 396,
+   "id": 393,
    "name": "Talia Segal",
    "region": "outer_isles",
    "district": "outer_isles:outskirts",
@@ -10920,13 +10856,13 @@
    "flags": {
     "ruin": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 397,
+   "id": 394,
    "name": "Tall Heights",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -10948,7 +10884,7 @@
    "tier": null
   },
   {
-   "id": 398,
+   "id": 395,
    "name": "Taylor Ashton",
    "region": "quiet_woods",
    "district": "quiet_woods:d3",
@@ -10970,7 +10906,7 @@
    "tier": "Medium"
   },
   {
-   "id": 399,
+   "id": 396,
    "name": "Tedeschi Trucks Band",
    "label": "Tedeschi Trucks",
    "region": "slide_foothills",
@@ -10987,7 +10923,7 @@
     0.7814
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong",
@@ -11034,7 +10970,7 @@
     0.5826
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Willie Nelson (2022-09-17)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
@@ -11127,13 +11063,13 @@
     0.8769
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 112,
+   "id": 111,
    "name": "The Devil Makes Three",
    "label": "Devil Makes Three",
    "region": "heartland",
@@ -11150,13 +11086,13 @@
     0.4042
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 116,
+   "id": 115,
    "name": "The Dip",
    "region": "river_port",
    "district": "river_port:d2",
@@ -11172,13 +11108,13 @@
     0.7487
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Lake Street Dive (2026-08-04)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 117,
+   "id": 116,
    "name": "The Dirty Dozen Brass Band",
    "label": "Dirty Dozen",
    "region": "river_port",
@@ -11201,7 +11137,7 @@
    "tier": "Medium"
   },
   {
-   "id": 121,
+   "id": 120,
    "name": "The Dream Quartet",
    "region": "outer_isles",
    "district": "outer_isles:outskirts",
@@ -11225,7 +11161,7 @@
    "tier": null
   },
   {
-   "id": 141,
+   "id": 140,
    "name": "The Fabulous Thunderbirds",
    "label": "Thunderbirds",
    "region": "amplified_range",
@@ -11250,7 +11186,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 142,
+   "id": 141,
    "name": "The Family Crest",
    "label": "Family Crest",
    "region": "quiet_woods",
@@ -11267,13 +11203,13 @@
     0.1741
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 171,
+   "id": 170,
    "name": "The Heavy Heavy",
    "label": "Heavy Heavy",
    "region": "amplified_range",
@@ -11290,13 +11226,13 @@
     0.6296
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 173,
+   "id": 172,
    "name": "The Hip Snacks",
    "label": "Hip Snacks",
    "region": "heartland",
@@ -11319,7 +11255,7 @@
    "tier": null
   },
   {
-   "id": 178,
+   "id": 177,
    "name": "The House You Grew Up In (THYGUI)",
    "label": "THYGUI",
    "region": "outer_isles",
@@ -11342,7 +11278,7 @@
    "tier": null
   },
   {
-   "id": 181,
+   "id": 180,
    "name": "The Iguanas",
    "label": "Iguanas",
    "region": "slide_foothills",
@@ -11365,7 +11301,7 @@
    "tier": "Medium"
   },
   {
-   "id": 192,
+   "id": 191,
    "name": "The James Hunter Six",
    "label": "James Hunter",
    "region": "river_port",
@@ -11388,7 +11324,7 @@
    "tier": "Medium"
   },
   {
-   "id": 199,
+   "id": 198,
    "name": "The Jesse Williams Band",
    "label": "Jesse Williams",
    "region": "delta_coast",
@@ -11405,20 +11341,20 @@
     -0.2279
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for ZZ Ward (2026-03-21)",
    "times_seen": 1,
    "vip": 0,
    "tier": "-"
   },
   {
-   "id": 257,
+   "id": 255,
    "name": "The Lone Bellow",
    "label": "Lone Bellow",
    "region": "quiet_woods",
    "district": "quiet_woods:d3",
-   "size": "capital",
-   "auto_size": "capital",
-   "score": 26.7,
+   "size": "city",
+   "auto_size": "city",
+   "score": 20.7,
    "xy": [
     568.5,
     379.0
@@ -11428,13 +11364,13 @@
     0.7723
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 5,
-   "vip": 3,
+   "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 300,
+   "id": 297,
    "name": "The North Country",
    "label": "North Country",
    "region": "quiet_woods",
@@ -11457,7 +11393,7 @@
    "tier": null
   },
   {
-   "id": 311,
+   "id": 308,
    "name": "The Pietasters",
    "label": "Pietasters",
    "region": "river_port",
@@ -11474,13 +11410,13 @@
     0.9519
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 312,
+   "id": 309,
    "name": "The Pinkerton Raid",
    "label": "Pinkerton Raid",
    "region": "quiet_woods",
@@ -11503,11 +11439,11 @@
    "tier": null
   },
   {
-   "id": 324,
+   "id": 321,
    "name": "The Record Company",
    "label": "Record Company",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 1.0,
@@ -11528,7 +11464,7 @@
    "tier": "Medium"
   },
   {
-   "id": 335,
+   "id": 332,
    "name": "The Roots",
    "label": "Roots",
    "region": "outer_isles",
@@ -11552,7 +11488,7 @@
    "legacy_shows": 1
   },
   {
-   "id": 350,
+   "id": 347,
    "name": "The Secret Sisters",
    "label": "Secret Sisters",
    "region": "heartland",
@@ -11569,13 +11505,13 @@
     0.5466
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 359,
+   "id": 356,
    "name": "The Side Cars Band",
    "label": "Side Cars",
    "region": "outer_isles",
@@ -11598,7 +11534,7 @@
    "tier": null
   },
   {
-   "id": 368,
+   "id": 365,
    "name": "The Soul Rebels",
    "label": "Soul Rebels",
    "region": "river_port",
@@ -11621,7 +11557,7 @@
    "tier": "Medium"
   },
   {
-   "id": 375,
+   "id": 372,
    "name": "The Steepwater Band",
    "label": "Steepwater",
    "region": "slide_foothills",
@@ -11638,13 +11574,13 @@
     0.4606
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Robert Jon & The Wreck (2026-07-16)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 400,
+   "id": 397,
    "name": "The Teskey Brothers",
    "label": "Teskey Brothers",
    "region": "delta_coast",
@@ -11669,7 +11605,7 @@
    "tier": "Medium"
   },
   {
-   "id": 419,
+   "id": 416,
    "name": "The Wailin' Jennys",
    "region": "quiet_woods",
    "district": "quiet_woods:d5",
@@ -11693,7 +11629,7 @@
    "tier": "Strong"
   },
   {
-   "id": 421,
+   "id": 418,
    "name": "The War and Treaty",
    "label": "War and Treaty",
    "region": "heartland",
@@ -11710,13 +11646,13 @@
     0.9182
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Trombone Shorty & Orleans Avenue (2026-07-18)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 426,
+   "id": 423,
    "name": "The Wildmans",
    "label": "Wildmans",
    "region": "heartland",
@@ -11733,13 +11669,13 @@
     0.2915
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for The Wood Brothers (2025-12-04)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Medium"
   },
   {
-   "id": 428,
+   "id": 425,
    "name": "The Wood Brothers",
    "label": "Wood Brothers",
    "region": "heartland",
@@ -11756,13 +11692,13 @@
     0.2597
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 401,
+   "id": 398,
    "name": "They Might Be Giants",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -11778,13 +11714,13 @@
     0.8524
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 402,
+   "id": 399,
    "name": "Tiera Kennedy",
    "region": "heartland",
    "district": "heartland:d1",
@@ -11806,7 +11742,7 @@
    "tier": null
   },
   {
-   "id": 403,
+   "id": 400,
    "name": "Tinsley Ellis",
    "region": "amplified_range",
    "district": "amplified_range:d4",
@@ -11830,7 +11766,7 @@
    "tier": "Medium-Strong"
   },
   {
-   "id": 405,
+   "id": 402,
    "name": "Tommy Castro & the Painkillers",
    "label": "Tommy Castro",
    "region": "amplified_range",
@@ -11849,13 +11785,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 406,
+   "id": 403,
    "name": "Tommy Emmanuel",
    "region": "amplified_range",
    "district": "amplified_range:outskirts",
@@ -11871,13 +11807,13 @@
     0.4656
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 407,
+   "id": 404,
    "name": "Tommy Prine",
    "region": "heartland",
    "district": "heartland:outskirts",
@@ -11899,7 +11835,7 @@
    "tier": null
   },
   {
-   "id": 409,
+   "id": 406,
    "name": "Tori Amos",
    "region": "quiet_woods",
    "district": "quiet_woods:d1",
@@ -11915,13 +11851,13 @@
     0.4397
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 410,
+   "id": 407,
    "name": "Tracy Chapman",
    "region": "quiet_woods",
    "district": "quiet_woods:d5",
@@ -11945,7 +11881,7 @@
    "tier": "Medium"
   },
   {
-   "id": 411,
+   "id": 408,
    "name": "Trappers Pass",
    "region": "heartland",
    "district": "heartland:override",
@@ -11961,20 +11897,20 @@
     0.4263
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Shawn James (2026-10-11)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 412,
+   "id": 409,
    "name": "Trombone Shorty & Orleans Avenue",
    "label": "Trombone Shorty",
    "region": "river_port",
    "district": "river_port:d1",
    "size": "capital",
    "auto_size": "capital",
-   "score": 21.0,
+   "score": 18.0,
    "xy": [
     603.7,
     569.8
@@ -11984,13 +11920,13 @@
     0.659
    ],
    "flags": {},
-   "src": "history pass: seen as support",
-   "times_seen": 6,
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
+   "times_seen": 5,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 413,
+   "id": 410,
    "name": "Valerie June",
    "region": "heartland",
    "district": "heartland:d3",
@@ -12008,13 +11944,13 @@
    "flags": {
     "harbormistress": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 2,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 414,
+   "id": 411,
    "name": "Valley",
    "region": "outer_isles",
    "district": "outer_isles:d1",
@@ -12036,7 +11972,7 @@
    "tier": null
   },
   {
-   "id": 415,
+   "id": 412,
    "name": "Vanessa Collier",
    "region": "river_port",
    "district": "river_port:override",
@@ -12054,13 +11990,13 @@
    "flags": {
     "harbormistress": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 7,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 418,
+   "id": 415,
    "name": "ViRG",
    "region": "outer_isles",
    "district": "outer_isles:outskirts",
@@ -12082,7 +12018,7 @@
    "tier": null
   },
   {
-   "id": 416,
+   "id": 413,
    "name": "Victor Wooten",
    "region": "river_port",
    "district": "river_port:d3",
@@ -12098,13 +12034,13 @@
     0.3987
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 417,
+   "id": 414,
    "name": "Violent Femmes",
    "region": "amplified_range",
    "district": "amplified_range:d10",
@@ -12120,13 +12056,13 @@
     0.6132
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 420,
+   "id": 417,
    "name": "Walter Trout",
    "region": "amplified_range",
    "district": "amplified_range:d4",
@@ -12144,13 +12080,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 423,
+   "id": 420,
    "name": "Waxahatchee",
    "region": "quiet_woods",
    "district": "quiet_woods:d7",
@@ -12174,7 +12110,7 @@
    "tier": "Medium"
   },
   {
-   "id": 424,
+   "id": 421,
    "name": "Weyes Blood",
    "region": "quiet_woods",
    "district": "quiet_woods:outskirts",
@@ -12196,7 +12132,7 @@
    "tier": null
   },
   {
-   "id": 425,
+   "id": 422,
    "name": "Whitney Mongé",
    "region": "quiet_woods",
    "district": "quiet_woods:override",
@@ -12212,13 +12148,13 @@
     0.3536
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Medium"
   },
   {
-   "id": 427,
+   "id": 424,
    "name": "Willie Nelson",
    "region": "heartland",
    "district": "heartland:d7",
@@ -12236,13 +12172,13 @@
    "flags": {
     "legacy": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 429,
+   "id": 426,
    "name": "Wu-Tang Clan",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -12264,7 +12200,7 @@
    "tier": null
   },
   {
-   "id": 431,
+   "id": 428,
    "name": "Yasmin Williams",
    "region": "quiet_woods",
    "district": "quiet_woods:d4",
@@ -12280,13 +12216,13 @@
     0.8446
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 432,
+   "id": 429,
    "name": "Yola (DJ)",
    "region": "heartland",
    "district": "heartland:d1",
@@ -12308,7 +12244,7 @@
    "tier": null
   },
   {
-   "id": 433,
+   "id": 430,
    "name": "Young Dubliners",
    "region": "outer_isles",
    "district": "outer_isles:d4",
@@ -12324,13 +12260,13 @@
     0.7562
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 434,
+   "id": 431,
    "name": "Yutzi",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -12352,7 +12288,7 @@
    "tier": null
   },
   {
-   "id": 435,
+   "id": 432,
    "name": "Z-Trip",
    "region": "outer_isles",
    "district": "outer_isles:override",
@@ -12374,7 +12310,7 @@
    "tier": null
   },
   {
-   "id": 441,
+   "id": 438,
    "name": "ZZ Top",
    "region": "amplified_range",
    "district": "amplified_range:d3",
@@ -12390,19 +12326,19 @@
     0.4292
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as headliner (history TSVs; no artists.tsv row)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 442,
+   "id": 439,
    "name": "ZZ Ward",
    "region": "river_port",
    "district": "river_port:d7",
    "size": "city",
    "auto_size": "city",
-   "score": 21.5,
+   "score": 17.5,
    "xy": [
     620.2,
     557.8
@@ -12414,13 +12350,13 @@
    "flags": {
     "harbormistress": true
    },
-   "src": "history pass: seen as support",
+   "src": "seen as support for Slash (2024-08-07)",
    "times_seen": 4,
-   "vip": 2,
+   "vip": 0,
    "tier": "Strong"
   },
   {
-   "id": 436,
+   "id": 433,
    "name": "Zach Bryan",
    "region": "heartland",
    "district": "heartland:d7",
@@ -12442,7 +12378,7 @@
    "tier": null
   },
   {
-   "id": 437,
+   "id": 434,
    "name": "Zach Person",
    "region": "slide_foothills",
    "district": "slide_foothills:override",
@@ -12458,13 +12394,13 @@
     0.5856
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Ariel Posen (2026-08-28)",
    "times_seen": 1,
    "vip": 0,
    "tier": null
   },
   {
-   "id": 438,
+   "id": 435,
    "name": "Zakk Wylde",
    "region": "amplified_range",
    "district": "amplified_range:d2",
@@ -12486,7 +12422,7 @@
    "tier": null
   },
   {
-   "id": 439,
+   "id": 436,
    "name": "Zedicus & Abyssinia Roots",
    "label": "Zedicus",
    "region": "outer_isles",
@@ -12509,7 +12445,7 @@
    "tier": null
   },
   {
-   "id": 440,
+   "id": 437,
    "name": "Ziggy Marley",
    "region": "river_port",
    "district": "river_port:d1",
@@ -12525,7 +12461,7 @@
     0.9308
    ],
    "flags": {},
-   "src": "history pass: seen as support",
+   "src": "seen as support for Gov't Mule (2026-09-27), Trombone Shorty & Orleans Avenue (2023-06-18)",
    "times_seen": 2,
    "vip": 0,
    "tier": null
@@ -12555,7 +12491,7 @@
    "tier": "Strong"
   },
   {
-   "id": 240,
+   "id": 238,
    "name": "kitchen",
    "region": "outer_isles",
    "district": "outer_isles:outskirts",
@@ -14014,12 +13950,6 @@
   },
   {
    "a": "Eric Johnson",
-   "b": "Joe Satriani",
-   "cls": "trail",
-   "crossRegion": true
-  },
-  {
-   "a": "Eric Johnson",
    "b": "Kenny Wayne Shepherd",
    "cls": "river",
    "crossRegion": true
@@ -14163,12 +14093,6 @@
    "crossRegion": false
   },
   {
-   "a": "Gary Hoey",
-   "b": "Joe Satriani",
-   "cls": "trail",
-   "crossRegion": false
-  },
-  {
    "a": "George Clinton & Parliament-Funkadelic",
    "b": "MonoNeon",
    "cls": "river",
@@ -14297,7 +14221,7 @@
   {
    "a": "Gov't Mule",
    "b": "Ziggy Marley",
-   "cls": "road",
+   "cls": "river",
    "crossRegion": true
   },
   {
@@ -14601,12 +14525,6 @@
    "crossRegion": false
   },
   {
-   "a": "Joe Satriani",
-   "b": "Steve Vai",
-   "cls": "trail",
-   "crossRegion": false
-  },
-  {
    "a": "Joe Walsh",
    "b": "Steve Miller Band",
    "cls": "trail",
@@ -14735,7 +14653,7 @@
   {
    "a": "Keb' Mo'",
    "b": "TajMo: The Taj Mahal & Keb' Mo' Band",
-   "cls": "road",
+   "cls": "trail",
    "crossRegion": false
   },
   {
@@ -15533,7 +15451,7 @@
   {
    "a": "Taj Mahal",
    "b": "TajMo: The Taj Mahal & Keb' Mo' Band",
-   "cls": "road",
+   "cls": "trail",
    "crossRegion": false
   },
   {
