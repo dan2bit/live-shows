@@ -371,7 +371,14 @@ function amRender(rec,displayName,key){
   h+=rec.image_url
     ?'<div class="am-avatar am-avatar-photo">'+amPhoto+'</div>'
     :'<div class="am-avatar">'+amHatImg('am-hat-fallback')+'</div>';
-  h+='<div class="am-id"><div class="am-name">'+amEsc(rec.name||displayName||'')+'</div>';
+  // One Spotify mark per card, on the first Spotify item shown. With a portrait it sits here, at
+  // the end of the name row, and links to the artist just as the portrait does. With no portrait
+  // it moves to the release row. Anything further down relies on its own title and link text.
+  var amHasRelease=!!(spotify&&rec.latest_release&&rec.latest_release.name);
+  var amNameMark=!rec.image_url?''
+    :(amPhotoUrl?'<span class="am-spot-mark">'+amSpot(amPhotoUrl,'Open Spotify')+'</span>'
+      :'<span class="am-spot am-spot-mark" role="img" aria-label="Artist image from Spotify" title="Artist image from Spotify"></span>');
+  h+='<div class="am-id"><div class="am-name-row"><div class="am-name">'+amEsc(rec.name||displayName||'')+'</div>'+amNameMark+'</div>';
   h+=amStatusLine(rec.name||displayName||'');
   h+=amSettlement();
   h+=amFrom();
@@ -380,10 +387,10 @@ function amRender(rec,displayName,key){
   h+='</div></div>';
   // Artist group band (label + rule + listener meter)
   h+='<div class="am-band"><span class="am-band-lbl">Artist</span><span class="am-rule"></span>'+amListenerMeter(rec.listener)+'</div>';
-  if(spotify)h+=amRelease(rec.latest_release);
+  if(spotify)h+=amRelease(rec.latest_release,!rec.image_url);
   if(spotify)h+=amSimilar(rec.similar);
   h+=amRelated(key);
-  h+=amLinks(rec.links,spotify);
+  h+=amLinks(rec.links,spotify,!(rec.image_url||amHasRelease));
   h+=amYou(rec,key);
   return h+'</div>';
 }
@@ -487,16 +494,19 @@ function amTierMeter(t){
     +'<span class="am-bars">'+bars+'</span>'
     +'<span class="am-meter-lbl">'+amEsc(t.label||'')+'</span></span>';
 }
-function amRelease(lr){
+// Spotify's icon as a link of its own: never boxed, never inside another control.
+function amSpot(url,label){return'<a class="am-spot-link" href="'+amEsc(url)+'" target="_blank" rel="noopener" title="'+label+'" aria-label="'+label+'"><span class="am-spot" aria-hidden="true"></span></a>';}
+function amRelease(lr,withMark){
   if(!lr||!lr.name)return'';
   var art=lr.image_url
     ?'<img class="am-rel-art" src="'+amEsc(lr.image_url)+'" alt="Cover art for '+amEsc(lr.name)+', from Spotify" title="Cover art from Spotify" referrerpolicy="no-referrer">'
     :'<div class="am-rel-art am-rel-art-ph"><span>album<br>art</span></div>';
   var play=lr.url?'<a class="am-play" href="'+amEsc(lr.url)+'" target="_blank" title="Play on Spotify" aria-label="Play on Spotify">\u25b6</a>':'';
+  var mark=!withMark?'':(lr.url?amSpot(lr.url,'Play on Spotify'):'<span class="am-spot" role="img" aria-label="From Spotify" title="From Spotify"></span>');
   var meta=amCap(lr.type||'release')+(amYear(lr.date)?' \u00b7 '+amYear(lr.date):'');
   return'<div class="am-sec"><div class="am-sec-h">Latest release</div>'
     +'<div class="am-release">'+art
-    +'<div class="am-rel-body"><div class="am-rel-name">'+amEsc(lr.name)+'</div>'
+    +'<div class="am-rel-body"><div class="am-rel-name-row"><div class="am-rel-name">'+amEsc(lr.name)+'</div>'+mark+'</div>'
     +'<div class="am-rel-meta"><span>'+amEsc(meta)+'</span>'+play+'</div></div></div></div>';
 }
 function amSimilar(sim){
@@ -524,10 +534,12 @@ function amRelated(key){
   }).join('');
   return'<div class="am-sec"><div class="am-sec-h">Related acts</div><div class="am-simrow">'+chips+'</div></div>';
 }
-function amLinks(L,spotify){
+function amLinks(L,spotify,spotifyChip){
   L=L||{};var items=[];
   function add(url,label){if(url)items.push('<a class="am-link" href="'+amEsc(url)+'" target="_blank">'+label+'</a>');}
-  if(spotify)add(L.spotify,'Spotify');
+  // The Spotify link lives on the portrait and the release row. The chip is kept only for a
+  // card that shows neither, so the artist's Spotify page stays reachable.
+  if(spotify&&spotifyChip)add(L.spotify,'Spotify');
   add(L.bandsintown,'Bandsintown');
   add(L.seated,'Seated');
   add(L.bandcamp,'Bandcamp');
