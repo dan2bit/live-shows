@@ -424,6 +424,6 @@ ticketing-platform event URL and present it to Dan for confirmation before commi
   Interaction Likelihood` column (13) gates the Show-Goals Check (#156).
 - `data/show_goals/hat_eligibility.tsv` + `data/show_goals/hat_signatures.tsv` — hat half of the
   Show-Goals Check.
-- `data/show_goals/autograph_books_eligibility.tsv` + `data/show_goals/book_signatures.tsv` — book half of the
-  Show-Goals Check.
+- `data/show_goals/autograph_books_eligibility.tsv` + `data/show_goals/book_signatures.tsv` —
+  book half of the Show-Goals Check.
 - `AGENTIC_WORKFLOWS.md` — architectural overview of calendar integration.
