@@ -959,7 +959,7 @@ def build_entry(name: str, sources: set, aid: str, url: str, creds) -> dict:
 # ── Output ────────────────────────────────────────────────────────────────────
 
 # JSON has no comments, so the note on what this file is for travels as one
-# reserved key, written last. It is a dict so that a reader which treats every
+# reserved key, written first. It is a dict so that a reader which treats every
 # key as an artist and calls .get() on it finds nothing rather than failing.
 ABOUT_KEY = "_about"
 ABOUT = {
@@ -993,9 +993,9 @@ def load_cache() -> dict:
 
 
 def save_cache(cache: dict) -> None:
-    """Artists in sorted order, then the note as the file's last key."""
-    out = {k: cache[k] for k in sorted(cache) if k != ABOUT_KEY}
-    out[ABOUT_KEY] = ABOUT
+    """The note as the file's first key, then the artists in sorted order."""
+    out = {ABOUT_KEY: ABOUT}
+    out.update((k, cache[k]) for k in sorted(cache) if k != ABOUT_KEY)
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2, sort_keys=False)
         f.write("\n")
