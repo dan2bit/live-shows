@@ -82,12 +82,13 @@
 /* Spotify's icon, unaltered, at its 21px minimum: white on the dark default theme, black on the
    light poster and map themes (their monochrome rule for anything that is not black or white).
    It is the attribution for the Spotify portrait, cover art and release name, and is never
-   drawn over the artwork. The play link is the bare icon with clear space around it. */
+   drawn over the artwork. It is always a link of its own with clear space around it: beside
+   the play button on the release row, and ahead of the chips on the links row. */
 .am-spot{display:inline-block;flex:0 0 21px;width:21px;height:21px;background:url(static/spotify-icon-white.svg) center/contain no-repeat;}
 .am-card[data-am-theme="poster"] .am-spot,.am-card[data-am-theme="map"] .am-spot{background-image:url(static/spotify-icon-black.svg);}
-.am-play{display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:4px;text-decoration:none;cursor:pointer;transition:background .12s;}
-.am-play:hover{background:var(--am-play-hover);}
-.am-link-spot{display:inline-flex;align-items:center;gap:10px;}
+.am-spot-link{display:inline-flex;align-items:center;padding:0 4px;text-decoration:none;cursor:pointer;}
+.am-play{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--amber-bg);border:1px solid var(--amber-dim);border-radius:4px;color:var(--amber);font-size:9px;text-decoration:none;cursor:pointer;transition:background .12s,border-color .12s;}
+.am-play:hover{background:var(--am-play-hover);border-color:var(--amber);}
 .am-simrow{display:flex;flex-wrap:wrap;gap:7px;}
 .am-sim{font-family:var(--mono);font-size:11px;text-decoration:none;border-radius:3px;padding:4px 9px;cursor:pointer;color:var(--text-muted);background:var(--am-sim-bg);border:1px solid var(--border);}
 .am-sim-in{display:inline-flex;align-items:center;gap:5px;color:var(--text);background:var(--surface-bright);border-color:var(--border-bright);}
@@ -99,7 +100,7 @@
 .am-rel-dot{width:5px;height:5px;border-radius:50%;background:#5b8bb0;flex:0 0 auto;}
 .am-rel-verb{font-family:var(--mono);font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim);}
 .am-rel-seen{font-family:var(--mono);font-size:9px;color:var(--text-muted);margin-left:6px;padding-left:6px;border-left:1px solid var(--border);}
-.am-links{display:flex;flex-wrap:wrap;gap:7px;}
+.am-links{display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
 .am-link{font-family:var(--mono);font-size:10px;color:var(--text-muted);background:var(--surface-bright);border:1px solid var(--border);border-radius:3px;padding:5px 9px;text-decoration:none;cursor:pointer;}
 .am-link:hover{color:var(--text);border-color:var(--border-bright);}
 .am-next-inline{font-size:13px;color:var(--text);margin-top:4px;}

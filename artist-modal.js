@@ -487,12 +487,14 @@ function amTierMeter(t){
     +'<span class="am-bars">'+bars+'</span>'
     +'<span class="am-meter-lbl">'+amEsc(t.label||'')+'</span></span>';
 }
+// Spotify's icon as a link of its own: never boxed, never inside another control.
+function amSpot(url,label){return'<a class="am-spot-link" href="'+amEsc(url)+'" target="_blank" rel="noopener" title="'+label+'" aria-label="'+label+'"><span class="am-spot" aria-hidden="true"></span></a>';}
 function amRelease(lr){
   if(!lr||!lr.name)return'';
   var art=lr.image_url
     ?'<img class="am-rel-art" src="'+amEsc(lr.image_url)+'" alt="Cover art for '+amEsc(lr.name)+', from Spotify" title="Cover art from Spotify" referrerpolicy="no-referrer">'
     :'<div class="am-rel-art am-rel-art-ph"><span>album<br>art</span></div>';
-  var play=lr.url?'<a class="am-play" href="'+amEsc(lr.url)+'" target="_blank" title="Play on Spotify" aria-label="Play on Spotify"><span class="am-spot" aria-hidden="true"></span></a>':'';
+  var play=lr.url?'<a class="am-play" href="'+amEsc(lr.url)+'" target="_blank" title="Play on Spotify" aria-label="Play on Spotify">\u25b6</a>'+amSpot(lr.url,'Play on Spotify'):'';
   var meta=amCap(lr.type||'release')+(amYear(lr.date)?' \u00b7 '+amYear(lr.date):'');
   return'<div class="am-sec"><div class="am-sec-h">Latest release</div>'
     +'<div class="am-release">'+art
@@ -526,9 +528,10 @@ function amRelated(key){
 }
 function amLinks(L,spotify){
   L=L||{};var items=[];
-  function add(url,label,cls){if(url)items.push('<a class="am-link'+(cls?' '+cls:'')+'" href="'+amEsc(url)+'" target="_blank">'+label+'</a>');}
-  // Spotify's icon marks the link that stands for the portrait and release shown above.
-  if(spotify)add(L.spotify,'<span class="am-spot" aria-hidden="true"></span>Open Spotify','am-link-spot');
+  function add(url,label){if(url)items.push('<a class="am-link" href="'+amEsc(url)+'" target="_blank">'+label+'</a>');}
+  // Spotify's icon leads the row, standing for the portrait and release shown above.
+  if(spotify&&L.spotify)items.push(amSpot(L.spotify,'Open Spotify'));
+  if(spotify)add(L.spotify,'Spotify');
   add(L.bandsintown,'Bandsintown');
   add(L.seated,'Seated');
   add(L.bandcamp,'Bandcamp');
