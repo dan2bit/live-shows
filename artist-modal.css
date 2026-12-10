@@ -82,16 +82,17 @@
 /* Spotify's icon, unaltered, at its 21px minimum: white on the dark default theme, black on the
    light poster and map themes (their monochrome rule for anything that is not black or white).
    It is the attribution for the Spotify portrait, cover art and release name, and is never
-   drawn over the artwork. One per card, with clear space around it: at the end of the release
-   title's row when a release is shown (a link, the same as the play button), otherwise at the
-   end of the artist name's row (not a link; the portrait is). The name-row mark keeps clear of
-   the close button in the card's corner. */
+   drawn over the artwork. One per card, on the first Spotify item shown, with clear space
+   around it: at the end of the artist name's row when there is a portrait (a link to the
+   artist, as the portrait is), otherwise at the end of the release title's row (a link to the
+   release, as the play button is). The name-row mark keeps clear of the close button in the
+   card's corner. */
 .am-spot{display:inline-block;flex:0 0 21px;width:21px;height:21px;background:url(static/spotify-icon-white.svg) center/contain no-repeat;}
 .am-card[data-am-theme="poster"] .am-spot,.am-card[data-am-theme="map"] .am-spot{background-image:url(static/spotify-icon-black.svg);}
 .am-spot-link{display:inline-flex;align-items:center;flex:0 0 auto;text-decoration:none;cursor:pointer;}
 .am-name-row,.am-rel-name-row{display:flex;align-items:flex-start;gap:12px;}
 .am-name-row .am-name,.am-rel-name-row .am-rel-name{flex:1;min-width:0;}
-.am-spot-mark{margin-right:38px;}
+.am-spot-mark{display:inline-flex;flex:0 0 auto;margin-right:38px;}
 .am-play{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--amber-bg);border:1px solid var(--amber-dim);border-radius:4px;color:var(--amber);font-size:9px;text-decoration:none;cursor:pointer;transition:background .12s,border-color .12s;}
 .am-play:hover{background:var(--am-play-hover);border-color:var(--amber);}
 .am-simrow{display:flex;flex-wrap:wrap;gap:7px;}
