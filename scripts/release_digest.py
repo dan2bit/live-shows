@@ -240,6 +240,8 @@ def diff(before, after, include_first=False):
     }
 
     for name, new in sorted(after.items(), key=lambda kv: kv[0].lower()):
+        if name == "_about":   # the cache file's note about itself, not an artist
+            continue
         old = before.get(name, {})
         if not new.get("spotify_id"):
             counts["no_spotify_id"] += 1

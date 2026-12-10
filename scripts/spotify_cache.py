@@ -958,16 +958,46 @@ def build_entry(name: str, sources: set, aid: str, url: str, creds) -> dict:
 
 # ── Output ────────────────────────────────────────────────────────────────────
 
+# JSON has no comments, so the note on what this file is for travels as one
+# reserved key, written first. It is a dict so that a reader which treats every
+# key as an artist and calls .get() on it finds nothing rather than failing.
+ABOUT_KEY = "_about"
+ABOUT = {
+    "what": "Build-time cache for a personal, non-commercial concert-tracking site.",
+    "purpose": "Lets the site show a tracked artist's portrait and latest release, each "
+               "with a link to it on Spotify, without calling the Spotify Web API from "
+               "a visitor's browser.",
+    "scope": "One entry per artist on the site owner's own show and follow lists: the "
+             "Spotify artist id and URL, one portrait URL, and the name, date, cover URL "
+             "and link of the latest album or single. Image files are not copied; the "
+             "URLs point at Spotify's own image host. No user data, listening data, "
+             "audio or preview clips.",
+    "upkeep": "Re-checked on a small daily call budget, and an entry can be pruned "
+              "once its artist leaves those lists, so it follows Spotify rather than "
+              "archiving it.",
+    "other_sources": "The lastfm block in an entry comes from Last.fm, not Spotify.",
+    "not_for": "Not a dataset for redistribution, analysis or model training. Not "
+               "affiliated with or endorsed by Spotify.",
+}
+
+
 def load_cache() -> dict:
+    """The artist entries only: the reserved note is dropped on the way in, so
+    nothing that walks the cache ever sees it as an artist."""
     if not os.path.exists(OUTPUT_JSON):
         return {}
     with open(OUTPUT_JSON, encoding="utf-8") as f:
-        return json.load(f)
+        cache = json.load(f)
+    cache.pop(ABOUT_KEY, None)
+    return cache
 
 
 def save_cache(cache: dict) -> None:
+    """The note as the file's first key, then the artists in sorted order."""
+    out = {ABOUT_KEY: ABOUT}
+    out.update((k, cache[k]) for k in sorted(cache) if k != ABOUT_KEY)
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(cache, f, ensure_ascii=False, indent=2, sort_keys=True)
+        json.dump(out, f, ensure_ascii=False, indent=2, sort_keys=False)
         f.write("\n")
 
 
