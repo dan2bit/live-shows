@@ -28,8 +28,8 @@ The issue numbers and incident history behind these designs are logged in
 
 | Workflow | Trigger | What it does |
 |----------|---------|--------------|
-| `private-data-guard.yml` | every push & PR | **The required `guard` check on `main`.** Fails any commit that introduces private sidecar paths (`live-shows-private/`, `*_private.tsv`, `*_caps.tsv`) or a TSV with a `Private Notes` header into this public repo. Backstop for the private-data leak incident (see `docs/ISSUE_LOG.md`). |
-| `auto-promote.yml` | push to `staging` | Mirrors the guard, then fast-forwards `main` via `PROMOTE_DEPLOY_KEY`. On guard failure, force-resets `staging` back to `origin/main` so the bad commit never promotes. |
+| `private-data-guard.yml` | every push & PR | **The required `guard` check on `main`.** Fails any commit that introduces private sidecar paths (`live-shows-private/`, `*_private.tsv`, `*_caps.tsv`) or a TSV with a `Private Notes` header into this public repo. Backstop for the private-data leak incident (see `docs/ISSUE_LOG.md`). Also fails any pull request whose base branch is `main`: pull requests target `staging`. |
+| `auto-promote.yml` | push to `staging` | Mirrors the guard, then fast-forwards `main` via `PROMOTE_DEPLOY_KEY`. If `main` is ahead of `staging`, rebases `staging` onto it first; a conflict fails the run and leaves `staging` untouched. On guard failure only, force-resets `staging` back to `origin/main` so the bad commit never promotes. |
 
 ### Generated-output bots (commit to `staging` via deploy key)
 

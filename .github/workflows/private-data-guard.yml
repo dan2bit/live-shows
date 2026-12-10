@@ -12,6 +12,8 @@ name: Private data guard
 on:
   push:
   pull_request:
+    # `edited` so that retargeting a PR from main to staging re-runs the check.
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -20,6 +22,16 @@ jobs:
   guard:
     runs-on: ubuntu-latest
     steps:
+      # `main` only moves by promotion from `staging`. A PR merged against `main`
+      # puts it ahead of `staging` and forces a rebase in auto-promote.yml. This
+      # check is the required one on `main`, so failing here makes such a PR
+      # un-mergeable until it is retargeted.
+      - name: Pull requests must target staging
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        run: |
+          echo "::error::This pull request targets main. Change its base branch to staging; main is updated by auto-promote."
+          exit 1
+
       - name: Checkout
         uses: actions/checkout@v5
 

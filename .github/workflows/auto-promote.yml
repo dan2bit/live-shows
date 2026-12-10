@@ -3,9 +3,18 @@ name: Auto-promote staging to main
 # Promotion pipeline for the private-data guard. `main` requires the `guard` status check, so a
 # direct push is rejected. Data work and bot output are pushed to `staging`; this
 # job re-runs the private-data guard and, only if clean, fast-forwards `main`
-# using a deploy key that is the sole ruleset bypass actor. `main` only ever
-# advances by fast-forward from `staging`, so no staging sync is needed on
-# success.
+# using a deploy key that is the sole ruleset bypass actor. `main` normally
+# only advances by fast-forward from `staging`.
+#
+# WHEN `main` IS AHEAD. If something reached `main` another way (a PR merged
+# against `main`), a fast-forward is impossible. The promote step then rebases
+# `staging` onto `main`, pushes the rebased `staging`, and promotes that. The
+# commits that came from `main` already passed the required `guard` check to
+# get there, so the guard is not re-run on the rebased tree. That push to
+# `staging` starts this workflow once more; the concurrency group queues it,
+# and it finds the two branches level and has nothing to do. If the rebase
+# conflicts, it is aborted, `staging` is left exactly as it was, and the run
+# fails with the commits on each side listed. Nothing is discarded.
 #
 # THREE KINDS OF FAILURE, in two tiers, deliberately different:
 #
@@ -27,6 +36,10 @@ name: Auto-promote staging to main
 # That is why the shape and notes steps are `continue-on-error` with the promote
 # gated on their outcomes, rather than plain failing steps: a plain failure would
 # trip the reset.
+#
+# The reset is tied to the guard step's own outcome. Any other failure - a
+# rejected push, a network error, a conflicted rebase - says nothing about the
+# content of the commit, so it leaves `staging` alone.
 
 on:
   push:
@@ -49,6 +62,7 @@ jobs:
           fetch-depth: 0
 
       - name: Guard (mirror of the required `guard` check)
+        id: guard
         shell: bash
         run: |
           set -euo pipefail
@@ -106,12 +120,32 @@ jobs:
           git config user.name  "auto-promote[bot]"
           git config user.email "auto-promote@users.noreply.github.com"
           git remote add promote "git@github.com:${GITHUB_REPOSITORY}.git"
+
+          # `main` ahead of `staging`: rebase instead of failing. See the header.
+          git fetch promote main
+          if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            before="$(git rev-parse HEAD)"
+            echo "main has commits that staging lacks - rebasing staging onto main:"
+            git log --oneline HEAD..FETCH_HEAD | sed 's/^/  main:    /'
+            git log --oneline FETCH_HEAD..HEAD | sed 's/^/  staging: /'
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort || true
+              echo "::error::staging could not be rebased onto main (conflict). staging was NOT promoted and has NOT been changed."
+              echo "Rebase staging onto main by hand, resolve the conflict, and push."
+              exit 1
+            fi
+            # Only replace staging if nobody has pushed to it since this run checked it out.
+            git push promote --force-with-lease="staging:${before}" HEAD:staging
+          fi
+
           git push promote HEAD:main
 
       # Guard failures only. A soft-failing shape or notes check does not mark
-      # the job failed, so this step is skipped and the commit stays on `staging`.
-      - name: Reset staging on failure
-        if: failure()
+      # the job failed, and a failed promote (rejected push, conflicted rebase)
+      # is not a guard failure, so in both cases this step is skipped and the
+      # commit stays on `staging`.
+      - name: Reset staging on guard failure
+        if: failure() && steps.guard.outcome == 'failure'
         shell: bash
         run: |
           set -euo pipefail
