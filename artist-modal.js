@@ -364,8 +364,12 @@ function amRender(rec,displayName,key){
   h+='<button class="am-close" onclick="closeArtistModal()" aria-label="Close">\u2715</button>';
   // Identity header (square-avatar fallback for the banner)
   h+='<div class="am-head">';
+  // The portrait is Spotify's image: say so, and link it to the artist there when the link is known.
+  var amPhoto='<img class="am-photo" src="'+amEsc(rec.image_url||'')+'" alt="'+amEsc(rec.name||'')+' - artist image from Spotify" title="Artist image from Spotify" referrerpolicy="no-referrer">';
+  var amPhotoUrl=spotify&&rec.links&&rec.links.spotify;
+  if(amPhotoUrl)amPhoto='<a href="'+amEsc(amPhotoUrl)+'" target="_blank" rel="noopener" title="Artist image from Spotify - open the artist on Spotify" style="display:block;width:100%;height:100%;">'+amPhoto+'</a>';
   h+=rec.image_url
-    ?'<div class="am-avatar am-avatar-photo"><img class="am-photo" src="'+amEsc(rec.image_url)+'" alt="'+amEsc(rec.name||'')+'" referrerpolicy="no-referrer"></div>'
+    ?'<div class="am-avatar am-avatar-photo">'+amPhoto+'</div>'
     :'<div class="am-avatar">'+amHatImg('am-hat-fallback')+'</div>';
   h+='<div class="am-id"><div class="am-name">'+amEsc(rec.name||displayName||'')+'</div>';
   h+=amStatusLine(rec.name||displayName||'');
@@ -486,7 +490,7 @@ function amTierMeter(t){
 function amRelease(lr){
   if(!lr||!lr.name)return'';
   var art=lr.image_url
-    ?'<img class="am-rel-art" src="'+amEsc(lr.image_url)+'" alt="" referrerpolicy="no-referrer">'
+    ?'<img class="am-rel-art" src="'+amEsc(lr.image_url)+'" alt="Cover art for '+amEsc(lr.name)+', from Spotify" title="Cover art from Spotify" referrerpolicy="no-referrer">'
     :'<div class="am-rel-art am-rel-art-ph"><span>album<br>art</span></div>';
   var play=lr.url?'<a class="am-play" href="'+amEsc(lr.url)+'" target="_blank" title="Play on Spotify" aria-label="Play on Spotify">\u25b6</a>':'';
   var meta=amCap(lr.type||'release')+(amYear(lr.date)?' \u00b7 '+amYear(lr.date):'');

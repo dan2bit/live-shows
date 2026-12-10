@@ -167,7 +167,9 @@ def _month_start(spec: str) -> date:
 
 def _load_cache() -> dict:
     with open(CACHE, encoding="utf-8") as f:
-        return json.load(f)
+        cache = json.load(f)
+    cache.pop("_about", None)   # the file's note about itself, not an artist
+    return cache
 
 
 def _checked(entry: dict) -> date | None:
