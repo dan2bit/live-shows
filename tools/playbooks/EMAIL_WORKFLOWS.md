@@ -359,7 +359,7 @@ Private Notes for the **`in-page purchase YYYY-MM-DD`** marker (appended by the 
 | Venue | Doors | Show | Notes |
 |---|---|---|---|
 | The Birchmere | 5:00 PM | 7:30 PM | GA; seating begins 6:30 PM; always free parking |
-| Hamilton Live | 6:30 PM | 8:00 PM | $13 parking |
+| Hamilton Live | 6:30 PM | 8:00 PM | Paid parking |
 | Rams Head On Stage | 1 hr before show | — | — |
 | Wolf Trap Filene Center | — | — | Use ticket for times |
 
@@ -514,7 +514,9 @@ Find the matching calendar event and `live_shows_current.tsv` row.
 
 **Step 2 — Update the calendar event**
 
-Append spending and setlist info. Only for upcoming or same-day events — never past shows.
+Append setlist info only. Never put spending or any dollar amount on the event (No price data rule in
+`CALENDAR_WORKFLOWS.md`); spending goes to `spending.tsv` in Step 3. Only for upcoming or same-day
+events — never past shows.
 Per **`CALENDAR_WORKFLOWS.md` → Updating a show event**.
 
 **Step 3 — Append to `spending.tsv` MANDATORY — DO NOT SKIP**
