@@ -441,6 +441,7 @@ def build(root):
 
     with open(os.path.join(root, "data/artist_spotify.json"), encoding="utf-8") as fh:
         spotify_raw = json.load(fh)
+    spotify_raw.pop("_about", None)   # the cache file's note about itself, not an artist
     # Several cache keys can resolve to one identity (a band-named and a plain-named
     # entry); keep the one Spotify actually resolved, then the first in file order.
     spotify = {}
