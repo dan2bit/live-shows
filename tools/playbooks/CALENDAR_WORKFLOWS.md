@@ -310,7 +310,6 @@ Venue: [Name], [street address]       <- only if Location is the parking lot, no
 
 [Order # / Ref] ([Ticketer])
 Ticket access: [method]
-Payment: [card/method] / Face $X.XX / Fees $X.XX / Total $X.XX
 [Supporting act line if applicable]
 [Any special notes]
 
@@ -319,6 +318,15 @@ Doors: [time] / Show: [time]
 
 High ticket cost -- cool it on merch tonight   <- face value >= $100, NOT VIP, NOT a venue rated `No`
 ```
+
+**No price data — HARD RULE.** A show event's description never carries a price or payment
+detail: no face value, fees, order total, card or payment method, and no spend of any kind
+(parking, food, merch). In practice, no dollar amounts. Cost lives in the private repo
+(`current_private.tsv`, `spending.tsv`), never on the calendar. The `[Order # / Ref]
+([Ticketer])` and `Ticket access` lines stay. The merch caution line is still computed from
+the face value, but the event states no amount. Before every create or update, scan the
+description for a `$`; if one is there, remove it before saving, and confirm on the read-back.
+Whenever an upcoming event is opened for any reason, remove any price data already in it.
 
 **Show-goals lines** — run the full check above (Step 0 venue gate, then Eligibility →
 Signature ledger → Write the result for any venue that doesn't gate out) for every show event,
@@ -348,7 +356,8 @@ multi-ticket orders.
 
 ### Updating a show event (Routine 2 — post-show)
 
-Append spending and setlist info to the existing event. Upcoming or same-day events only —
+Append setlist info to the existing event. Never append spending or any dollar amount
+(No price data rule above); spending goes to `spending.tsv` only. Upcoming or same-day events only —
 never past shows. Run the pre-save Location check above on every update, and fix the Location
 and the Venue line if either has drifted.
 
@@ -415,6 +424,6 @@ ticketing-platform event URL and present it to Dan for confirmation before commi
   Interaction Likelihood` column (13) gates the Show-Goals Check (#156).
 - `data/show_goals/hat_eligibility.tsv` + `data/show_goals/hat_signatures.tsv` — hat half of the
   Show-Goals Check.
-- `data/show_goals/autograph_books_eligibility.tsv` + `data/show_goals/book_signatures.tsv` —
-  book half of the Show-Goals Check.
+- `data/show_goals/autograph_books_eligibility.tsv` + `data/show_goals/book_signatures.tsv` — book half of the
+  Show-Goals Check.
 - `AGENTIC_WORKFLOWS.md` — architectural overview of calendar integration.
