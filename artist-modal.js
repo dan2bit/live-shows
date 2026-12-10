@@ -371,7 +371,11 @@ function amRender(rec,displayName,key){
   h+=rec.image_url
     ?'<div class="am-avatar am-avatar-photo">'+amPhoto+'</div>'
     :'<div class="am-avatar">'+amHatImg('am-hat-fallback')+'</div>';
-  h+='<div class="am-id"><div class="am-name">'+amEsc(rec.name||displayName||'')+'</div>';
+  // One Spotify mark per card. With a release shown it sits on the release row; with only the
+  // portrait it sits here, at the end of the name row, and is not a link (the portrait is).
+  var amHasRelease=!!(spotify&&rec.latest_release&&rec.latest_release.name);
+  var amNameMark=(rec.image_url&&!amHasRelease)?'<span class="am-spot am-spot-mark" role="img" aria-label="Artist image from Spotify" title="Artist image from Spotify"></span>':'';
+  h+='<div class="am-id"><div class="am-name-row"><div class="am-name">'+amEsc(rec.name||displayName||'')+'</div>'+amNameMark+'</div>';
   h+=amStatusLine(rec.name||displayName||'');
   h+=amSettlement();
   h+=amFrom();
@@ -383,7 +387,7 @@ function amRender(rec,displayName,key){
   if(spotify)h+=amRelease(rec.latest_release);
   if(spotify)h+=amSimilar(rec.similar);
   h+=amRelated(key);
-  h+=amLinks(rec.links,spotify);
+  h+=amLinks(rec.links,spotify,!(rec.image_url||amHasRelease));
   h+=amYou(rec,key);
   return h+'</div>';
 }
@@ -494,11 +498,12 @@ function amRelease(lr){
   var art=lr.image_url
     ?'<img class="am-rel-art" src="'+amEsc(lr.image_url)+'" alt="Cover art for '+amEsc(lr.name)+', from Spotify" title="Cover art from Spotify" referrerpolicy="no-referrer">'
     :'<div class="am-rel-art am-rel-art-ph"><span>album<br>art</span></div>';
-  var play=lr.url?'<a class="am-play" href="'+amEsc(lr.url)+'" target="_blank" title="Play on Spotify" aria-label="Play on Spotify">\u25b6</a>'+amSpot(lr.url,'Play on Spotify'):'';
+  var play=lr.url?'<a class="am-play" href="'+amEsc(lr.url)+'" target="_blank" title="Play on Spotify" aria-label="Play on Spotify">\u25b6</a>':'';
+  var mark=lr.url?amSpot(lr.url,'Play on Spotify'):'<span class="am-spot" role="img" aria-label="From Spotify" title="From Spotify"></span>';
   var meta=amCap(lr.type||'release')+(amYear(lr.date)?' \u00b7 '+amYear(lr.date):'');
   return'<div class="am-sec"><div class="am-sec-h">Latest release</div>'
     +'<div class="am-release">'+art
-    +'<div class="am-rel-body"><div class="am-rel-name">'+amEsc(lr.name)+'</div>'
+    +'<div class="am-rel-body"><div class="am-rel-name-row"><div class="am-rel-name">'+amEsc(lr.name)+'</div>'+mark+'</div>'
     +'<div class="am-rel-meta"><span>'+amEsc(meta)+'</span>'+play+'</div></div></div></div>';
 }
 function amSimilar(sim){
@@ -526,12 +531,12 @@ function amRelated(key){
   }).join('');
   return'<div class="am-sec"><div class="am-sec-h">Related acts</div><div class="am-simrow">'+chips+'</div></div>';
 }
-function amLinks(L,spotify){
+function amLinks(L,spotify,spotifyChip){
   L=L||{};var items=[];
   function add(url,label){if(url)items.push('<a class="am-link" href="'+amEsc(url)+'" target="_blank">'+label+'</a>');}
-  // Spotify's icon leads the row, standing for the portrait and release shown above.
-  if(spotify&&L.spotify)items.push(amSpot(L.spotify,'Open Spotify'));
-  if(spotify)add(L.spotify,'Spotify');
+  // The Spotify link lives on the portrait and the release row. The chip is kept only for a
+  // card that shows neither, so the artist's Spotify page stays reachable.
+  if(spotify&&spotifyChip)add(L.spotify,'Spotify');
   add(L.bandsintown,'Bandsintown');
   add(L.seated,'Seated');
   add(L.bandcamp,'Bandcamp');
