@@ -36,6 +36,9 @@ There are exactly three event types on the Dan Concert Calendar:
 - **Prev/Next Show belongs in `live_shows_potential.tsv` only** — never in calendar event
   descriptions.
 - **Confirm before creating a calendar event for an unpurchased show.**
+- **No dollar amounts in any event description** (show, NO SHOWS or on-sale). Cost belongs in the
+  private repo, never on the calendar. The order or confirmation number stays. See **No price
+  data** under Event Type 1.
 - **Google Calendar MCP fails silently on the Android app.** Run calendar operations from a
   macOS desktop browser session. If an operation fails, ask Dan to switch to desktop and retry.
 
@@ -319,11 +322,12 @@ Doors: [time] / Show: [time]
 High ticket cost -- cool it on merch tonight   <- face value >= $100, NOT VIP, NOT a venue rated `No`
 ```
 
-**No price data — HARD RULE.** A show event's description never carries a price or payment
-detail: no face value, fees, order total, card or payment method, and no spend of any kind
-(parking, food, merch). In practice, no dollar amounts. Cost lives in the private repo
+**No price data — HARD RULE (every event type).** No calendar event description carries a price
+or payment detail: no face value, fees, order total, card or payment method, and no spend of any
+kind (parking, food, merch). In practice, no dollar amounts. Cost lives in the private repo
 (`current_private.tsv`, `spending.tsv`), never on the calendar. The `[Order # / Ref]
-([Ticketer])` and `Ticket access` lines stay. The merch caution line is still computed from
+([Ticketer])` line stays, because the order or confirmation number settles a dispute over a
+scanned ticket, and so does `Ticket access`. The merch caution line is still computed from
 the face value, but the event states no amount. Before every create or update, scan the
 description for a `$`; if one is there, remove it before saving, and confirm on the read-back.
 Whenever an upcoming event is opened for any reason, remove any price data already in it.
@@ -348,7 +352,7 @@ multi-ticket orders.
 | Venue | Doors | Show | Notes |
 |-------|-------|------|-------|
 | The Birchmere | 5:00 PM | 7:30 PM | GA; seating begins 6:30 PM; always free parking |
-| Hamilton Live | 6:30 PM | 8:00 PM | $13 parking |
+| Hamilton Live | 6:30 PM | 8:00 PM | Paid parking |
 | Rams Head On Stage | 1 hr before show | -- | -- |
 | Wolf Trap Filene Center | -- | -- | Use ticket for times |
 
@@ -406,6 +410,9 @@ page on the ticketing platform, not a venue homepage or a generic search.
 [Deep-link purchase URL]
 Pre-sale code: [CODE]    <- only if present
 ```
+
+No ticket prices, fees or parking costs in the description (see the **No price data** rule under
+Event Type 1).
 
 If the only link available is a redirect / email-tracking URL, resolve it to the real venue
 ticketing-platform event URL and present it to Dan for confirmation before committing the event.
