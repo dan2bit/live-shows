@@ -44,7 +44,7 @@
 
 /* identity header — square oEmbed avatar beside the name (banner fallback) */
 .am-head{display:flex;gap:14px;align-items:center;padding:18px 20px 6px;}
-.am-avatar{flex:0 0 76px;width:76px;height:76px;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:repeating-linear-gradient(45deg,var(--am-hatch-a) 0 9px,var(--am-hatch-b) 9px 18px);display:flex;align-items:center;justify-content:center;}
+.am-avatar{flex:0 0 76px;width:76px;height:76px;border-radius:4px;overflow:hidden;border:1px solid var(--border);background:repeating-linear-gradient(45deg,var(--am-hatch-a) 0 9px,var(--am-hatch-b) 9px 18px);display:flex;align-items:center;justify-content:center;}
 .am-avatar-photo{background:none;border-color:var(--border-bright);}
 .am-hat-fallback{width:42px;height:42px;object-fit:contain;opacity:.4;filter:grayscale(1);}
 .am-photo{width:100%;height:100%;object-fit:cover;}
@@ -79,8 +79,15 @@
 .am-rel-name{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--text);}
 .am-rel-meta{display:flex;align-items:center;gap:9px;margin-top:3px;}
 .am-rel-meta span{font-family:var(--mono);font-size:11px;color:var(--text-dim);}
-.am-play{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--amber-bg);border:1px solid var(--amber-dim);border-radius:4px;color:var(--amber);font-size:9px;text-decoration:none;cursor:pointer;transition:background .12s,border-color .12s;}
-.am-play:hover{background:var(--am-play-hover);border-color:var(--amber);}
+/* Spotify's icon, unaltered, at its 21px minimum: white on the dark default theme, black on the
+   light poster and map themes (their monochrome rule for anything that is not black or white).
+   It is the attribution for the Spotify portrait, cover art and release name, and is never
+   drawn over the artwork. The play link is the bare icon with clear space around it. */
+.am-spot{display:inline-block;flex:0 0 21px;width:21px;height:21px;background:url(static/spotify-icon-white.svg) center/contain no-repeat;}
+.am-card[data-am-theme="poster"] .am-spot,.am-card[data-am-theme="map"] .am-spot{background-image:url(static/spotify-icon-black.svg);}
+.am-play{display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:4px;text-decoration:none;cursor:pointer;transition:background .12s;}
+.am-play:hover{background:var(--am-play-hover);}
+.am-link-spot{display:inline-flex;align-items:center;gap:10px;}
 .am-simrow{display:flex;flex-wrap:wrap;gap:7px;}
 .am-sim{font-family:var(--mono);font-size:11px;text-decoration:none;border-radius:3px;padding:4px 9px;cursor:pointer;color:var(--text-muted);background:var(--am-sim-bg);border:1px solid var(--border);}
 .am-sim-in{display:inline-flex;align-items:center;gap:5px;color:var(--text);background:var(--surface-bright);border-color:var(--border-bright);}
