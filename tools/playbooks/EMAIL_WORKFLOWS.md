@@ -358,10 +358,18 @@ Private Notes for the **`in-page purchase YYYY-MM-DD`** marker (appended by the 
 
 | Venue | Doors | Show | Notes |
 |---|---|---|---|
-| The Birchmere | 5:00 PM | 7:30 PM | GA; seating begins 6:30 PM; always free parking |
+| The Birchmere | 5:00 PM | 7:30 PM | GA Seated (first come; seating begins 6:30 PM); always free parking |
 | Hamilton Live | 6:30 PM | 8:00 PM | Paid parking |
 | Rams Head On Stage | 1 hr before show | — | — |
 | Wolf Trap Filene Center | — | — | Use ticket for times |
+
+**Seat Info / GA label.** Write the venue's `Default Seat Label` from `venues.tsv` to
+`Seat Info / GA` in `current_private.tsv`, not the ticket-type code printed on the
+receipt. A blank label means record what the receipt says. A receipt that names a real
+seat or table overrides the label only where the venue's `Seating` cell says so (Union
+Stage, Jammin' Java, Pearl Street Warehouse); at the Birchmere and the Atlantis,
+Ticketmaster prints placeholder row and seat text and the label wins. The label never
+changes the Doors Time Rule outcome: no assigned seat still means GA.
 
 "An Evening With" billing means no supporting act. VIP tickets get `(VIP)` appended
 to the calendar event title.
