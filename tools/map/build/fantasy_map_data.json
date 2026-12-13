@@ -676,7 +676,7 @@
    "Tab Benoit & Anders Osborne"
   ],
   "pins_hash": "143eff86dc",
-  "overrides_hash": "7ea68cf196",
+  "overrides_hash": "d510f7b87c",
   "decreed_capitals": {
    "delta_coast": "Shemekia Copeland",
    "outer_isles": "AJR",
@@ -965,14 +965,14 @@
    {
     "name": "Margaret Glaspy",
     "override": "town",
-    "auto": "village",
-    "score": 5.5,
+    "auto": "town",
+    "score": 8.5,
     "basis": {
      "size": "hamlet",
      "score": 3,
      "at": "2026-09-25"
     },
-    "class": "still-promotion"
+    "class": "redundant"
    },
    {
     "name": "Margo Price",
@@ -1335,7 +1335,8 @@
    "decree": 4,
    "flipped": 1,
    "orphan": 7,
-   "still-promotion": 4,
+   "redundant": 1,
+   "still-promotion": 3,
    "unchanged": 43
   },
   "counts": {
@@ -8631,8 +8632,8 @@
    "region": "quiet_woods",
    "district": "quiet_woods:d7",
    "size": "town",
-   "auto_size": "village",
-   "score": 5.5,
+   "auto_size": "town",
+   "score": 8.5,
    "xy": [
     336.5,
     333.3
@@ -8643,7 +8644,7 @@
    ],
    "flags": {},
    "src": "history pass: seen as support",
-   "times_seen": 1,
+   "times_seen": 2,
    "vip": 0,
    "tier": null
   },
