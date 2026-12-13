@@ -111,6 +111,17 @@ The rhbl account cannot see the dan2bit inbox, so receipt gaps are inferred:
    deliberately leaves `watches.tsv` alone. On his yes, soft-retire per the
    watch-manager skill: set `active` to `N` and append the date and reason to
    `notes`, so flipping it back is one cell if the show is missed.
+5. **Favorite or fast-track artist with no tour watcher:** fetch
+   `data/artist_favorites.tsv`, `data/fast_track.tsv` and
+   `tools/watch/watches.tsv`. Normalise names (lowercase, keep letters and digits
+   only) and compare each favorite and fast-track artist with the front of each
+   `artist`-kind row's `name` (the part before ` - `). A name matching no row at
+   all → nudge: "[Artist] is a favorite / on the fast-track list but has no tour
+   watcher. Assess one?" An inactive row means Dan retired it on purpose: skip it
+   silently. Favorites are starred in the page and fast-track rows can arrive
+   from research, so no session sees them added; this check is where one is
+   noticed. It is a prompt only. On his yes, follow the watch-manager skill's
+   Coverage rule, which ends in a proposed row and waits for his go-ahead.
 
 An impulse buy with no prior trigger is undetectable until forwarded — say so
 only if Dan asks why something was missed.
