@@ -99,6 +99,18 @@ The rhbl account cannot see the dan2bit inbox, so receipt gaps are inferred:
    is still a potentials row (not in `live_shows_current.tsv`), surface it.
    Skip this check gracefully if calendar tools are unavailable (they fail
    silently on Android — suggest the macOS desktop app).
+4. **Active tour watcher for a purchased show:** read `tools/watch/watches.tsv`.
+   For each row with `active` = `Y` and `kind` = `artist`, take the artist name
+   from the front of `name` (the part before ` - `) and look for an `upcoming`
+   row for that artist in `live_shows_current.tsv`. A match means a tour-page
+   watcher is still running for an artist whose show is already bought. Nudge:
+   "[Artist] has a purchased show on YYYY-MM-DD and an active tour watcher
+   ([slug]). Retire it?" Skip `venue`-kind rows. This is a prompt only: never
+   flip `active` without Dan's go-ahead, because a watcher can still earn its
+   keep (a second DMV date from the same artist), and the purchase reconcile
+   deliberately leaves `watches.tsv` alone. On his yes, soft-retire per the
+   watch-manager skill: set `active` to `N` and append the date and reason to
+   `notes`, so flipping it back is one cell if the show is missed.
 
 An impulse buy with no prior trigger is undetectable until forwarded — say so
 only if Dan asks why something was missed.
