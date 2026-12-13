@@ -1,6 +1,6 @@
 ---
 name: watch-manager
-description: Add, retire, or force-check a page watch in the daily page-watch system (tools/watch/watches.tsv) - the headless replacement for the retired changedetection pod. Use when Dan says "watch <url>", "add a watch for <artist/venue>", "stop watching X", "retire the X watch", "check the X watch now", or asks what's being watched. Do NOT use for the inbox routines (that's live-shows-inbox) or for one-off page lookups Dan isn't asking to watch repeatedly.
+description: Add, retire, or force-check a page watch in the daily page-watch system (tools/watch/watches.tsv) - the headless replacement for the retired changedetection pod. Use when Dan says "watch <url>", "add a watch for <artist/venue>", "stop watching X", "retire the X watch", "check the X watch now", or asks what's being watched. Also use when Dan marks a new favorite (data/artist_favorites.tsv) or adds a fast-track artist (data/fast_track.tsv): assess whether a watcher fits (see "Coverage rule"). Do NOT use for the inbox routines (that's live-shows-inbox) or for one-off page lookups Dan isn't asking to watch repeatedly.
 ---
 
 # Watch Manager - add, retire, and force-check page watches
@@ -104,6 +104,50 @@ project. Then:
    correctly sends no mail for that first run (nothing to diff against yet).
    A hand-written fake baseline risks the next real run reporting bogus
    "changes" that are really just a guess being wrong.
+
+## Coverage rule - every favorite and fast-track artist gets assessed
+
+An artist is worth watching the moment Dan marks them a favorite (a row in
+`data/artist_favorites.tsv`, written by the star in the page) or puts them on the
+fast-track list (`data/fast_track.tsv`). Each one gets a single watcher
+assessment that ends in a proposed row or a stated reason there is none. As of
+2026-12-12 every favorite and every fast-track artist has an active row; keep it
+that way. Run the assessment when Dan says he marked or added one, when triage
+check 2c.5 (live-shows-inbox) finds one with no watch row, or when he promotes a
+researched artist to the fast-track list.
+
+1. **Skip if a row exists.** Active: done. Inactive: Dan retired it on purpose
+   (read its `notes`); mention that and stop unless he asks to turn it back on.
+2. **Find the band's real site.** Verify the page is the band before trusting it:
+   `southernavenue.com` is a clothing store, the band is `southernavenuemusic.com`.
+   For a fast-track artist, start from the row's `Tour URL` column.
+3. **Pick the source, cheapest first.** (a) A server-rendered tour page (Bandzoogle
+   and similar): an `artist` row with no extractor. (b) A Seated embed
+   (`widget.seated.com`, `data-artist-id`): `seated_events`. (c) Bandsintown:
+   a Squarespace Tour Dates block (`sqs-block-tourdates`, `artistId` `ID_<n>`), a
+   `widgetv3.bandsintown.com` widget on a Shopify or Wix page, or the id in the
+   artist's `bandsintown.com/a/<id>-<name>` page address: `bandsintown_events` on
+   `rest.bandsintown.com/artists/id_<n>/events?app_id=js_<the band's own domain>`
+   (a name works in place of the id when it resolves to the right artist). A
+   Wix or Shopify page that only hosts the widget is not watchable itself; its
+   Bandsintown feed is.
+4. **Test the exact URL, then the extractor.** The cloud container's allowlist
+   blocks these hosts, so fetch from the Mac (osascript `curl`), save the
+   response, and run the real extractor over it: the extracted count must equal
+   the raw event count. Report the counts, any DC, MD or VA date, and the
+   nearest date to Falls Church.
+5. **If nothing passes** (image-only schedule, JS-only page with no feed, a
+   robots.txt that disallows AI agents), say so plainly, add no row, and leave the
+   artist on the monthly Chrome pass.
+6. **Propose the row** per Step 3 and wait for Dan's go-ahead. Name it
+   `<Artist> - Tour (Bandsintown API)` (or the matching source label), with the
+   artist's name first as spelled in the favorites or fast-track file, punctuation
+   aside: check 2c.5 matches on that. Cadence 1. Put the source, the test date and
+   counts, and `Favorite` or `Fast track` in `notes`.
+
+A watcher and the fast-track entry are independent. The purchase reconcile
+drops a bought artist from the fast-track list but leaves `watches.tsv` alone;
+retiring the watcher is triage check 2c.4, on Dan's yes.
 
 ## Retiring a watch
 
