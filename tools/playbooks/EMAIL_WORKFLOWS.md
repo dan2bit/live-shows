@@ -1297,6 +1297,18 @@ The subject line says which kind it is:
   they fit the taste profile. A label's release from an artist on no ledger is a NAR
   candidate per the Routine 3 NAR-triage logic. Label digests are mostly off-profile;
   check names against the ledgers before proposing anything.
+- **Daniel Donato's Cosmic Country live releases** (subject `New release from Daniel
+  Donato's Cosmic Country`, one mail per show, often three or more in a row on a run;
+  titles read `<City, State> (YYYY-MM-DD)`, the same pattern as the owned items 162 and
+  200). The band puts most of its live shows on Bandcamp, and Dan only buys the shows he
+  attended, so by default these need no action: log one line and move on. The check that
+  matters is the reverse one. For each release date, look for an attended Donato row in
+  `live_shows_current.tsv` or `data/history/` on that date (two-night runs count each
+  night). If Dan attended and the items ledger has no `bandcamp:album` item for that
+  release, he may be missing a purchase: say so in the report and help locate it. Run
+  `python3 tools/items/ledger.py import-bandcamp --dry-run` first, since a purchase may
+  already be in the collection but not yet imported, then give him the release page link
+  from the mail. Never buy anything. A release for a show Dan did not attend is ignored.
 - **Artist message / mailing-list mail** (subject `New message from <artist>`; the
   artist's text is quoted in the body, and the same message often arrives twice in
   one thread a few seconds apart, so read it once): treat it like Routine 4 artist
