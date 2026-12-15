@@ -72,10 +72,17 @@ signature files say whether that target has already been closed out.
 Before doing anything else, look up the show's venue in `venues.tsv`'s **`Artist Interaction
 Likelihood`** column:
 
-- **`No`** — skip the entire check. Do not add a goals line, and do not write "no extra show
-  goals" either — omit the section from the event description entirely. (Wolf Trap Filene
-  Center is the canonical `No` example — large pavilion/lawn seating, no backstage access — but
-  the check reads the column, not the venue name. Any venue rated `No` gets the same treatment.)
+- **`No`** — the rating rules: **no plan, no `BRING` line.** Wolf Trap Filene Center is the
+  canonical `No` example (large pavilion/lawn seating, no backstage access), but the check reads
+  the column, not the venue name. What gets written depends on the show date:
+  - **Show date before 2027-01-01:** skip the entire check. Do not add a goals line, and do not
+    write "no extra show goals" either — omit the section from the event description entirely.
+  - **Show date 2027-01-01 or later:** run Steps A and B anyway and record the result as an
+    information line, not a plan (see *Hat and goals lines from 2027*, under Step C). The venue
+    rating decides how loudly it is said; it no longer decides whether Dan is told what he has
+    that could be signed.
+  - **A meet-and-greet or VIP package that guarantees access** (Lake Street Dive at The Anthem)
+    lifts the `No` for that show: treat the venue as `Maybe` for the check.
 - **`Maybe` / `Yes` / `Unknown`** — run the full check (Steps A–C below) as normal. `Unknown`
   is treated the same as `Maybe`/`Yes` here — an unrated venue doesn't get the free pass; only
   an explicit `No` does. If a show's venue isn't in `venues.tsv` at all, treat it the same way
@@ -86,8 +93,9 @@ exclusion is now a property of the venue's data row, so any other venue with the
 structural constraint gets the same treatment automatically once its `venues.tsv` row says
 `No` — no playbook edit required.
 
-For every venue that doesn't gate out at Step 0, run all three steps below before writing the
-show event's description, every time — including when updating an existing event.
+For every show that doesn't gate out at Step 0 (and, from 2027, every `No` venue too), run all
+three steps below before writing the show event's description, every time — including when
+updating an existing event.
 
 ### Step A — Eligibility
 
@@ -135,6 +143,33 @@ having zero remaining target value because `hat_signatures.tsv` already shows th
 the eligibility file for *who to check*, then read the signature files for *whether that check
 still resolves to an open target*.
 
+### Hat and goals lines from 2027
+
+Applies to a show dated 2027-01-01 or later. Earlier shows keep the Step C wording above. Hat #2
+is the signing hat from 2027, so the lines name it, and the hat outcome sets how loudly the event
+says it:
+
+| Hat outcome for the bill | Venue not rated `No` (or lifted by an M&G/VIP package) | Venue rated `No` |
+|---|---|---|
+| Unsigned hat-eligible performer | `BRING HAT #2 - [Artist] is hat-eligible and unsigned - plan ahead` | Information line, below |
+| No hat-eligible performer (nobody qualifies, or everyone eligible has already signed) | `WEAR HAT #1 - no hat-eligible performers on this bill` | Same `WEAR HAT #1` line |
+
+- **`BRING HAT #2` is the only hat exhortation.** It replaces `BRING HAT` everywhere. Book lines
+  (`BRING RHBS` / `BRING APS`) are unchanged and follow Step C as written.
+- **`WEAR HAT #1` is a wardrobe note, not a signing plan,** so it is written at every venue,
+  `No` included. It counts as a show goal: when it is on the event, do not also write
+  `No extra show goals.`
+- **The information line (a `No` venue with something signable).** One line, written where the
+  `BRING` lines would go, with no `BRING` and no `plan ahead`:
+  `Signable if a chance comes up ([Venue] is rated No for artist interaction, so no plan): hat #2 - [Artist] (hat-eligible, unsigned); APS p.[N] - [Artist] (unsigned).`
+  List only what is actually unsigned (hat targets from Steps A and B, book targets from the
+  book ledgers); drop a clause that has nothing in it. An artist already in a book is worth a
+  clause only to say the goal is closed, never as a target.
+- **A `No` venue with no hat target** gets the `WEAR HAT #1` line, plus the information line
+  when a book target exists. Nothing signable at all means just `WEAR HAT #1`; there is no
+  `No extra show goals.` line at a `No` venue.
+- **The merch caution line is untouched** and still never appears at a `No` venue.
+
 ### Step D — Unsigned items to bring (the bring list)
 
 The items ledger (`data/items.tsv`) holds everything Dan owns from artists, signed or not. For
@@ -166,7 +201,7 @@ entry in `data/show_goals/item_signatures.tsv`.
   show and turns solid when the same item gets a signature dated that night. Rows stay in the
   file after the show. `Bring: nothing` writes no row.
 - **A `Bring:` line counts as a show goal.** When one is written, do not also write
-  `No extra show goals.`
+  `No extra show goals.` (A `WEAR HAT #1` line counts the same way.)
 - **Nothing returned:** no line.
 - **Asked and declined:** write `Bring: nothing`. It records that the question was asked, so
   the inbox triage nudge (the `live-shows-inbox` skill, Step 2d) does not raise the same show
@@ -307,6 +342,13 @@ DO NOT BUY AGAIN: [title]; [title]    <- every CD and LP already owned from the 
                                           bill (Show-Goals Check, Step E); omit when none
 BRING RHBS -- [Artist] p.[N]          <- only if in autograph book, not yet signed
                                           (see Show-Goals Check above for the full procedure)
+BRING HAT #2 - [Artist] is hat-eligible and unsigned - plan ahead
+                                      <- 2027+ shows only; replaces the older BRING HAT wording
+WEAR HAT #1 - no hat-eligible performers on this bill
+                                      <- 2027+ shows with no unsigned hat target, any venue
+Signable if a chance comes up ([Venue] is rated No ...): hat #2 - [Artist] (...); APS p.[N] - ...
+                                      <- 2027+ shows at a `No` venue with something signable
+                                          (see Hat and goals lines from 2027)
 Venue: [Name], [street address]       <- only if Location is the parking lot, not the venue
                                           door (see Location rule above); omit for on-site-
                                           parking venues, where Location already is the address
