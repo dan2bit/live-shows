@@ -127,6 +127,7 @@ python3 tools/photos/show_photos.py sync --dry-run # plan album/link materialisa
 python3 tools/photos/show_photos.py sync --write   # apply, and write the library rows
 python3 tools/photos/show_photos.py add --asset <id-or-link> --show 2026-08-25 \
     --artist "Ghalia Volt" --subtype pick --signed --write   # kind comes from the upload album
+    # repeat --artist for a photo of more than one act (a poster both bands signed)
 python3 tools/photos/show_photos.py queue                   # the backlog page: every upload-album
     # photo with no show/ tag, grouped by show, filed in batches; also expected-vs-filed per
     # open Photos: issue. --since DATE|all, --root DIR when run from a worktree (#481)
