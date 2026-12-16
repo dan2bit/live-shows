@@ -109,6 +109,24 @@ A **third** key, held only as the `IMMICH_API_KEY` Actions secret on `dan2bit/li
 - The local `photos automation` key never goes into GitHub. Fork PRs cannot read repo secrets, and the workflow additionally gates on `author_association == 'OWNER'` — a stranger's comment cannot spend this key.
 - If the job reports `IMMICH_API_KEY secret is not set`, the secret is missing, not the key wrong; a wrong key surfaces as a 403 from the first album call.
 
+### Caption key (label: `photo captions`)
+
+A **fourth** key, used only by `tools/photos/captions.py`, the one script in this repo that can change a photo. Scopes: `asset.read`, `asset.update`. Nothing else.
+
+- It exists so the `photos automation` key can stay unable to modify anything. `asset.update` covers capture date, location, favourite and visibility as well as the description, and a description typed in Immich lives only in its database, so an overwrite has no undo. Keeping that scope on a key that one script loads means a filing run cannot do it by accident.
+- Held as `IMMICH_CAPTION_KEY` in `tools/photos/.env` beside `IMMICH_API_KEY`. Add the line in an editor so the value stays out of shell history. Never exported in the shell, never a GitHub secret; no workflow runs `captions.py`.
+- Create: Immich -> avatar -> **Account Settings** -> **API Keys** -> **New API Key**, name `photo captions`, the two scopes above. Rotation is delete + recreate, then replace the line in `.env`.
+- `captions.py` refuses to run a write if `IMMICH_CAPTION_KEY` holds the same value as `IMMICH_API_KEY`.
+
+```
+python3 tools/photos/captions.py verify
+python3 tools/photos/captions.py audit --album "Guitar Gods" --since 2026-12-01 --out /tmp/captions.tsv
+python3 tools/photos/captions.py apply /tmp/captions.tsv --dry-run
+python3 tools/photos/captions.py apply /tmp/captions.tsv
+```
+
+`audit` and `apply --dry-run` run on the automation key and write nothing. A real `apply` writes the description field only, skips a photo that already has one unless `--replace`, refuses text that reads as a filing hint (`show 2026-08-25 ...`) unless `--allow-hint`, and appends each previous value to `tools/photos/captions_undo.tsv` (gitignored), which is itself an apply file: `apply tools/photos/captions_undo.tsv --replace` puts a run back. The suggested captions in an audit file are a start to edit, not finished text.
+
 ### Module quick reference
 
 ```
