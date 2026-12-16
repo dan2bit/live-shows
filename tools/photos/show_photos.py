@@ -800,6 +800,30 @@ class _Albums:
         self.links[album_id] = link
         return immich.link_url(link)
 
+    def artist_album(self, slug, name):
+        """The album for artist/<slug>: by the exact display name, else by
+        the `artist/<slug>` description stamped on every album this module
+        creates, else by any album whose name slugs to the same artist.
+
+        Name alone is not identity. A sync run refreshes every artist in
+        frame on an affected night, and for one the library does not spell
+        yet the display name is the title-cased slug ("Ga 20"), which misses
+        an existing "GA-20" album and seeds a second one beside it."""
+        album = self.by_name.get(name)
+        if album is not None:
+            return album
+        want = f"artist/{slug}"
+        for _, candidate in sorted(self.by_name.items()):
+            if (candidate.get("description") or "").strip() == want:
+                return candidate
+        for other, candidate in sorted(self.by_name.items()):
+            desc = (candidate.get("description") or "").strip()
+            if desc.startswith(("show/", "kind/")):
+                continue
+            if _slug(other) == slug:
+                return candidate
+        return None
+
     def kind_album(self, kind):
         """The standing type album for a kind, by the hint in KIND_BY_ALBUM."""
         for name, album in self.by_name.items():
@@ -922,7 +946,12 @@ def sync_targets(dates=None, artists=None, kinds=None, dry_run=False,
         for d in nights:
             members |= show_assets[d]
         name = artist_album_name(slug, hints)
-        album = st.ensure(st.by_name.get(name), name, members,
+        album = st.artist_album(slug, name)
+        if album is not None and slug not in hints:
+            # No spelling from the library or the caller: the album that
+            # already exists is the better one than a title-cased slug.
+            name = (album.get("albumName") or name).strip() or name
+        album = st.ensure(album, name, members,
                           description=f"artist/{slug}")
         out["artists"][name] = st.link(album, name)
 
@@ -989,8 +1018,13 @@ def add_asset(asset_id, show, kind=None, artist=None, subtype=None, signed=False
     kind=None means "whichever upload album the photo sits in" - the
     classification made on the phone, which the issue-close handler never
     second-guesses. Returns {"asset_id", "kind", "show_link", "artist",
-    "artist_link"}; the caller owns the library writes (the issue-close
-    handler writes the show row and the artist-albums.tsv row from these).
+    "artist_link", "artists"}; the caller owns the library writes (the
+    issue-close handler writes the show row and the artist-albums.tsv row
+    from these).
+
+    `artist` is one name or a list of names - a poster signed by both acts
+    on a co-bill carries both. "artist"/"artist_link" describe the first;
+    "artists" is [(name, link)] for all of them, in the order given.
     Nothing here reads EXIF: `show` is stated by the caller, which is what
     memorabilia needs."""
     hint = asset_hint(asset_id)
@@ -1026,9 +1060,13 @@ def add_asset(asset_id, show, kind=None, artist=None, subtype=None, signed=False
         raise SystemExit("subtype only applies to memorabilia")
     venue = show_venue(row)
     paths = [f"show/{show}", f"kind/{kind}"]
-    slug = None
-    if artist:
-        slug = _slug(artist)
+    if isinstance(artist, str):
+        artist = [artist]
+    named = {}   # slug -> the caller's spelling, first one wins
+    for one in (artist or []):
+        if (one or "").strip() and _slug(one) not in named:
+            named[_slug(one)] = one.strip()
+    for slug in named:
         paths.append(f"artist/{slug}")
     if subtype:
         paths.append(f"memorabilia/{subtype}")
@@ -1047,18 +1085,19 @@ def add_asset(asset_id, show, kind=None, artist=None, subtype=None, signed=False
     _apply({asset_id: paths}, dry_run)
     print("albums:")
     known = {"shows": {show: {asset_id}}, "kinds": {kind: {asset_id}},
-             "artists": {slug: {asset_id}} if slug else {}}
-    result = sync_targets(dates={show}, artists={slug} if slug else set(),
+             "artists": {slug: {asset_id} for slug in named}}
+    result = sync_targets(dates={show}, artists=set(named),
                           kinds={kind}, dry_run=dry_run,
-                          name_hints={slug: artist} if slug else None,
+                          name_hints=dict(named) or None,
                           known=known, state=state)
-    name = artist_album_name(slug, {slug: artist}) if slug else None
+    albums = [(name, result["artists"].get(name, "")) for name in named.values()]
     return {
         "asset_id": asset_id,
         "kind": kind,
         "show_link": result["shows"].get(show, ""),
-        "artist": name,
-        "artist_link": result["artists"].get(name, "") if name else "",
+        "artist": albums[0][0] if albums else None,
+        "artist_link": albums[0][1] if albums else "",
+        "artists": albums,
     }
 
 
@@ -1093,7 +1132,7 @@ def cmd_add(args):
     if args.item:
         plan = item_defaults(args.item, asset_id, args.kind)
         args.show = args.show or plan["show"]
-        args.artist = args.artist or plan["artist"]
+        args.artist = args.artist or ([plan["artist"]] if plan["artist"] else None)
         args.subtype = args.subtype or plan["subtype"]
         args.signed = args.signed or plan["signed"]
         if not args.show:
@@ -1110,15 +1149,15 @@ def cmd_add(args):
                     detail=args.detail, dry_run=args.dry_run)
     print()
     print(f"show row link  : {res['show_link']}")
-    if res["artist"]:
-        print(f"artist album   : {res['artist']}\t{res['artist_link']}")
+    for name, link in res["artists"]:
+        print(f"artist album   : {name}\t{link}")
     if args.dry_run:
         print("\n[DRY RUN] nothing written. Re-run without --dry-run.")
     elif args.write:
         print()
         print(set_show_photo_url(args.show, res["show_link"]))
-        if res["artist"]:
-            print(upsert_artist_album(res["artist"], res["artist_link"]))
+        for name, link in res["artists"]:
+            print(upsert_artist_album(name, link))
         if args.item:
             print(record_item_photo(args.item, args.asset))
     else:
@@ -1582,8 +1621,10 @@ def main():
                         "come from the photo's description (`show YYYY-MM-DD`)")
     p.add_argument("--kind", choices=sorted(KIND_ALBUM_NAMES),
                    help="default: whichever upload album the photo is in")
-    p.add_argument("--artist", metavar="NAME",
-                   help="who is in frame; omit for crowd/selfie/anonymous memorabilia")
+    p.add_argument("--artist", metavar="NAME", action="append",
+                   help="who is in frame; repeat for a photo of more than one act "
+                        "(a poster both bands signed); omit for "
+                        "crowd/selfie/anonymous memorabilia")
     p.add_argument("--subtype", choices=MEMORABILIA_SUBTYPES, metavar="LEAF",
                    help="memorabilia only: " + ", ".join(MEMORABILIA_SUBTYPES))
     p.add_argument("--signed", action="store_true")
