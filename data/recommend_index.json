@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-17",
   "counts": {
     "records": 446,
     "variants": 493
@@ -1860,9 +1860,14 @@
     {
       "id": 149,
       "canonical": "GA-20",
-      "status": "follow",
+      "status": "seen",
       "tier": "Medium",
+      "times_seen": "1",
+      "first_seen": "2026-12-15",
+      "spotify": "https://open.spotify.com/artist/5lg8xPLWMK8R3EfQlKA5bT",
+      "youtube": "https://www.youtube.com/@ga-2079",
       "sources": [
+        "seen",
         "follow"
       ]
     },
@@ -4848,9 +4853,9 @@
       "canonical": "Sue Foley",
       "status": "seen",
       "tier": "Strong",
-      "times_seen": "4",
+      "times_seen": "5",
       "first_seen": "2024-08-23",
-      "most_recent_seen": "2026-03-11",
+      "most_recent_seen": "2026-12-15",
       "spotify": "https://open.spotify.com/artist/6bp17u6Ya0RGnEobNVGvwS",
       "youtube": "https://www.youtube.com/@SueFoleyOfficial",
       "sources": [
@@ -4862,11 +4867,18 @@
     {
       "id": 383,
       "canonical": "Sue Foley & GA-20",
-      "status": "potential",
+      "status": "seen",
       "decision": "Pass",
       "tier": "Strong",
+      "times_seen": "1",
+      "first_seen": "2026-12-15",
+      "most_recent_seen": "2026",
+      "spotify": "https://open.spotify.com/artist/6bp17u6Ya0RGnEobNVGvwS",
+      "youtube": "https://www.youtube.com/@SueFoleyOfficial",
       "sources": [
-        "potential"
+        "seen",
+        "potential",
+        "seen-support"
       ]
     },
     {
