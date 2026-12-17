@@ -52,6 +52,7 @@ tools/youtube/.changesets/
 # album once and caches the recognized text here. Delete to force a re-sweep
 # after new uploads or an OCR job re-run.
 tools/photos/.ocr_cache.json
+tools/photos/captions_undo.tsv
 
 # Immich thumbnails pulled by the winnowing page. Local image cache keyed by
 # asset id — re-fetchable at any time, so it is churn rather than history.
