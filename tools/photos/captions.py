@@ -9,7 +9,9 @@ with a separate key that holds asset.read and asset.update and nothing else.
 
     audit    read-only, on the automation key: photos with a blank description
              in an album or on a show night, each with a suggested caption
-             built from its artist/, show/ and venue/ tags
+             built from its artist/ and show/ tags: the venue's Short Name
+             from venues.tsv, and `of <band>` / `w/ <act>` where a signature
+             log or seen_with.tsv says whose player the person is
     apply    write the descriptions in a file; --dry-run previews on the
              automation key, a real run uses the caption key and reads each
              one back
@@ -121,28 +123,104 @@ def _short_date(iso):
     return f"{int(m)}/{int(d)}/{y[2:]}"
 
 
-def suggest(asset, hints, described=()):
-    """A starting caption from the photo's own tags, in the wording the
-    with-artist album already uses: `Name @ Venue M/D/YY`. Returns "" when
-    the photo has no artist or no show tag - there is nothing to build from.
+SIGNATURE_LOGS = ("data/show_goals/hat_signatures.tsv",
+                  "data/show_goals/book_signatures.tsv",
+                  "data/show_goals/item_signatures.tsv")
+_ATTRIBUTION_RE = re.compile(r"^(of|w/)\s+\S")
 
-    Deliberately modest. Whether a name is a member `of` a band, and the
-    short form of a venue, are not in the tags; the suggestion is for a
-    person to edit, never for a blind apply."""
+
+def venue_short(venue_str):
+    """The venue as the captions spell it: venues.tsv Short Name, through
+    venue_aliases.tsv, else the name as the show row has it (history rows
+    carry "Birchmere, Alexandria, VA, USA" - first comma truncates)."""
+    raw = (venue_str or "").split(",")[0].strip()
+    if not raw:
+        return ""
+    aliases, display = sp._venue_identity()
+    key = sp._venue_key(raw)
+    if key in aliases:
+        key = sp._venue_key(aliases[key])
+    return display.get(key, raw)
+
+
+def attributions():
+    """{artist slug: [(show date, "of <band>" | "w/ <act>")]} from the places
+    the library already records whose player someone is.
+
+    The signature logs state it outright. seen_with.tsv does not: a row
+    there is someone who played in the headliner's band that night, which
+    reads `of <Headliner>` for a member and would be `w/` for a touring
+    player - the file cannot tell them apart, so it is the fallback and the
+    line is for a person to check."""
+    stated, seen = {}, {}
+    for path in SIGNATURE_LOGS:
+        for row in immich._read_tsv_rows(path):
+            who = (row.get("signer") or "").strip()
+            attr = (row.get("attribution") or "").strip()
+            if who and _ATTRIBUTION_RE.match(attr):
+                stated.setdefault(sp._slug(who), []).append(
+                    ((row.get("show_date") or "").strip(), attr))
+    for row in immich._read_tsv_rows(sp.SEEN_WITH):
+        who = (row.get("Seen With") or "").strip()
+        band = (row.get("Headliner") or "").strip()
+        if who and band:
+            seen.setdefault(sp._slug(who), []).append(
+                ((row.get("Show Date") or "").strip(), f"of {band}"))
+    for slug, rows in seen.items():
+        stated.setdefault(slug, rows)   # a signature log wins outright
+    return stated
+
+
+def attribution_for(slug, show, known):
+    """The attribution on the show night if there is one, else the most
+    recent `of` on file; "" when the library says nothing.
+
+    Only `of` carries to another night. Membership lasts; `w/` records who
+    someone was touring with on one date, and an opener who signed `w/` the
+    headliner is not that headliner's player at her own show."""
+    rows = known.get(slug) or []
+    same_night = [a for d, a in rows if d == show]
+    if same_night:
+        return same_night[0]
+    lasting = [(d, a) for d, a in rows if a.startswith("of ")]
+    return max(lasting)[1] if lasting else ""
+
+
+def suggest(asset, hints, described=(), known=None):
+    """A starting caption from the photo's own tags, in the wording the
+    with-artist album already uses: `Name [of Band] @ Venue M/D/YY`. Returns
+    "" when the photo has no artist or no show tag - there is nothing to
+    build from.
+
+    Still for a person to edit, never for a blind apply: a player with no
+    signature and no seen_with row gets a bare name, and a venue with no
+    Short Name gets its full one."""
     tags = [t.get("value") or "" for t in asset.get("tags") or []]
     slugs = [t[len("artist/"):] for t in tags if t.startswith("artist/")]
     shows = sorted(t[len("show/"):] for t in tags if t.startswith("show/"))
     if not slugs or not shows:
         return ""
-    names = [sp.artist_album_name(s, hints) for s in sorted(slugs)]
-    who = ", ".join(names)
-    lowered = [d.lower() for d in described]
-    if len(names) == 1 and any(d.startswith(names[0].lower()) for d in lowered):
-        who += " (again)"
+    known = attributions() if known is None else known
     row = sp.find_show(shows[0])
-    venue = (sp.show_venue(row) if row else "") or ""
+    # Someone on the bill is there under their own name that night.
+    billed = {sp._slug(n) for n in sp.show_bill(row)} if row else set()
+    attrs = {s: "" if s in billed else attribution_for(s, shows[0], known)
+             for s in slugs}
+    # A photo tagged with a member and with the band they are `of` is a
+    # photo of the member; the band is already in the attribution.
+    bands = {sp._slug(a.split(None, 1)[1]) for a in attrs.values() if a}
+    people = [s for s in sorted(slugs) if s not in bands] or sorted(slugs)
+    lowered = [d.lower() for d in described]
+    parts = []
+    for s in people:
+        name = sp.artist_album_name(s, hints)
+        part = f"{name} {attrs[s]}" if attrs[s] else name
+        if len(people) == 1 and any(d.startswith(name.lower()) for d in lowered):
+            part += " (again)"
+        parts.append(part)
+    venue = venue_short(sp.show_venue(row) if row else "")
     where = f" @ {venue}" if venue else ""
-    return f"{who}{where} {_short_date(shows[0])}"
+    return f"{', '.join(parts)}{where} {_short_date(shows[0])}"
 
 
 def _find_album(name):
@@ -180,9 +258,10 @@ def cmd_audit(args):
     if not blank:
         return
     hints = sp._name_hints()
+    known = attributions()
     lines = []
     for a in blank:
-        text = suggest(immich.asset(a["id"]), hints, described)
+        text = suggest(immich.asset(a["id"]), hints, described, known)
         when = (a.get("localDateTime") or "")[:10]
         print(f"  {when}  {a['id']}  {text or '(no artist/show tags - write one)'}")
         lines.append(f"{a['id']}\t{text}")
