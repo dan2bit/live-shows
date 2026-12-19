@@ -85,10 +85,16 @@ no archive file). Two recurring calendar events keep rows from piling up:
      artist link with suggested tracks (up to 3 for a prolific artist with a
      discography, 1-2 for an emerging artist), the tour page or Bandsintown page
      with any DMV dates, and the Last.fm similar-artists list with the ones already
-     in `follows_master` marked. Bandcamp collection and wishlist rows go first,
-     then `active` rows with the oldest `reviewed` date, then the strongest
-     `pending-review` signals. Dan listens and gives a verdict per artist: promote,
-     keep (Claude stamps `reviewed <date>` in `Source`), or decline.
+     in `follows_master` marked. Bandcamp wishlist rows go first, then `active`
+     rows with the oldest `reviewed` date, then the strongest `pending-review`
+     signals. Dan listens and gives a verdict per artist: promote, keep (Claude
+     stamps `reviewed <date>` in `Source`), or decline. **Owned music is not
+     packeted:** a `bandcamp-collection` row (or any artist whose music Dan has
+     already bought) is skipped, since he has already heard it. Purchase is the
+     strongest NAR signal there is, so Claude researches such a row in steps 1-2
+     like any other and puts a promote, keep or decline suggestion in the tranche
+     report for Dan to rule on without a listen. A wishlist row is not a purchase
+     and is still packeted.
 - **Quarterly decline review** (with the Festivals & Awards research event, first
   Tuesday of Jan / Apr / Jul / Oct). Claude lists every `pending-review` row whose
   newest signal is more than 90 days old and every `active` row whose newest
@@ -110,7 +116,7 @@ or nothing; `Genre` holds the free-text kind of act. They were one column until
 (under research) or `pending-review` (auto-created by the prune path, unresearched).
 `Signal` values `bandcamp-collection` and `bandcamp-wishlist` mark a row that came
 from Dan's own Bandcamp purchases or wishlist (`dan2bit-bandcamp-collection.tsv`).
-A purchase is the stronger signal of the two.
+A purchase is the stronger signal of the two, and it exempts the row from the listening packet (see **NAR upkeep cadence**).
 `Bandcamp` holds the artist's own Bandcamp page if one was found during research.
 It is a candidate, not a verified value: when the artist later gets an `artists.tsv`
 row, the value is validated and copied into `Bandcamp URL` (see **Bandcamp URL
