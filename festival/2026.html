@@ -199,7 +199,7 @@ document.addEventListener("click",function(e){
 var s=document.querySelectorAll('.slide'),i=0,stage=document.getElementById('stage'),fit=document.getElementById('fit');
 function show(n){i=(n+s.length)%s.length;for(var k=0;k<s.length;k++)s[k].classList.toggle('on',k===i);document.getElementById('count').textContent=(i+1)+' / '+s.length;}
 function size(){var z=Math.min(fit.clientWidth/540,fit.clientHeight/960);stage.style.transform='scale('+z+')';}
-var LONG_CUT_URL='';
+var LONG_CUT_URL='https://photos.redhat-bootlegs.net/s/2026-wrapped';
 var vv=document.getElementById('vview'),vid=document.getElementById('vidEl'),ret=0;
 function vidOpen(){return !vv.hidden;}
 function openVid(){ret=i;vv.hidden=false;document.body.classList.add('vid');try{var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}document.getElementById('vback').focus();}
