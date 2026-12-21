@@ -70,9 +70,10 @@ the purchase (Routine 1). Default tier is Medium unless the NAR row proposes ano
 ## NAR upkeep cadence
 
 NAR has two exits, promotion and decline, and both delete the row (no tombstones,
-no archive file). Two recurring calendar events keep rows from piling up:
+no archive file). Two recurring calendar events and a standing listening packet keep
+rows from piling up:
 
-- **Monthly research tranche** (third Saturday), in three parts:
+- **Monthly research tranche** (third Saturday), in two parts:
   1. **Desk triage of every row added since the last run** (recent inflow is about
      25-30 a month). Claude fills the blank cells (Official Site, Bandcamp, USA
      Touring, Most Recent Release) and suggests keep or decline from touring
@@ -81,20 +82,30 @@ no archive file). Two recurring calendar events keep rows from piling up:
   2. **Thin-row catch-up**: about 15 older rows a month that still lack touring or
      release info, or say "research needed", get the same treatment until none are
      left.
-  3. **Listening packet** for the top 5-8 survivors: the Bandcamp page and Spotify
-     artist link with suggested tracks (up to 3 for a prolific artist with a
-     discography, 1-2 for an emerging artist), the tour page or Bandsintown page
-     with any DMV dates, and the Last.fm similar-artists list with the ones already
-     in `follows_master` marked. Bandcamp wishlist rows go first, then `active`
-     rows with the oldest `reviewed` date, then the strongest `pending-review`
-     signals. Dan listens and gives a verdict per artist: promote, keep (Claude
-     stamps `reviewed <date>` in `Source`), or decline. **Owned music is not
-     packeted:** a `bandcamp-collection` row (or any artist whose music Dan has
-     already bought) is skipped, since he has already heard it. Purchase is the
-     strongest NAR signal there is, so Claude researches such a row in steps 1-2
-     like any other and puts a promote, keep or decline suggestion in the tranche
-     report for Dan to rule on without a listen. A wishlist row is not a purchase
-     and is still packeted.
+- **Listening packet** - not tied to the calendar. One evergreen Spotify playlist,
+  **NAR Listening Packet** (`https://open.spotify.com/playlist/1dDPq5LDxrxrThvWoxre2k`),
+  refilled in place: when Dan has given a verdict on every artist in the current set,
+  Claude applies the verdicts, removes the tracks and fills the next set. There is no
+  playlist per month and no archive playlist.
+  - **Size:** about 75 minutes of music (roughly 6-8 artists) - up to 3 tracks for a
+    prolific artist with a discography, 1-2 for an emerging artist.
+  - **Order:** any artist Dan has flagged to hear first, then Bandcamp wishlist rows,
+    then `active` rows with the oldest `reviewed` date, then the strongest
+    `pending-review` signals.
+  - **Writeup:** every refill rewrites `tools/research/nar_listening_packet.md` and
+    commits it: the set, why each artist is in it, the Bandcamp page and Spotify
+    artist link with the chosen tracks, the tour page or Bandsintown page with any
+    DMV dates, and the Last.fm similar-artists list with the ones already in
+    `follows_master` marked. The file describes the current set only; earlier sets
+    are in its git history. The playlist description names the current set too.
+  - **Verdicts:** Dan listens and rules per artist: promote, keep (Claude stamps
+    `reviewed <date>` in `Source`), or decline.
+  - **Owned music is not packeted:** a `bandcamp-collection` row (or any artist whose
+    music Dan has already bought) is skipped, since he has already heard it. Purchase
+    is the strongest NAR signal there is, so Claude researches such a row in the
+    tranche like any other and puts a promote, keep or decline suggestion in the
+    tranche report for Dan to rule on without a listen. A wishlist row is not a
+    purchase and is still packeted.
 - **Quarterly decline review** (with the Festivals & Awards research event, first
   Tuesday of Jan / Apr / Jul / Oct). Claude lists every `pending-review` row whose
   newest signal is more than 90 days old and every `active` row whose newest
