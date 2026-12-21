@@ -675,7 +675,11 @@
    "Blood Brothers",
    "Samantha Fish & Jesse Dayton",
    "SatchVai Band",
+   "Sue Foley & GA-20",
    "Tab Benoit & Anders Osborne"
+  ],
+  "stray_exempt": [
+   "Taj Farrant"
   ],
   "pins_hash": "2fb0d0a8fd",
   "overrides_hash": "d510f7b87c",
@@ -1329,9 +1333,9 @@
    "unchanged": 43
   },
   "counts": {
-   "settlements": 412,
-   "graph_edges": 526,
-   "districts": 68
+   "settlements": 411,
+   "graph_edges": 521,
+   "districts": 69
   }
  },
  "canvas": {
@@ -2497,7 +2501,76 @@
    "id": "amplified_range:d1",
    "region": "amplified_range",
    "members": [
-    "Ally Venable Band",
+    "Bernard Allison",
+    "Beth Hart",
+    "Caitlin Krisko & The Broadcast",
+    "Canned Heat",
+    "GA-20",
+    "Joanna Connor",
+    "Lightnin' Malcolm",
+    "Mitch Ryder",
+    "Orianthi",
+    "Scott Tournet",
+    "Sue Foley"
+   ],
+   "seat": "Samantha Fish",
+   "suggested_name": "Fish Pass"
+  },
+  {
+   "id": "amplified_range:d10",
+   "region": "amplified_range",
+   "members": [
+    "Modest Mouse",
+    "Pixies",
+    "Violent Femmes"
+   ],
+   "seat": "Pixies",
+   "suggested_name": "Pixies Crag"
+  },
+  {
+   "id": "amplified_range:d11",
+   "region": "amplified_range",
+   "members": [
+    "Jimmie Vaughan",
+    "The Fabulous Thunderbirds"
+   ],
+   "seat": "Jimmie Vaughan",
+   "suggested_name": "Vaughan Pass"
+  },
+  {
+   "id": "amplified_range:d12",
+   "region": "amplified_range",
+   "members": [
+    "Foreigner",
+    "Joe Walsh"
+   ],
+   "seat": "Joe Walsh",
+   "suggested_name": "Walsh Summit"
+  },
+  {
+   "id": "amplified_range:d13",
+   "region": "amplified_range",
+   "members": [
+    "Kentavius Jones",
+    "Quinn Sullivan"
+   ],
+   "seat": "Kentavius Jones",
+   "suggested_name": "Jones Overdrive"
+  },
+  {
+   "id": "amplified_range:d14",
+   "region": "amplified_range",
+   "members": [
+    "Beck",
+    "Sir Chloe"
+   ],
+   "seat": "Beck",
+   "suggested_name": "Beck Ridge"
+  },
+  {
+   "id": "amplified_range:d2",
+   "region": "amplified_range",
+   "members": [
     "Buddy Guy",
     "Christone 'Kingfish' Ingram",
     "Dylan Triplett",
@@ -2514,74 +2587,34 @@
     "Zakk Wylde"
    ],
    "seat": "Kenny Wayne Shepherd",
-   "suggested_name": "Shepherd Pass"
-  },
-  {
-   "id": "amplified_range:d10",
-   "region": "amplified_range",
-   "members": [
-    "Jimmie Vaughan",
-    "The Fabulous Thunderbirds"
-   ],
-   "seat": "Jimmie Vaughan",
-   "suggested_name": "Vaughan Crag"
-  },
-  {
-   "id": "amplified_range:d11",
-   "region": "amplified_range",
-   "members": [
-    "Foreigner",
-    "Joe Walsh"
-   ],
-   "seat": "Joe Walsh",
-   "suggested_name": "Walsh Pass"
-  },
-  {
-   "id": "amplified_range:d12",
-   "region": "amplified_range",
-   "members": [
-    "Kentavius Jones",
-    "Quinn Sullivan"
-   ],
-   "seat": "Kentavius Jones",
-   "suggested_name": "Jones Summit"
-  },
-  {
-   "id": "amplified_range:d13",
-   "region": "amplified_range",
-   "members": [
-    "Beck",
-    "Sir Chloe"
-   ],
-   "seat": "Beck",
-   "suggested_name": "Beck Overdrive"
-  },
-  {
-   "id": "amplified_range:d2",
-   "region": "amplified_range",
-   "members": [
-    "Bernard Allison",
-    "Caitlin Krisko & The Broadcast",
-    "Canned Heat",
-    "GA-20",
-    "Joanna Connor",
-    "Lightnin' Malcolm",
-    "Mitch Ryder",
-    "Scott Tournet",
-    "Sue Foley",
-    "Sue Foley & GA-20"
-   ],
-   "seat": "Samantha Fish",
-   "suggested_name": "Fish Summit"
+   "suggested_name": "Shepherd Summit"
   },
   {
    "id": "amplified_range:d3",
    "region": "amplified_range",
    "members": [
+    "Billy Gibbons",
+    "Blackberry Smoke",
+    "Bywater Call",
+    "Eddie 9V",
+    "JJ Grey & Mofro",
+    "Joanne Shaw Taylor",
+    "Larry McCray",
+    "Leroy from the North",
+    "Robert Jon & The Wreck",
+    "The Record Company",
+    "ZZ Top"
+   ],
+   "seat": "Joanne Shaw Taylor",
+   "suggested_name": "Taylor Overdrive"
+  },
+  {
+   "id": "amplified_range:d4",
+   "region": "amplified_range",
+   "members": [
     "Albert Castiglia",
     "Albert Cummings",
     "Altered Five Blues Band",
-    "Ana Popović",
     "Gabe Stillman",
     "Kirk Fletcher",
     "Robben Ford",
@@ -2590,47 +2623,36 @@
     "Walter Trout"
    ],
    "seat": "Walter Trout",
-   "suggested_name": "Trout Overdrive"
-  },
-  {
-   "id": "amplified_range:d4",
-   "region": "amplified_range",
-   "members": [
-    "Artur Menezes",
-    "Beth Hart",
-    "Billy Gibbons",
-    "Eric Gales",
-    "J & The Causeways",
-    "Jackie Venson",
-    "Joanne Shaw Taylor",
-    "Joe Bonamassa",
-    "Larry McCray",
-    "Orianthi",
-    "Robert Cray Band",
-    "Shaw Davis & The Black Ties",
-    "Soul Miners Union",
-    "ZZ Top"
-   ],
-   "seat": "Joanne Shaw Taylor",
-   "suggested_name": "Taylor Ridge"
+   "suggested_name": "Trout Ridge"
   },
   {
    "id": "amplified_range:d5",
    "region": "amplified_range",
    "members": [
-    "Blackberry Smoke",
-    "Bywater Call",
-    "Eddie 9V",
-    "JJ Grey & Mofro",
-    "Leroy from the North",
-    "Robert Jon & The Wreck",
-    "The Record Company"
+    "Artur Menezes",
+    "Eric Gales",
+    "J & The Causeways",
+    "Jackie Venson",
+    "Joe Bonamassa",
+    "Robert Cray Band",
+    "Shaw Davis & The Black Ties",
+    "Soul Miners Union"
    ],
-   "seat": "Gov't Mule",
-   "suggested_name": "Mule Crag"
+   "seat": "Joe Bonamassa",
+   "suggested_name": "Bonamassa Crag"
   },
   {
    "id": "amplified_range:d6",
+   "region": "amplified_range",
+   "members": [
+    "Ally Venable Band",
+    "Ana Popović"
+   ],
+   "seat": "Ana Popović",
+   "suggested_name": "Popovi Pass"
+  },
+  {
+   "id": "amplified_range:d7",
    "region": "amplified_range",
    "members": [
     "Peter Gabriel",
@@ -2638,10 +2660,10 @@
     "Sting"
    ],
    "seat": "Peter Gabriel",
-   "suggested_name": "Gabriel Pass"
+   "suggested_name": "Gabriel Summit"
   },
   {
-   "id": "amplified_range:d7",
+   "id": "amplified_range:d8",
    "region": "amplified_range",
    "members": [
     "Barenaked Ladies",
@@ -2649,28 +2671,17 @@
     "Sugar Ray"
    ],
    "seat": "Sugar Ray",
-   "suggested_name": "Ray Summit"
+   "suggested_name": "Ray Overdrive"
   },
   {
-   "id": "amplified_range:d8",
+   "id": "amplified_range:d9",
    "region": "amplified_range",
    "members": [
     "Eric Clapton",
     "Mark Knopfler"
    ],
    "seat": "Mark Knopfler",
-   "suggested_name": "Knopfler Overdrive"
-  },
-  {
-   "id": "amplified_range:d9",
-   "region": "amplified_range",
-   "members": [
-    "Modest Mouse",
-    "Pixies",
-    "Violent Femmes"
-   ],
-   "seat": "Pixies",
-   "suggested_name": "Pixies Ridge"
+   "suggested_name": "Knopfler Ridge"
   },
   {
    "id": "amplified_range:outskirts",
@@ -3507,10 +3518,10 @@
    "id": 7,
    "name": "Albert Castiglia",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d4",
    "size": "city",
    "auto_size": "city",
-   "score": 17.2,
+   "score": 14.2,
    "xy": [
     687.3,
     363.8
@@ -3521,7 +3532,7 @@
    ],
    "flags": {},
    "src": "history pass: seen as support",
-   "times_seen": 4,
+   "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
@@ -3529,7 +3540,7 @@
    "id": 8,
    "name": "Albert Cummings",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d4",
    "size": "town",
    "auto_size": "town",
    "score": 11.4,
@@ -3648,7 +3659,7 @@
    "name": "Ally Venable Band",
    "label": "Ally Venable",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d6",
    "size": "city",
    "auto_size": "city",
    "score": 26.7,
@@ -3696,7 +3707,7 @@
    "name": "Altered Five Blues Band",
    "label": "Altered Five",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d4",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 1.0,
@@ -3786,7 +3797,7 @@
    "id": 21,
    "name": "Ana Popović",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d6",
    "size": "city",
    "auto_size": "city",
    "score": 17.4,
@@ -3809,9 +3820,9 @@
    "name": "Anders Osborne",
    "region": "river_port",
    "district": "river_port:outskirts",
-   "size": "town",
-   "auto_size": "town",
-   "score": 8.0,
+   "size": "village",
+   "auto_size": "village",
+   "score": 5.0,
    "xy": [
     675.5,
     565.2
@@ -3822,7 +3833,7 @@
    ],
    "flags": {},
    "src": "",
-   "times_seen": 2,
+   "times_seen": 1,
    "vip": 0,
    "tier": "Medium-Strong"
   },
@@ -4013,7 +4024,7 @@
    "id": 32,
    "name": "Artur Menezes",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d5",
    "size": "village",
    "auto_size": "village",
    "score": 4.0,
@@ -4079,7 +4090,7 @@
    "id": 37,
    "name": "Barenaked Ladies",
    "region": "amplified_range",
-   "district": "amplified_range:d7",
+   "district": "amplified_range:d8",
    "size": "village",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -4123,7 +4134,7 @@
    "id": 40,
    "name": "Beck",
    "region": "amplified_range",
-   "district": "amplified_range:d13",
+   "district": "amplified_range:d14",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -4189,7 +4200,7 @@
    "id": 43,
    "name": "Bernard Allison",
    "region": "amplified_range",
-   "district": "amplified_range:d2",
+   "district": "amplified_range:d1",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -4211,7 +4222,7 @@
    "id": 44,
    "name": "Beth Hart",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d1",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 5.1,
@@ -4279,7 +4290,7 @@
    "id": 48,
    "name": "Billy Gibbons",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d3",
    "size": "town",
    "auto_size": "town",
    "score": 8.0,
@@ -4350,7 +4361,7 @@
    "id": 51,
    "name": "Blackberry Smoke",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "village",
    "auto_size": "village",
    "score": 4.0,
@@ -4692,7 +4703,7 @@
    "id": 69,
    "name": "Buddy Guy",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "town",
    "auto_size": "town",
    "score": 11.0,
@@ -4739,7 +4750,7 @@
    "id": 72,
    "name": "Bywater Call",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "town",
    "auto_size": "town",
    "score": 9.0,
@@ -4786,7 +4797,7 @@
    "name": "Caitlin Krisko & The Broadcast",
    "label": "Caitlin Krisko",
    "region": "amplified_range",
-   "district": "amplified_range:d2",
+   "district": "amplified_range:d1",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 1.0,
@@ -4810,7 +4821,7 @@
    "id": 76,
    "name": "Canned Heat",
    "region": "amplified_range",
-   "district": "amplified_range:d2",
+   "district": "amplified_range:d1",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -5104,7 +5115,7 @@
    "name": "Christone 'Kingfish' Ingram",
    "label": "Kingfish",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "capital",
    "auto_size": "capital",
    "score": 29.8,
@@ -5723,7 +5734,7 @@
    "id": 127,
    "name": "Dylan Triplett",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "village",
    "auto_size": "town",
    "score": 8.0,
@@ -5767,7 +5778,7 @@
    "id": 129,
    "name": "Eddie 9V",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "village",
    "auto_size": "village",
    "score": 4.0,
@@ -5907,7 +5918,7 @@
    "id": 135,
    "name": "Eric Clapton",
    "region": "amplified_range",
-   "district": "amplified_range:d8",
+   "district": "amplified_range:d9",
    "size": "village",
    "auto_size": "waystation",
    "score": 2.0,
@@ -5932,7 +5943,7 @@
    "id": 136,
    "name": "Eric Gales",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d5",
    "size": "city",
    "auto_size": "city",
    "score": 17.4,
@@ -6090,7 +6101,7 @@
    "id": 146,
    "name": "Fastball",
    "region": "amplified_range",
-   "district": "amplified_range:d7",
+   "district": "amplified_range:d8",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -6112,7 +6123,7 @@
    "id": 452,
    "name": "Foreigner",
    "region": "amplified_range",
-   "district": "amplified_range:d11",
+   "district": "amplified_range:d12",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -6181,7 +6192,7 @@
    "id": 150,
    "name": "GA-20",
    "region": "amplified_range",
-   "district": "amplified_range:d2",
+   "district": "amplified_range:d1",
    "size": "town",
    "auto_size": "town",
    "score": 6.5,
@@ -6203,7 +6214,7 @@
    "id": 151,
    "name": "Gabe Stillman",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d4",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -6293,7 +6304,7 @@
    "id": 155,
    "name": "Gary Clark Jr.",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "town",
    "auto_size": "town",
    "score": 9.0,
@@ -6315,7 +6326,7 @@
    "id": 156,
    "name": "Gary Hoey",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 1.0,
@@ -6709,7 +6720,7 @@
    "id": 174,
    "name": "Henri Brown",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -6893,7 +6904,7 @@
    "name": "J & The Causeways",
    "label": "Causeways",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d5",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -6938,7 +6949,7 @@
    "name": "JJ Grey & Mofro",
    "label": "JJ Grey",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "town",
    "auto_size": "town",
    "score": 9.0,
@@ -6984,7 +6995,7 @@
    "id": 190,
    "name": "Jackie Venson",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d5",
    "size": "city",
    "auto_size": "city",
    "score": 14.8,
@@ -7256,7 +7267,7 @@
    "id": 206,
    "name": "Jimmie Vaughan",
    "region": "amplified_range",
-   "district": "amplified_range:d10",
+   "district": "amplified_range:d11",
    "size": "town",
    "auto_size": "town",
    "score": 6.0,
@@ -7352,7 +7363,7 @@
    "id": 210,
    "name": "Joanna Connor",
    "region": "amplified_range",
-   "district": "amplified_range:d2",
+   "district": "amplified_range:d1",
    "size": "village",
    "auto_size": "waystation",
    "score": 3.0,
@@ -7376,7 +7387,7 @@
    "id": 211,
    "name": "Joanne Shaw Taylor",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d3",
    "size": "town",
    "auto_size": "town",
    "score": 11.1,
@@ -7420,7 +7431,7 @@
    "id": 213,
    "name": "Joe Bonamassa",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d5",
    "size": "town",
    "auto_size": "town",
    "score": 6.0,
@@ -7442,10 +7453,10 @@
    "id": 214,
    "name": "Joe Satriani",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
-   "size": "town",
-   "auto_size": "town",
-   "score": 6.0,
+   "district": "amplified_range:d2",
+   "size": "hamlet",
+   "auto_size": "hamlet",
+   "score": 3.0,
    "xy": [
     822.3,
     194.8
@@ -7456,7 +7467,7 @@
    ],
    "flags": {},
    "src": "",
-   "times_seen": 2,
+   "times_seen": 1,
    "vip": 0,
    "tier": null
   },
@@ -7464,7 +7475,7 @@
    "id": 453,
    "name": "Joe Walsh",
    "region": "amplified_range",
-   "district": "amplified_range:d11",
+   "district": "amplified_range:d12",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -8005,7 +8016,7 @@
    "id": 239,
    "name": "Kenny Wayne Shepherd",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "city",
    "auto_size": "city",
    "score": 12.0,
@@ -8050,7 +8061,7 @@
    "id": 241,
    "name": "Kentavius Jones",
    "region": "amplified_range",
-   "district": "amplified_range:d12",
+   "district": "amplified_range:d13",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -8141,7 +8152,7 @@
    "id": 245,
    "name": "Kirk Fletcher",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d4",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 1.0,
@@ -8275,7 +8286,7 @@
    "id": 252,
    "name": "Larry McCray",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d3",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 2.0,
@@ -8299,7 +8310,7 @@
    "id": 254,
    "name": "Leroy from the North",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -8367,7 +8378,7 @@
    "id": 257,
    "name": "Lightnin' Malcolm",
    "region": "amplified_range",
-   "district": "amplified_range:d2",
+   "district": "amplified_range:d1",
    "size": "village",
    "auto_size": "village",
    "score": 4.0,
@@ -8732,7 +8743,7 @@
    "id": 277,
    "name": "Marcus King",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "town",
    "auto_size": "town",
    "score": 6.0,
@@ -8798,7 +8809,7 @@
    "id": 280,
    "name": "Mark Knopfler",
    "region": "amplified_range",
-   "district": "amplified_range:d8",
+   "district": "amplified_range:d9",
    "size": "town",
    "auto_size": "town",
    "score": 9.0,
@@ -8867,7 +8878,7 @@
    "id": 284,
    "name": "Mato Nanji",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -8985,7 +8996,7 @@
    "district": "slide_foothills:outskirts",
    "size": "city",
    "auto_size": "city",
-   "score": 15.0,
+   "score": 12.0,
    "xy": [
     672.6,
     362.1
@@ -8996,7 +9007,7 @@
    ],
    "flags": {},
    "src": "history pass: seen as support",
-   "times_seen": 4,
+   "times_seen": 3,
    "vip": 0,
    "tier": "Strong"
   },
@@ -9028,7 +9039,7 @@
    "id": 291,
    "name": "Mitch Ryder",
    "region": "amplified_range",
-   "district": "amplified_range:d2",
+   "district": "amplified_range:d1",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -9077,7 +9088,7 @@
    "id": 292,
    "name": "Modest Mouse",
    "region": "amplified_range",
-   "district": "amplified_range:d9",
+   "district": "amplified_range:d10",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -9462,7 +9473,7 @@
    "id": 313,
    "name": "Orianthi",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d1",
    "size": "town",
    "auto_size": "town",
    "score": 6.0,
@@ -9554,7 +9565,7 @@
    "id": 317,
    "name": "Peter Gabriel",
    "region": "amplified_range",
-   "district": "amplified_range:d6",
+   "district": "amplified_range:d7",
    "size": "city",
    "auto_size": "city",
    "score": 18.0,
@@ -9626,7 +9637,7 @@
    "id": 322,
    "name": "Pixies",
    "region": "amplified_range",
-   "district": "amplified_range:d9",
+   "district": "amplified_range:d10",
    "size": "village",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -9718,7 +9729,7 @@
    "id": 326,
    "name": "Quinn Sullivan",
    "region": "amplified_range",
-   "district": "amplified_range:d12",
+   "district": "amplified_range:d13",
    "size": "village",
    "auto_size": "village",
    "score": 4.0,
@@ -9875,7 +9886,7 @@
    "id": 337,
    "name": "Robben Ford",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d4",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 2.0,
@@ -9900,7 +9911,7 @@
    "name": "Robert Cray Band",
    "label": "Robert Cray",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d5",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -9925,7 +9936,7 @@
    "name": "Robert Jon & The Wreck",
    "label": "Robert Jon",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "town",
    "auto_size": "town",
    "score": 6.0,
@@ -9969,7 +9980,7 @@
    "id": 342,
    "name": "Roger Waters",
    "region": "amplified_range",
-   "district": "amplified_range:d6",
+   "district": "amplified_range:d7",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -10170,7 +10181,7 @@
    "id": 357,
    "name": "Scott Tournet",
    "region": "amplified_range",
-   "district": "amplified_range:d2",
+   "district": "amplified_range:d1",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -10259,7 +10270,7 @@
    "name": "Shaw Davis & The Black Ties",
    "label": "Black Ties",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d5",
    "size": "town",
    "auto_size": "town",
    "score": 8.2,
@@ -10393,7 +10404,7 @@
    "id": 370,
    "name": "Sir Chloe",
    "region": "amplified_range",
-   "district": "amplified_range:d13",
+   "district": "amplified_range:d14",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -10525,7 +10536,7 @@
    "id": 376,
    "name": "Soul Miners Union",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d5",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -10706,7 +10717,7 @@
    "id": 386,
    "name": "Steve Miller Band",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "village",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -10730,10 +10741,10 @@
    "id": 387,
    "name": "Steve Vai",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "town",
    "auto_size": "town",
-   "score": 9.0,
+   "score": 6.0,
    "xy": [
     823.9,
     189.2
@@ -10744,7 +10755,7 @@
    ],
    "flags": {},
    "src": "",
-   "times_seen": 2,
+   "times_seen": 1,
    "vip": 0,
    "tier": "Strong"
   },
@@ -10774,7 +10785,7 @@
    "id": 454,
    "name": "Sting",
    "region": "amplified_range",
-   "district": "amplified_range:d6",
+   "district": "amplified_range:d7",
    "size": "city",
    "auto_size": "city",
    "score": 12.0,
@@ -10799,7 +10810,7 @@
    "id": 389,
    "name": "Sue Foley",
    "region": "amplified_range",
-   "district": "amplified_range:d2",
+   "district": "amplified_range:d1",
    "size": "city",
    "auto_size": "city",
    "score": 22.9,
@@ -10820,34 +10831,10 @@
    "tier": "Strong"
   },
   {
-   "id": 390,
-   "name": "Sue Foley & GA-20",
-   "region": "amplified_range",
-   "district": "amplified_range:d2",
-   "size": "village",
-   "auto_size": "village",
-   "score": 5.2,
-   "xy": [
-    718.6,
-    281.7
-   ],
-   "region_uv": [
-    0.2961,
-    0.8067
-   ],
-   "flags": {
-    "unpinned": true
-   },
-   "src": "history pass: seen as support",
-   "times_seen": 1,
-   "vip": 0,
-   "tier": null
-  },
-  {
    "id": 391,
    "name": "Sugar Ray",
    "region": "amplified_range",
-   "district": "amplified_range:d7",
+   "district": "amplified_range:d8",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -10986,7 +10973,7 @@
    "district": "river_port:override",
    "size": "city",
    "auto_size": "city",
-   "score": 21.0,
+   "score": 18.0,
    "xy": [
     665.7,
     559.6
@@ -10997,7 +10984,7 @@
    ],
    "flags": {},
    "src": "history pass: seen as support",
-   "times_seen": 6,
+   "times_seen": 5,
    "vip": 0,
    "tier": "Strong"
   },
@@ -11396,7 +11383,7 @@
    "name": "The Fabulous Thunderbirds",
    "label": "Thunderbirds",
    "region": "amplified_range",
-   "district": "amplified_range:d10",
+   "district": "amplified_range:d11",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 2.0,
@@ -11674,7 +11661,7 @@
    "name": "The Record Company",
    "label": "Record Company",
    "region": "amplified_range",
-   "district": "amplified_range:d5",
+   "district": "amplified_range:d3",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 1.0,
@@ -11976,7 +11963,7 @@
    "id": 410,
    "name": "Tinsley Ellis",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d4",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 2.0,
@@ -12001,7 +11988,7 @@
    "name": "Tommy Castro & the Painkillers",
    "label": "Tommy Castro",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d4",
    "size": "village",
    "auto_size": "village",
    "score": 5.2,
@@ -12296,7 +12283,7 @@
    "id": 425,
    "name": "Violent Femmes",
    "region": "amplified_range",
-   "district": "amplified_range:d9",
+   "district": "amplified_range:d10",
    "size": "village",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -12318,7 +12305,7 @@
    "id": 428,
    "name": "Walter Trout",
    "region": "amplified_range",
-   "district": "amplified_range:d3",
+   "district": "amplified_range:d4",
    "size": "town",
    "auto_size": "town",
    "score": 6.0,
@@ -12522,7 +12509,7 @@
    "id": 442,
    "name": "Yutzi",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -12566,7 +12553,7 @@
    "id": 450,
    "name": "ZZ Top",
    "region": "amplified_range",
-   "district": "amplified_range:d4",
+   "district": "amplified_range:d3",
    "size": "village",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -12656,7 +12643,7 @@
    "id": 447,
    "name": "Zakk Wylde",
    "region": "amplified_range",
-   "district": "amplified_range:d1",
+   "district": "amplified_range:d2",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -13747,12 +13734,6 @@
   },
   {
    "a": "Carolyn Wonderland",
-   "b": "Sue Foley & GA-20",
-   "cls": "trail",
-   "crossRegion": true
-  },
-  {
-   "a": "Carolyn Wonderland",
    "b": "Tab Benoit",
    "cls": "trail",
    "crossRegion": true
@@ -14299,7 +14280,7 @@
   },
   {
    "a": "GA-20",
-   "b": "Sue Foley & GA-20",
+   "b": "Sue Foley",
    "cls": "road",
    "crossRegion": false
   },
@@ -14726,12 +14707,6 @@
   {
    "a": "Joanna Connor",
    "b": "Sue Foley",
-   "cls": "trail",
-   "crossRegion": false
-  },
-  {
-   "a": "Joanna Connor",
-   "b": "Sue Foley & GA-20",
    "cls": "trail",
    "crossRegion": false
   },
@@ -15589,12 +15564,6 @@
   },
   {
    "a": "Samantha Fish",
-   "b": "Sue Foley & GA-20",
-   "cls": "trail",
-   "crossRegion": true
-  },
-  {
-   "a": "Samantha Fish",
    "b": "Tab Benoit",
    "cls": "trail",
    "crossRegion": true
@@ -15656,12 +15625,6 @@
   {
    "a": "Shemekia Copeland",
    "b": "Sue Foley",
-   "cls": "trail",
-   "crossRegion": true
-  },
-  {
-   "a": "Shemekia Copeland",
-   "b": "Sue Foley & GA-20",
    "cls": "trail",
    "crossRegion": true
   },
@@ -15772,12 +15735,6 @@
    "b": "The Lone Bellow",
    "cls": "river",
    "crossRegion": true
-  },
-  {
-   "a": "Sue Foley",
-   "b": "Sue Foley & GA-20",
-   "cls": "road",
-   "crossRegion": false
   },
   {
    "a": "Sue Foley",
