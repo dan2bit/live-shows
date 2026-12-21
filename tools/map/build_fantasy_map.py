@@ -1582,6 +1582,9 @@ out = {
              "passed": sorted(PASSED),
              "merged": dict(sorted(MERGES.items())),
              "suppressed": sorted(SUPPRESSED_CREDIT),
+             # pinned outside their polygon on purpose; map.html re-derives stray
+             # from the live pins and must skip these the way the builder does
+             "stray_exempt": sorted(STRAY_EXEMPT),
              "pins_hash": hashlib.md5((SCRIPT_DIR / "edits" / "pins.json").read_bytes()).hexdigest()[:10]
                           if (SCRIPT_DIR / "edits" / "pins.json").exists() else None,
              "overrides_hash": hashlib.md5((SCRIPT_DIR / "edits" / "map_overrides.json").read_bytes()).hexdigest()[:10]

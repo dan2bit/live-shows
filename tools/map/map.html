@@ -690,6 +690,9 @@
   const HULL=Object.fromEntries(data.regions.map(r=>[r.id,r.hull]));
   const inPoly=(x,y,poly)=>{let inside=false;for(let i=0;i<poly.length;i++){const [x1,y1]=poly[i?i-1:poly.length-1],[x2,y2]=poly[i];
     if((y1>y)!==(y2>y)&&x<x1+(y-y1)*(x2-x1)/(y2-y1))inside=!inside;}return inside;};
+  // Pinned outside their polygon on purpose (the builder's STRAY_EXEMPT, via meta): never stray.
+  const STRAY_EXEMPT=new Set((data.meta&&data.meta.stray_exempt)||[]);
+  const isStray=st=>{const h=HULL[st.region];return !!h&&!STRAY_EXEMPT.has(st.name)&&!inPoly(st.xy[0],st.xy[1],h);};
   // pins.json is position truth and the placement flags follow it: a pin saved after the
   // last rebuild places the settlement now, so re-derive unpinned/stray from the live file
   for(const st of data.settlements){
@@ -698,8 +701,7 @@
     st.flags=st.flags||{};
     if(st.region==='outer_isles')continue;
     if(p){delete st.flags.unplaced;delete st.flags.unpinned;
-      const h=HULL[st.region];
-      if(h&&!inPoly(st.xy[0],st.xy[1],h))st.flags.stray=true;else delete st.flags.stray;}
+      if(isStray(st))st.flags.stray=true;else delete st.flags.stray;}
     else if(!st.flags.unplaced)st.flags.unpinned=true;
   }
 
@@ -1452,8 +1454,7 @@
     pins[g.dataset.name]=[+xy[0].toFixed(1),+xy[1].toFixed(1)];
     st.xy=pins[g.dataset.name];
     delete st.flags.unplaced;delete st.flags.unpinned;
-    const h=HULL[st.region];
-    if(h&&!inPoly(st.xy[0],st.xy[1],h))st.flags.stray=true;else delete st.flags.stray;
+    if(isStray(st))st.flags.stray=true;else delete st.flags.stray;
     reflag(g);
     touch('pins',g.dataset.name);
   }

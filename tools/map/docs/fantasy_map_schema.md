@@ -83,7 +83,9 @@ render should ignore them: `unplaced` (staged in a ring by the builder; the posi
 meaningless until hand-placed), `unpinned` (builder-positioned with no pins.json entry, so
 the position can move on a rebuild), `stray` (pinned, but the pin lies outside the region's
 polygon; since a pin inside any polygon takes that polygon's region, only a pin outside every
-polygon can be stray). All three are mainland-only.
+polygon can be stray). All three are mainland-only. `meta.stray_exempt` lists the names
+pinned outside their polygon on purpose (Taj Farrant on Farrant Rock); neither the builder
+nor the page flags them.
 `legacy_shows`, present when the map's own ledger of pre-2021 shows (`edits/legacy_shows.tsv`)
 credits the act, is how many of its `times_seen` come from there; a settlement that exists
 only because of the ledger has `status` `legacy` in the index sense - no tags, no tier, region
