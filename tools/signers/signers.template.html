@@ -107,6 +107,15 @@
     border-bottom:1px solid var(--accent-dim);
   }
   .listen-top a:hover{border-bottom-color:var(--accent);}
+  /* Three links wrap on a phone: break between links, never inside one, and never
+     between the Spotify mark and its link. */
+  .listen-top{line-height:1.9;}
+  .listen-top a,.listen-pair{white-space:nowrap;}
+  /* Spotify's icon, unaltered, at its 21px minimum, white on this dark page - the same mark
+     and rules as .am-spot in artist-modal.css. It sits before the playlist link with clear
+     space around it and is itself a link to the playlist. Screen only, like the row. */
+  .listen-top a.listen-spot{border-bottom:0;display:inline-block;vertical-align:middle;line-height:0;margin-right:9px;}
+  .listen-spot span{display:inline-block;width:21px;height:21px;background:url(../static/spotify-icon-white.svg) center/contain no-repeat;}
   .listen-sep{font-family:var(--mono);font-size:13px;color:var(--text-dim);padding:0 .35em;}
   .stat-line{
     font-family:var(--mono);
@@ -246,7 +255,7 @@
       <img class="site-qr print-only" src="../{{SITE_QR}}" alt="QR code for redhat-bootlegs.net">
     </div>
     <h1>{{TITLE}}</h1>
-    <p class="listen-top screen-only"><a href="{{PLAYLIST_URL}}">Listen to the Playlist</a><span class="listen-sep">&middot;</span><a href="{{PRINT_PDF}}" target="_blank" rel="noopener" title="Single-page printable PDF">Print</a></p>
+    <p class="listen-top screen-only"><span class="listen-pair"><a class="listen-spot" href="{{PLAYLIST_URL}}" title="Open Spotify" aria-label="Open Spotify"><span aria-hidden="true"></span></a><a href="{{PLAYLIST_URL}}">Listen to the Playlist</a></span><span class="listen-sep">&middot;</span><wbr><a href="{{BANDCAMP_PLAYLIST_URL}}">Buy their Music</a><span class="listen-sep">&middot;</span><wbr><a href="{{PRINT_PDF}}" target="_blank" rel="noopener" title="Single-page printable PDF">Print</a></p>
     <p class="stat-line"><strong>{{COUNT}}</strong> signers, {{FIRST_DATE}} - {{LATEST_DATE}}</p>
   </header>
 

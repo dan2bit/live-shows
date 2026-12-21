@@ -412,6 +412,7 @@ def render(variant=None):
         "SITE_QR": cfg["site_qr"],
         "PLAYLIST_URL": html.escape(cfg["playlist_url"]),
         "PLAYLIST_URL_SHORT": html.escape(playlist_url_short),
+        "BANDCAMP_PLAYLIST_URL": html.escape(cfg["bandcamp_playlist_url"]),
         "PLAYLIST_QR": cfg["playlist_qr"],
         "PAGE_QR": cfg["page_qr"],
         "PAGE_URL_SHORT": html.escape(page_url_short),

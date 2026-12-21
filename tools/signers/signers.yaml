@@ -32,7 +32,8 @@ playlist_url: "https://open.spotify.com/playlist/16iFg2ws9smr9vGVNaI3FK"
 playlist_qr: static/hat-playlist-qr.svg
 
 # Bandcamp companion to the Spotify playlist above (#501). Built by hand in the
-# Bandcamp app from owned tracks; not rendered on the page and not behind a QR.
+# Bandcamp app from owned tracks; the web page's "Buy their Music" link. Not in
+# the print version and not behind a QR.
 # Re-verify steps: tools/research/web-src/scraping_tasks.md.
 bandcamp_playlist_url: "https://bandcamp.com/dan2bit/playlist/red-hat-signers"
 
