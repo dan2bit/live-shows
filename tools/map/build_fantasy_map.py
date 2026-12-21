@@ -432,6 +432,9 @@ SUPPRESSED_CREDIT = {   # co-bill -> principals; each principal gains the co-bil
     # have their own settlement, seen history, and pin).
     "Tab Benoit & Anders Osborne": ["Tab Benoit", "Anders Osborne"],
     "SatchVai Band": ["Joe Satriani", "Steve Vai"],
+    # Together for the Holidays (2026-12-15): GA-20 played the first set, Sue
+    # Foley the second. Both have a settlement and a pin of their own.
+    "Sue Foley & GA-20": ["Sue Foley", "GA-20"],
 }
 def _fold_seen(dst, src_meta):
     m_ = seen_meta.setdefault(dst, {"times_seen": 0, "vip": 0, "most_recent": ""})
@@ -457,10 +460,14 @@ for _gone, _keep in MERGES.items():
     records[_keep]["sources"] = sorted(set(records[_keep].get("sources", []))
                                        | set(records[_gone].get("sources", [])))
     records.pop(_gone); seen_meta.pop(_gone, None)
+# A principal whose artists.tsv row names the co-bill in Via has already been
+# credited with that show in its own Times Seen; folding again would count it twice.
+_via_of = {resolve(r["Artist"]): resolve((r.get("Via") or "").strip())
+           for r in tsv_rows(DATA / "artists.tsv") if (r.get("Via") or "").strip()}
 for _gone, _kin in SUPPRESSED_CREDIT.items():
     if _gone in records:
         for _k in _kin:
-            if _k in records:
+            if _k in records and _via_of.get(_k) != _gone:
                 _fold_seen(_k, seen_meta.get(_gone, {}))
         records.pop(_gone); seen_meta.pop(_gone, None)
 
@@ -1575,6 +1582,9 @@ out = {
              "passed": sorted(PASSED),
              "merged": dict(sorted(MERGES.items())),
              "suppressed": sorted(SUPPRESSED_CREDIT),
+             # pinned outside their polygon on purpose; map.html re-derives stray
+             # from the live pins and must skip these the way the builder does
+             "stray_exempt": sorted(STRAY_EXEMPT),
              "pins_hash": hashlib.md5((SCRIPT_DIR / "edits" / "pins.json").read_bytes()).hexdigest()[:10]
                           if (SCRIPT_DIR / "edits" / "pins.json").exists() else None,
              "overrides_hash": hashlib.md5((SCRIPT_DIR / "edits" / "map_overrides.json").read_bytes()).hexdigest()[:10]
