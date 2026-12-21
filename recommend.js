@@ -227,7 +227,7 @@ function recAck(r){
 function recKnownArtist(){
   var r=recState.candidate;
   var gift='';
-  if(r.spotify)gift+='<a class="ext-link" href="'+esc(r.spotify)+'" target="_blank">Spotify</a> ';
+  if(r.spotify)gift+='<a class="ext-link" href="'+esc(r.spotify)+'" target="_blank">Open Spotify</a> ';
   if(r.youtube)gift+='<a class="ext-link" href="'+esc(r.youtube)+'" target="_blank">YouTube</a>';
   recBody('<p class="rec-ack">'+recAck(r)+'</p>'
     +(gift?'<div style="margin-top:8px">'+gift+'</div>':'')
