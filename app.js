@@ -1384,13 +1384,14 @@ function renderShows(){
   document.getElementById('showsBadge').textContent=attended.length+'+'+upcoming.length;
   var upOrigIdx=upcoming.map(function(r){return currentRows.indexOf(r);});
   // Next-year split: once at least UPCOMING_SPLIT_MIN shows are already purchased for
-  // next year or later, those rows move to their own "Upcoming (YYYY)" tab. Rows are
+  // next year or later, those rows move to their own "Upcoming (YYYY)" tab. With no
+  // current-year shows left there is nothing to split, so it is one "Upcoming" tab. Rows are
   // rendered once over the whole list so the note-toggle ids (n-up-<i>) stay unique
   // across both tables.
   var _nextY=ATTENDED_YEAR+1;
   var _upYr=function(r){return parseInt((r['Show Date']||'').slice(0,4),10)||0;};
   var upLater=upcoming.filter(function(r){return _upYr(r)>=_nextY;});
-  var splitUp=upLater.length>=UPCOMING_SPLIT_MIN;
+  var splitUp=upLater.length>=UPCOMING_SPLIT_MIN&&upLater.length<upcoming.length;
   var uRowsHtml=upcoming.map(function(r,i){return authed?renderUpcomingRowAuthed(r,i,upOrigIdx[i]):renderUpcomingRowBystander(r,i);});
   var uTbody=uRowsHtml.filter(function(h,i){return!splitUp||_upYr(upcoming[i])<_nextY;}).join('');
   var uNextTbody=splitUp?uRowsHtml.filter(function(h,i){return _upYr(upcoming[i])>=_nextY;}).join(''):'';
