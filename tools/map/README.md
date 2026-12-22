@@ -161,6 +161,52 @@ Four boxes in two rows, all on by default:
 The boxes are display preferences only: they set `style.display` on a layer and
 never change the data, the settlement count, or what the editor saves.
 
+## Region and continent cards
+
+A second panel beside the plate, in the same paper and ink, with a close control on
+every card (Esc closes it too).
+
+- **Region card** - opens from a region's name on the map (view mode only; in edit mode
+  the name is a drag handle again), from that region's row on the continent card, or
+  from the flag on the plate. Outer Isles has no hull, so its name sits in open sea
+  northwest of the chain, placed in `edits/labels.json`.
+- **Continent card** - opens from the plate footer (`N Recorded Settlements`).
+
+Each region has a flag: `art/flags/<region id>.svg`, drawn 3:2 in the map's own colours with
+no lettering. A region card shows its flag to the right of the region name, and the plate
+shows the flag of a settlement's region to the right of the settlement name. The plate's
+flag opens that region's card. A region with no file simply shows no flag.
+
+Both show the population by size class. The capital counts among the cities and is named
+on its own line, so there are five classes: cities, towns, villages, hamlets, waystations.
+Counts follow the plate footer: every drawn settlement not excluded in the session.
+
+**On the rise** covers `meta.rise_year`, the year of the most recent attended show. The
+builder stamps each settlement seen that year with `rise`:
+
+| `rise.kind` | meaning |
+|---|---|
+| `founded` | first seen that year |
+| `grew` | seen before, and its computed size is a class above what the same rules give without that year's shows; `rise.from` is the earlier class |
+| `revisited` | seen again, same class |
+
+`rise.shows` is that year's bill credits. The earlier size holds today's follow tier and
+purchases fixed, so only shows and VIP nights move it; a VIP night is read from the VIP
+flag of an attended current row or a "VIP" mention in a history row's notes. A decreed
+capital and a size the builder does not compute (`SIZE_OVERRIDE`) never report as grown.
+Hand-set size overrides are not consulted: growth compares computed sizes.
+
+On a region card the three boxes are buttons, each opening its list in place (a box at
+zero is not clickable), with a link back. Until one is picked the space lists **Around the
+region**: up to six named places as `x settlements, y <largest size there>`. An area label
+(a coast, an island, a field) takes every settlement within 70 map units of its name; a
+water takes its reach, the same set the plate shows when the water's name is tapped. Areas
+and lakes list ahead of rivers and streams. A place is listed under the region most of
+its settlements belong to, and the counts overlap - they are a guide, not a partition.
+
+On the continent card the boxes are plain totals and the list is **Around the continent**:
+each region with the same count line, and each row opens that region's card.
+
 ## Passed shows
 
 A Pass row on the potentials list does not create settlements. An act whose only

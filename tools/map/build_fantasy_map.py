@@ -316,6 +316,7 @@ for r in tsv_rows(DATA / "artists.tsv"):
             "times_seen": int(r.get("Times Seen") or 0),
             "vip": int(r.get("VIP Count") or 0),
             "most_recent": r.get("Most Recent Seen") or r.get("First Seen") or "",
+            "first": r.get("First Seen") or "",
         }
 
 # Map labels. data/artist_display.tsv (Canonical | Medium | Short) is shared with
@@ -361,7 +362,7 @@ def _attended_rows():
     for _hr in tsv_rows(DATA / "live_shows_current.tsv"):
         if (_hr.get("Status") or "").strip().lower() == "attended":
             yield _hr, _hr.get("Supporting Artist")
-_hist_seen = defaultdict(lambda: {"n": 0, "last": "", "bills": []})
+_hist_seen = defaultdict(lambda: {"n": 0, "first": "", "last": "", "bills": []})
 for _hr, _sup in _attended_rows():
     _hd = (_hr.get("Show Date") or "")[:10]
     _head = (_hr.get("Artist") or "").strip()
@@ -371,11 +372,12 @@ for _hr, _sup in _attended_rows():
             if _c:
                 _hist_seen[_c]["n"] += 1
                 _hist_seen[_c]["last"] = max(_hist_seen[_c]["last"], _hd)
+                _hist_seen[_c]["first"] = min(_hist_seen[_c]["first"] or _hd, _hd)
                 if _support and _head:
                     _hist_seen[_c]["bills"].append((_hd, _head))
 for _c, _hv in _hist_seen.items():
     if _c not in seen_meta:
-        seen_meta[_c] = {"times_seen": _hv["n"], "vip": 0,
+        seen_meta[_c] = {"times_seen": _hv["n"], "vip": 0, "first": _hv["first"],
                          "most_recent": _hv["last"], "via_history": True, "bills": _hv["bills"]}
 
 # ---- the legacy ledger: shows from before the history TSVs begin (issue 468) ----
@@ -441,6 +443,9 @@ def _fold_seen(dst, src_meta):
     m_["times_seen"] = m_.get("times_seen", 0) + src_meta.get("times_seen", 0)
     m_["vip"] = m_.get("vip", 0) + src_meta.get("vip", 0)
     m_["most_recent"] = max(m_.get("most_recent", ""), src_meta.get("most_recent", ""))
+    _firsts = [f for f in (m_.get("first", ""), src_meta.get("first", "")) if f]
+    if _firsts:
+        m_["first"] = min(_firsts)
 for _gone, _keep in MERGES.items():
     if _gone not in records:
         continue
@@ -470,6 +475,33 @@ for _gone, _kin in SUPPRESSED_CREDIT.items():
             if _k in records and _via_of.get(_k) != _gone:
                 _fold_seen(_k, seen_meta.get(_gone, {}))
         records.pop(_gone); seen_meta.pop(_gone, None)
+
+# ---- on the rise: the latest show year, per act (the map's region and continent cards) ----
+# RISE_YEAR is the year of the most recent attended show. YEAR_SEEN counts that year's
+# bill credits per settlement: a merged name credits its survivor and a suppressed
+# co-bill credits its principals, the same folds as above. YEAR_VIP counts the VIP
+# nights among them, headliner only, read from the VIP flag of an attended current row
+# or a "VIP" mention in a history row's notes (history rows carry no VIP column).
+_att_rows = [((_hr.get("Show Date") or "")[:10], _hr, _sup) for _hr, _sup in _attended_rows()]
+RISE_YEAR = max((_d[:4] for _d, _, _ in _att_rows if _d[:4].isdigit()), default="")
+YEAR_SEEN, YEAR_VIP = defaultdict(int), defaultdict(int)
+def _rise_targets(tok):
+    c = resolve(tok)
+    if not c:
+        return []
+    c = MERGES.get(c, c)
+    return SUPPRESSED_CREDIT.get(c, [c])
+for _d, _hr, _sup in _att_rows:
+    if not RISE_YEAR or _d[:4] != RISE_YEAR:
+        continue
+    _vip_night = ((_hr.get("VIP") or "").strip().upper() == "Y"
+                  or "VIP" in (_hr.get("Notes / Memories") or ""))
+    for _cell, _support in ((_hr.get("Artist"), False), (_sup, True)):
+        for _tok in _hist_tokens(_cell):
+            for _c in _rise_targets(_tok):
+                YEAR_SEEN[_c] += 1
+                if _vip_night and not _support:
+                    YEAR_VIP[_c] += 1
 
 # ---------------------------------------------------------------- edges
 edges = {}  # frozenset({a,b}) -> class (strongest wins: road/river > bridge > trail)
@@ -1378,6 +1410,43 @@ for did in [d_ for d_, dd in districts.items()
             if dd["region"] == "outer_isles" and not dd["members"]]:
     del districts[did]
 
+# On the rise. A settlement seen in RISE_YEAR is one of three things: "founded" (first
+# seen that year), "grew" (seen before, and its computed size is a class above what the
+# same rules give without that year's shows) or "revisited" (seen again, same class).
+# The earlier size holds today's follow tier and purchases fixed, so only shows and VIP
+# nights move it. Capital counts as city here, as it does on the cards. A size the
+# builder does not compute (SIZE_OVERRIDE: a discovered add, a fast-track town) is never
+# reported as grown, and neither is a capital that holds its seat by decree.
+RISE_STEP = {"waystation": 0, "hamlet": 1, "village": 2, "town": 3, "city": 4, "capital": 4}
+def rise_of(c, auto_size):
+    m = seen_meta.get(c, {})
+    ts = m.get("times_seen", 0)
+    if not RISE_YEAR or not ts:
+        return None
+    if not (YEAR_SEEN.get(c, 0) or (m.get("most_recent") or "")[:4] == RISE_YEAR):
+        return None
+    shows = max(min(YEAR_SEEN.get(c, 0), ts), 1)
+    first = (m.get("first") or "")[:4]
+    pre = ts - shows
+    if c in LEGACY or (first and first < RISE_YEAR):
+        pre = max(pre, 1)
+    elif first == RISE_YEAR:
+        pre = 0
+    if pre <= 0:
+        return {"kind": "founded", "shows": shows}
+    if c in SIZE_OVERRIDE or c in DECREED.values():   # a decreed seat is held, not earned
+        return {"kind": "revisited", "shows": shows}
+    earned = (3 * min(pre, 8) + 2 * max(m.get("vip", 0) - YEAR_VIP.get(c, 0), 0)
+              + TIER_SCORE.get(records[c].get("tier"), 0))
+    if earned >= 12:
+        prev = "city"
+    else:
+        s_prev = earned + (score(c) - shows_score(c))
+        prev = "town" if s_prev >= 6 else "village" if s_prev >= 3.5 else "hamlet"
+    if RISE_STEP[auto_size] > RISE_STEP[prev]:
+        return {"kind": "grew", "from": prev, "shows": shows}
+    return {"kind": "revisited", "shows": shows}
+
 settlements = []
 reg_max = {reg: max((shows_score(c) for c in records if region_of[c] == reg), default=0)
            for reg in REGIONS}
@@ -1410,6 +1479,7 @@ for c in sorted(records):
         "times_seen": m.get("times_seen", 0), "vip": m.get("vip", 0),
         "tier": records[c].get("tier"),
         **({"legacy_shows": LEGACY[c]["n"]} if c in LEGACY else {}),
+        **({"rise": _rise} if (_rise := rise_of(c, auto_size)) else {}),
     })
 
 # ---- override audit: is each size override still doing what it was saved to do? ----
@@ -1574,6 +1644,7 @@ out = {
     ],
     "island_labels": [{"name": nm_, "xy": xy_} for nm_, xy_ in LABELS["islands"].items()],
     "meta": {"generated_from": idx.get("generated"), "seed": RNG_SEED,
+             "rise_year": RISE_YEAR,   # the year the cards' "on the rise" counts cover
              # roster names that are NOT settlements on purpose: the map page's
              # staleness banner subtracts these before calling the map "behind"
              # passed-show acts are listed with the exclusions for that banner,
