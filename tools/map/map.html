@@ -1086,12 +1086,14 @@
 
   // regions: padded hulls + ghost labels
   for(const r of data.regions){
-    if(!r.hull)continue;
-    const p=document.createElementNS(NS,'path');
-    p.setAttribute('d','M'+r.hull.map(pt=>pt.join(',')).join(' L')+' Z');
-    p.setAttribute('class','region-hull');
-    p.style.setProperty('--tint',TINT[r.id]||'var(--ink)');
-    gRegions.appendChild(p);
+    // A region with no hull (the Outer Isles, scattered offshore) still gets its name.
+    if(r.hull){
+      const p=document.createElementNS(NS,'path');
+      p.setAttribute('d','M'+r.hull.map(pt=>pt.join(',')).join(' L')+' Z');
+      p.setAttribute('class','region-hull');
+      p.style.setProperty('--tint',TINT[r.id]||'var(--ink)');
+      gRegions.appendChild(p);
+    }
     const t=document.createElementNS(NS,'text');
     const lr=(LBL.regions||{})[r.id]||{};
     const lx=(lr.xy||r.label_xy||r.anchor);

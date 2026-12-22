@@ -167,16 +167,16 @@ A second panel beside the plate, in the same paper and ink, with a close control
 every card (Esc closes it too).
 
 - **Region card** - opens from a region's name on the map (view mode only; in edit mode
-  the name is a drag handle again) or from that region's row on the continent card.
-  Outer Isles has no name on the map, so its card opens from the continent card or from
-  the flag on the plate.
+  the name is a drag handle again), from that region's row on the continent card, or
+  from the flag on the plate. Outer Isles has no hull, so its name sits in open sea
+  northwest of the chain, placed in `edits/labels.json`.
 - **Continent card** - opens from the plate footer (`N Recorded Settlements`).
 
 Each region has a flag: a `<symbol id="flag-<region id>">` in `map.html`, drawn 3:2 in the
 map's own colours with no lettering. A region card shows its flag to the right of the region
 name, and the plate shows the flag of a settlement's region to the right of the settlement
-name. The plate's flag opens that region's card, which is also the one route to the Outer
-Isles card from the map itself. A region without a symbol simply shows no flag.
+name. The plate's flag opens that region's card. A region without a symbol simply shows
+no flag.
 
 Both show the population by size class. The capital counts among the cities and is named
 on its own line, so there are five classes: cities, towns, villages, hamlets, waystations.
