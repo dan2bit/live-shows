@@ -577,6 +577,7 @@
  "meta": {
   "generated_from": "2026-12-22",
   "seed": 2026,
+  "rise_year": "2026",
   "excluded": [
    "A Musical Celebration of John Prine",
    "A.J. Croce",
@@ -2229,8 +2230,8 @@
    "label": "Outer Isles",
    "terrain": "offshore archipelago continuing the range's line north - ferry weather, distant genres",
    "label_xy": [
-    872,
-    120
+    600,
+    62
    ],
    "label_size": 15,
    "anchor": [
@@ -3536,7 +3537,12 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 2
+   }
   },
   {
    "id": 8,
@@ -3654,7 +3660,12 @@
    "src": "history pass: seen as support",
    "times_seen": 5,
    "vip": 2,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 3
+   }
   },
   {
    "id": 15,
@@ -3679,7 +3690,11 @@
    "src": "history pass: seen as support",
    "times_seen": 7,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 2
+   }
   },
   {
    "id": 16,
@@ -3815,7 +3830,11 @@
    "src": "history pass: seen as support",
    "times_seen": 4,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 22,
@@ -3907,7 +3926,11 @@
    "src": "seen as support for SatchVai Band (2026-05-30)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 26,
@@ -3929,7 +3952,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 27,
@@ -4020,7 +4047,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 32,
@@ -4086,7 +4117,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 37,
@@ -4174,7 +4209,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 42,
@@ -4310,7 +4349,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 1,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 49,
@@ -4675,7 +4718,11 @@
    "src": "seen as support for Danielle Nicole (2026-03-20)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 68,
@@ -4768,7 +4815,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 73,
@@ -4883,7 +4934,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 79,
@@ -5133,7 +5188,11 @@
    "src": "history pass: seen as support",
    "times_seen": 8,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 91,
@@ -5343,7 +5402,11 @@
    "times_seen": 9,
    "vip": 0,
    "tier": "Strong",
-   "legacy_shows": 1
+   "legacy_shows": 1,
+   "rise": {
+    "kind": "revisited",
+    "shows": 2
+   }
   },
   {
    "id": 103,
@@ -5365,7 +5428,12 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 1
+   }
   },
   {
    "id": 104,
@@ -5456,7 +5524,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 108,
@@ -5522,7 +5594,11 @@
    "src": "seen as support for Gabe Stillman (2026-05-17)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 112,
@@ -5772,7 +5848,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 130,
@@ -5794,7 +5874,11 @@
    "src": "seen as support for The Lone Bellow (2026-05-14)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 131,
@@ -5842,7 +5926,11 @@
    "src": "seen as support for John Prine Celebration (2026-06-09)",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Legacy"
+   "tier": "Legacy",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 133,
@@ -5959,7 +6047,12 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 1
+   }
   },
   {
    "id": 138,
@@ -6027,7 +6120,11 @@
    "src": "history pass: seen as support",
    "times_seen": 5,
    "vip": 0,
-   "tier": "-"
+   "tier": "-",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 144,
@@ -6049,7 +6146,11 @@
    "src": "seen as support for John Prine Celebration (2026-06-09)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 145,
@@ -6164,7 +6265,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 150,
@@ -6186,7 +6291,11 @@
    "src": "",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 151,
@@ -6208,7 +6317,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 152,
@@ -6298,7 +6411,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 156,
@@ -6369,7 +6486,11 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 159,
@@ -6440,7 +6561,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 162,
@@ -6506,7 +6631,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 166,
@@ -6602,7 +6731,12 @@
    "times_seen": 3,
    "vip": 0,
    "tier": "Strong",
-   "legacy_shows": 1
+   "legacy_shows": 1,
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 1
+   }
   },
   {
    "id": 169,
@@ -6648,7 +6782,11 @@
    "src": "seen as support for Fruition (2026-11-21)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 171,
@@ -6670,7 +6808,11 @@
    "src": "seen as support for Kingsley Flood (2026-01-31)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 172,
@@ -6692,7 +6834,11 @@
    "src": "seen as support for John Prine Celebration (2026-06-09)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 174,
@@ -6828,7 +6974,11 @@
    "src": "seen as support for John Prine Celebration (2026-06-09)",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 184,
@@ -6991,7 +7141,12 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 1
+   }
   },
   {
    "id": 191,
@@ -7103,7 +7258,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 197,
@@ -7381,7 +7540,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 212,
@@ -7403,7 +7566,11 @@
    "src": "seen as support for John Prine Celebration (2026-06-09)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 213,
@@ -7447,7 +7614,11 @@
    "src": "",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 453,
@@ -7593,7 +7764,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium-Strong"
+   "tier": "Medium-Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 220,
@@ -7615,7 +7790,12 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 1,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 1
+   }
   },
   {
    "id": 221,
@@ -8033,7 +8213,11 @@
    "src": "seen as support for Ghalia Volt (2026-08-25)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 241,
@@ -8055,7 +8239,11 @@
    "src": "seen as support for Quinn Sullivan (2026-12-13)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 242,
@@ -8124,7 +8312,11 @@
    "src": "history pass: seen as support",
    "times_seen": 5,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 245,
@@ -8214,7 +8406,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 249,
@@ -8304,7 +8500,11 @@
    "src": "seen as support for Eddie 9V (2026-12-06)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 255,
@@ -8510,7 +8710,11 @@
    "src": "seen as support for John Prine Celebration (2026-06-09)",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 269,
@@ -8580,7 +8784,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 272,
@@ -8602,7 +8810,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 260,
@@ -8647,7 +8859,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 274,
@@ -8759,7 +8975,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 2
+   }
   },
   {
    "id": 279,
@@ -8781,7 +9001,11 @@
    "src": "seen as support for John Prine Celebration (2026-06-09)",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 280,
@@ -8870,7 +9094,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 286,
@@ -8894,7 +9122,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 287,
@@ -8963,7 +9195,12 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 1
+   }
   },
   {
    "id": 290,
@@ -9080,7 +9317,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 294,
@@ -9102,7 +9343,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Lower"
+   "tier": "Lower",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 295,
@@ -9377,7 +9622,12 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 1
+   }
   },
   {
    "id": 310,
@@ -9445,7 +9695,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 314,
@@ -9491,7 +9745,11 @@
    "src": "seen as support for John Prine Celebration (2026-06-09)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 316,
@@ -9699,7 +9957,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 329,
@@ -9906,7 +10168,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 340,
@@ -9994,7 +10260,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 346,
@@ -10016,7 +10286,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 347,
@@ -10038,7 +10312,11 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 349,
@@ -10060,7 +10338,11 @@
    "src": "seen as support for Jake Xerxes Fussell (2026-04-11)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 351,
@@ -10085,7 +10367,11 @@
    "times_seen": 8,
    "vip": 1,
    "tier": "Strong",
-   "legacy_shows": 1
+   "legacy_shows": 1,
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 353,
@@ -10107,7 +10393,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 355,
@@ -10129,7 +10419,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 357,
@@ -10151,7 +10445,11 @@
    "src": "seen as support for Sue Foley (2026-03-11)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 360,
@@ -10173,7 +10471,11 @@
    "src": "history pass: seen as support",
    "times_seen": 4,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 361,
@@ -10195,7 +10497,11 @@
    "src": "seen as support for Samantha Fish (2026-11-17)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 362,
@@ -10262,7 +10568,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 1,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 365,
@@ -10308,7 +10618,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 367,
@@ -10330,7 +10644,12 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 1
+   }
   },
   {
    "id": 369,
@@ -10352,7 +10671,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 370,
@@ -10530,7 +10853,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 379,
@@ -10711,7 +11038,11 @@
    "src": "",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 388,
@@ -10782,7 +11113,11 @@
    "src": "history pass: seen as support",
    "times_seen": 5,
    "vip": 1,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 2
+   }
   },
   {
    "id": 391,
@@ -10962,7 +11297,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 400,
@@ -10986,7 +11325,11 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 401,
@@ -11262,7 +11605,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 113,
@@ -11307,7 +11654,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 118,
@@ -11378,7 +11729,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 173,
@@ -11424,7 +11779,12 @@
    "src": "seen as support for Maggie Rose (2026-12-19), Maggie Rose (2025-12-20)",
    "times_seen": 2,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "grew",
+    "from": "hamlet",
+    "shows": 1
+   }
   },
   {
    "id": 180,
@@ -11516,7 +11876,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "-"
+   "tier": "-",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 264,
@@ -11539,7 +11903,11 @@
    "src": "history pass: seen as support",
    "times_seen": 5,
    "vip": 3,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 308,
@@ -11703,7 +12071,11 @@
    "src": "seen as support for Every Breath You Take (2026-04-18)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 377,
@@ -11749,7 +12121,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 407,
@@ -11821,7 +12197,12 @@
    "src": "history pass: seen as support",
    "times_seen": 3,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "grew",
+    "from": "town",
+    "shows": 2
+   }
   },
   {
    "id": 434,
@@ -11867,7 +12248,11 @@
    "src": "history pass: seen as support",
    "times_seen": 4,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 408,
@@ -11889,7 +12274,12 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "grew",
+    "from": "hamlet",
+    "shows": 1
+   }
   },
   {
    "id": 409,
@@ -11960,7 +12350,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 413,
@@ -12004,7 +12398,11 @@
    "src": "seen as support for John Prine Celebration (2026-06-09)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 416,
@@ -12072,7 +12470,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 419,
@@ -12095,7 +12497,11 @@
    "src": "history pass: seen as support",
    "times_seen": 6,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 420,
@@ -12117,7 +12523,11 @@
    "src": "seen as support for The Wood Brothers (2026-12-10)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 421,
@@ -12187,7 +12597,11 @@
    "src": "history pass: seen as support",
    "times_seen": 7,
    "vip": 0,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 2
+   }
   },
   {
    "id": 426,
@@ -12345,7 +12759,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": "Medium"
+   "tier": "Medium",
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 435,
@@ -12435,7 +12853,11 @@
    "src": "seen as support for Gov't Mule (2026-09-27)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 441,
@@ -12547,7 +12969,11 @@
    "src": "history pass: seen as support",
    "times_seen": 4,
    "vip": 2,
-   "tier": "Strong"
+   "tier": "Strong",
+   "rise": {
+    "kind": "revisited",
+    "shows": 1
+   }
   },
   {
    "id": 445,
@@ -12591,7 +13017,11 @@
    "src": "history pass: seen as support",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   },
   {
    "id": 447,
@@ -12658,7 +13088,12 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "grew",
+    "from": "hamlet",
+    "shows": 1
+   }
   },
   {
    "id": 59,
@@ -12704,7 +13139,11 @@
    "src": "seen as support for Sadurn (2026-11-09)",
    "times_seen": 1,
    "vip": 0,
-   "tier": null
+   "tier": null,
+   "rise": {
+    "kind": "founded",
+    "shows": 1
+   }
   }
  ],
  "graph_edges": [
