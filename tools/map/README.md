@@ -171,6 +171,11 @@ every card (Esc closes it too).
   Outer Isles has no name on the map, so its card opens from the continent card.
 - **Continent card** - opens from the plate footer (`N Recorded Settlements`).
 
+Each region has a flag: a `<symbol id="flag-<region id>">` in `map.html`, drawn 3:2 in the
+map's own colours with no lettering. A region card shows its flag to the right of the region
+name, and the plate shows the flag of a settlement's region to the right of the settlement
+name. A region without a symbol simply shows no flag.
+
 Both show the population by size class. The capital counts among the cities and is named
 on its own line, so there are five classes: cities, towns, villages, hamlets, waystations.
 Counts follow the plate footer: every drawn settlement not excluded in the session.
