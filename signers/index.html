@@ -242,6 +242,12 @@
     .qr-text{display:flex;flex-direction:column;gap:2pt;}
     .listen-link{font-size:8pt;color:var(--accent);}
     .qr-caption{font-family:var(--mono);font-size:7pt;color:var(--text-dim);}
+    /* Spotify's icon, unaltered, black on the white sheet, at its 6mm print minimum. It sits
+       after the text, so the text is between the QR and the mark. Its exclusion zone is half
+       its height (3mm): the row's 8pt gap plus this margin gives 3.1mm to the text, the
+       0.5in row leaves 3.3mm above and below, and nothing follows it. Never inside the QR:
+       a mark that small would be under the minimum size and have no clear space. */
+    .spot-print{width:6mm;height:6mm;flex:none;margin-left:0.3mm;}
   }
 </style>
 </head>
@@ -345,9 +351,10 @@
   <footer class="page-footer">
     <img class="qr" src="../static/hat-playlist-qr.svg" alt="QR code for the playlist">
     <div class="qr-text">
-      <a class="listen-link" href="https://open.spotify.com/playlist/16iFg2ws9smr9vGVNaI3FK">Listen to the Playlist</a>
+      <a class="listen-link" href="https://open.spotify.com/playlist/16iFg2ws9smr9vGVNaI3FK">Listen to the Playlist on Spotify</a>
       <span class="qr-caption">open.spotify.com/playlist/16iFg2ws9smr9vGVNaI3FK</span>
     </div>
+    <img class="spot-print" src="../static/spotify-icon-black.svg" alt="Spotify">
   </footer>
 
   <footer class="share-footer screen-only">
