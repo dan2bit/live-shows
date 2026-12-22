@@ -82,7 +82,9 @@
   #rose-home{pointer-events:all;cursor:pointer;}
   #rose-home:hover #rose-clef,#rose-home:focus-visible #rose-clef{stroke:#0e5a70;}
   #rose-home:hover circle,#rose-home:focus-visible circle{opacity:.85;}
-  .region-label,.geo-island{pointer-events:none;}
+  .geo-island{pointer-events:none;}
+  /* a region's name opens its card (view mode); edit mode turns it back into a drag handle below */
+  .region-label{pointer-events:all;cursor:pointer;}
   /* A water name is a hit target in every mode: hovering (or tapping) it paints the reach it
      names. A click that lands on it is handed to any dot beneath it (see the view-mode click),
      so a name lying across a settlement never steals that settlement's click. */
@@ -248,6 +250,70 @@
     font-family:'Special Elite',monospace;font-size:11.5px;letter-spacing:.1em;
     text-transform:uppercase;text-align:center;opacity:.8;
   }
+  /* Region and continent cards: one panel in the plate's paper and ink. A region's card
+     opens from its name on the map or from its row on the continent card; the continent
+     card opens from the plate footer. Every card carries its own close control. */
+  #plateFoot{cursor:pointer;}
+  #plateFoot:hover,#plateFoot:focus-visible{opacity:1;text-decoration:underline dotted;text-underline-offset:3px;}
+  #geoCard{
+    display:none;position:absolute;right:18px;top:50%;transform:translateY(-50%);width:340px;
+    max-height:calc(100vh - 36px);overflow-y:auto;box-sizing:border-box;
+    background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 55%),var(--paper);
+    border:2px solid var(--ink);outline:1px solid var(--paper);outline-offset:-6px;
+    padding:0 18px 14px;box-shadow:0 8px 28px rgba(0,0,0,.55);color:var(--ink);
+  }
+  #geoCard.open{display:block;}
+  body.device #geoCard{right:8px;top:8px;transform:none;width:min(340px,calc(100vw - 16px));max-height:calc(100vh - 16px);}
+  #geoCard button{font:inherit;color:inherit;}
+  #geoCard .gc-head{border-bottom:2px solid var(--ink);padding:14px 0 9px;}
+  #geoCard .gc-tint{height:6px;background:var(--gc-tint,var(--gold));margin-bottom:6px;}
+  #geoCard .gc-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  #geoCard h2{margin:0;font-family:'Special Elite',monospace;font-size:19px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;}
+  #geoCard .gc-close{flex:none;min-width:32px;min-height:32px;margin:-6px -8px 0 0;background:none;border:none;font-family:'Special Elite',monospace;font-size:17px;line-height:1;cursor:pointer;}
+  body.device #geoCard .gc-close{min-width:44px;min-height:44px;margin:-10px -12px -6px 0;}
+  #geoCard .gc-terrain,#geoCard .gc-vis,#geoCard .gc-tag,#geoCard .gc-yr{font-family:'Special Elite',monospace;font-size:11px;}
+  #geoCard .gc-terrain{font-size:11.5px;letter-spacing:.04em;line-height:1.4;margin-top:6px;}
+  #geoCard .gc-pop{padding:10px 0 11px;border-bottom:1px solid rgba(34,26,18,.35);display:flex;flex-direction:column;gap:9px;}
+  #geoCard .gc-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  #geoCard .gc-total b{font-size:34px;font-weight:600;line-height:1;margin-right:7px;}
+  #geoCard .gc-total span{font-size:14px;font-weight:500;}
+  #geoCard .gc-vis{text-align:right;line-height:1.4;}
+  #geoCard .gc-bar{display:flex;height:14px;border:1.5px solid var(--ink);}
+  #geoCard .gc-bar i{border-right:1px solid var(--paper);}
+  #geoCard .gc-bar i:last-child{border-right:none;}
+  #geoCard .gc-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;}
+  #geoCard .gc-leg span{display:inline-flex;align-items:center;gap:5px;}
+  #geoCard .gc-leg i{width:10px;height:10px;box-sizing:border-box;border:1px solid var(--ink);}
+  #geoCard .gc-leg b{font-weight:600;}
+  #geoCard .gc-cap{font-size:13px;line-height:1.35;}
+  #geoCard .gc-cap b{font-weight:600;}
+  #geoCard .gc-rise{padding:10px 0 2px;display:flex;flex-direction:column;gap:10px;}
+  #geoCard .gc-rise-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  #geoCard h3{margin:0;font-family:'Special Elite',monospace;font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;}
+  #geoCard .gc-stats{display:flex;gap:8px;}
+  #geoCard .gc-stat{flex:1;min-height:56px;box-sizing:border-box;text-align:left;border:1.5px solid var(--ink);background:none;padding:6px 8px;display:flex;flex-direction:column;gap:1px;}
+  #geoCard .gc-stat b{font-size:22px;font-weight:600;line-height:1.05;}
+  #geoCard .gc-stat span{font-size:11.5px;}
+  #geoCard button.gc-stat{cursor:pointer;background:rgba(255,255,255,.22);box-shadow:2px 2px 0 var(--ink);}
+  #geoCard button.gc-stat span{text-decoration:underline;text-underline-offset:2px;}
+  #geoCard button.gc-stat.on{background:var(--ink);color:var(--paper);box-shadow:none;}
+  #geoCard button.gc-stat.on span{text-decoration:none;}
+  #geoCard .gc-stat.zero{border-style:dashed;border-color:rgba(34,26,18,.6);color:#5A4E3F;}
+  #geoCard .gc-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;
+    font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;}
+  #geoCard .gc-back{background:none;border:none;padding:6px 0 6px 6px;font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.04em;
+    text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+  #geoCard .gc-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;box-sizing:border-box;
+    font-size:13.5px;line-height:1.5;font-weight:500;background:none;border:none;padding:0;text-align:left;}
+  #geoCard .gc-row .gc-tag{flex:none;font-weight:400;}
+  #geoCard .gc-row .gc-nm{min-width:0;}
+  #geoCard button.gc-row{cursor:pointer;}
+  #geoCard button.gc-row:hover .gc-nm,#geoCard button.gc-row:focus-visible .gc-nm{text-decoration:underline dotted;text-underline-offset:3px;}
+  body.device #geoCard button.gc-row{min-height:32px;}
+  #geoCard .gc-sq{display:inline-block;width:9px;height:9px;margin-right:7px;}
+  #geoCard .gc-none{font-size:12.5px;font-style:italic;}
+  #geoCard .gc-foot{margin-top:10px;padding-top:8px;border-top:1px solid rgba(34,26,18,.35);
+    font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;}
   #rosterBanner{transition:none;}
   #rosterBanner.shaded{padding-bottom:7px;}
   #rosterBanner.shaded>:not(.rb-head){display:none;}
@@ -336,8 +402,9 @@
       </div>
     </div>
   </div>
-  <div id="plateFoot">Recorded Settlements</div>
+  <div id="plateFoot" role="button" tabindex="0" title="Open the continent card">Recorded Settlements</div>
 </div>
+<div id="geoCard" role="dialog" aria-label="Region card"></div>
 <script>
 (async function(){
   const NS='http://www.w3.org/2000/svg';
@@ -1340,6 +1407,129 @@
   };
   refreshPinCount();
 
+  // ── region and continent cards ──────────────────────────────────────────────────
+  // One panel, two faces. A region card: population by size class (the capital counts
+  // among the cities and is named on its own line), then "on the rise" for the builder's
+  // rise_year - three boxes that each open their list, with the region's largest named
+  // areas and waters shown until one is picked. The continent card: the same shape over
+  // every region, boxes plain, regions listed in place of areas. Counts follow the plate
+  // footer: every drawn settlement that has not been excluded in this session.
+  const geoCard=document.getElementById('geoCard');
+  const gcEsc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const GC_CLASSES=['city','town','village','hamlet','waystation'];
+  const GC_PLURAL={city:'cities',town:'towns',village:'villages',hamlet:'hamlets',waystation:'waystations'};
+  const GC_FILL=['#221A12','rgba(34,26,18,.72)','rgba(34,26,18,.48)','rgba(34,26,18,.26)','transparent'];
+  const GC_RISE=[['grew','grew a size','Grew a size'],['founded','founded','Founded this year'],['revisited','revisited','Revisited']];
+  const GC_WORDS=['no','one','two','three','four','five','six','seven','eight','nine','ten'];
+  const GC_AREA_R=70;   // map units around an area label that count as "in" that area
+  const gcClass=s=>s.size==='capital'?'city':(GC_CLASSES.includes(s.size)?s.size:'hamlet');
+  const gcRank=s=>GC_CLASSES.indexOf(gcClass(s));
+  const gcLabel=r=>String(r.label||r.id).replace(/<br\s*\/?>/gi,' ');
+  const gcLive=()=>[...gStl.querySelectorAll('.stl:not(.excluded)')].map(g=>S.get(g.dataset.name)).filter(Boolean);
+  // "x settlements, y <largest size present>": y is part of x
+  function gcCountLine(list){
+    const k=GC_CLASSES.find(c=>list.some(s=>gcClass(s)===c));
+    const n=k?list.filter(s=>gcClass(s)===k).length:0;
+    return `${list.length} settlement${list.length===1?'':'s'}`+(k?`, ${n} ${n===1?k:GC_PLURAL[k]}`:'');
+  }
+  // Named places and who is there. An area label (a coast, an island, a field) has no
+  // outline, so it takes every settlement within GC_AREA_R of where its name sits; a water
+  // takes its reach, the same set the plate lists when the water's name is tapped. Either
+  // may straddle a border: it is listed under the region most of its settlements are in.
+  // Areas and lakes are the major features and list ahead of rivers and streams. The
+  // counts are a guide to where a region's people are, not a partition of it.
+  function gcAreas(live){
+    const out=[],liveSet=new Set(live);
+    const add=(name,members,major)=>{
+      if(members.length<2)return;
+      const by={};members.forEach(s=>{by[s.region]=(by[s.region]||0)+1;});
+      out.push({name,members,major,rid:Object.entries(by).sort((a,b)=>b[1]-a[1])[0][0]});
+    };
+    gGeo.querySelectorAll('.geo-island').forEach(t=>{
+      const x=+t.getAttribute('x'),y=+t.getAttribute('y');
+      add(t.dataset.gname,live.filter(s=>s.xy&&Math.hypot(s.xy[0]-x,s.xy[1]-y)<=GC_AREA_R),true);
+    });
+    gGeo.querySelectorAll('.geo-water').forEach(t=>{
+      const r=waterReach(t.dataset.gname,[+t.getAttribute('x'),+t.getAttribute('y')]);
+      if(r)add(t.dataset.gname,r.on.map(([,n])=>S.get(n)).filter(s=>s&&liveSet.has(s)),LAKE_NAMES.has(t.dataset.gname));
+    });
+    return out;
+  }
+  let gc=null;   // {kind:'region'|'continent', rid, view:'areas'|'grew'|'founded'|'revisited'}
+  function gcPopulation(list,capLine){
+    const counts=GC_CLASSES.map(c=>list.filter(s=>gcClass(s)===c).length);
+    const visited=list.filter(s=>(s.times_seen||0)>0).length;
+    return `<div class="gc-pop">
+      <div class="gc-total"><div><b>${list.length}</b><span>settlement${list.length===1?'':'s'}</span></div>
+        <div class="gc-vis">${visited} visited<br>${list.length-visited} unvisited</div></div>
+      <div class="gc-bar" role="img" aria-label="${counts.map((n,i)=>n+' '+GC_PLURAL[GC_CLASSES[i]]).join(', ')}">${
+        counts.map((n,i)=>n?`<i style="flex:${n} 1 0;background:${GC_FILL[i]}"></i>`:'').join('')}</div>
+      <div class="gc-leg">${counts.map((n,i)=>`<span><i style="background:${GC_FILL[i]}"></i><b>${n}</b>${n===1?GC_CLASSES[i]:GC_PLURAL[GC_CLASSES[i]]}</span>`).join('')}</div>
+      <div class="gc-cap">${capLine}</div></div>`;
+  }
+  function gcHead(title,sub,tint){
+    return `<div class="gc-head" style="--gc-tint:${tint}"><div class="gc-tint"></div>
+      <div class="gc-title"><h2>${gcEsc(title)}</h2><button type="button" class="gc-close" data-gc="close" aria-label="Close card" title="Close">&#10005;</button></div>
+      <div class="gc-terrain">${gcEsc(sub)}</div></div>`;
+  }
+  function renderGeoCard(){
+    if(!gc){geoCard.classList.remove('open');geoCard.innerHTML='';return;}
+    const live=gcLive(),year=(data.meta&&data.meta.rise_year)||'';
+    const risen=(list,kind)=>list.filter(s=>s.rise&&s.rise.kind===kind).sort((a,b)=>gcRank(a)-gcRank(b)||a.name.localeCompare(b.name));
+    const shows=list=>list.reduce((t,s)=>t+((s.rise&&s.rise.shows)||0),0);
+    let html='';
+    if(gc.kind==='region'){
+      const r=data.regions.find(x=>x.id===gc.rid); if(!r){gc=null;return renderGeoCard();}
+      const list=live.filter(s=>s.region===r.id),cap=list.find(s=>s.size==='capital');
+      html+=gcHead(gcLabel(r),String(r.terrain||'').split(/\s+[\u2014-]\s+/).pop(),TINT[r.id]||'var(--ink)');
+      html+=gcPopulation(list,cap?`Capital: <b>${gcEsc(cap.name)}</b>`:'No capital yet');
+      const sets=Object.fromEntries(GC_RISE.map(([k])=>[k,risen(list,k)]));
+      if(gc.view!=='areas'&&!sets[gc.view].length)gc.view='areas';
+      html+=`<div class="gc-rise"><div class="gc-rise-head"><h3>On the rise</h3><span class="gc-yr">${gcEsc(year)}</span></div><div class="gc-stats">${
+        GC_RISE.map(([k,lab])=>sets[k].length
+          ?`<button type="button" class="gc-stat${gc.view===k?' on':''}" data-gc="view" data-view="${k}" aria-pressed="${gc.view===k}"><b>${sets[k].length}</b><span>${lab}</span></button>`
+          :`<div class="gc-stat zero"><b>0</b><span>${lab}</span></div>`).join('')}</div><div>`;
+      if(gc.view==='areas'){
+        const areas=gcAreas(live).filter(a=>a.rid===r.id).sort((a,b)=>(b.major-a.major)||b.members.length-a.members.length||a.name.localeCompare(b.name)).slice(0,6);
+        html+=`<div class="gc-list-head"><span>Around the region</span></div>`
+          +(areas.length?areas.map(a=>`<div class="gc-row"><span class="gc-nm">${gcEsc(a.name)}</span><span class="gc-tag">${gcCountLine(a.members)}</span></div>`).join('')
+            :`<div class="gc-none">No named areas or waters here yet.</div>`);
+      }else{
+        const title=GC_RISE.find(([k])=>k===gc.view)[2];
+        html+=`<div class="gc-list-head"><span>${title}</span><button type="button" class="gc-back" data-gc="view" data-view="areas">&larr; around the region</button></div>`
+          +sets[gc.view].map(s=>`<div class="gc-row"><span class="gc-nm">${gcEsc(s.name)}</span><span class="gc-tag">${
+            gc.view==='grew'&&s.rise.from?`${gcEsc(s.rise.from)} &rarr; <b>${gcClass(s)}</b>`:gcClass(s)}</span></div>`).join('');
+      }
+      html+=`</div></div><div class="gc-foot">${shows(list)} act sighting${shows(list)===1?'':'s'} here${year?' in '+gcEsc(year):''}</div>`;
+      geoCard.setAttribute('aria-label',gcLabel(r)+' region card');
+    }else{
+      const regs=data.regions.map(r=>({r,list:live.filter(s=>s.region===r.id)})).filter(x=>x.list.length)
+        .sort((a,b)=>b.list.length-a.list.length||gcLabel(a.r).localeCompare(gcLabel(b.r)));
+      const caps=live.filter(s=>s.size==='capital').length;
+      html+=gcHead('Guitarlandria',`the whole continent, ${GC_WORDS[regs.length]||regs.length} region${regs.length===1?'':'s'}`,'var(--gold)');
+      html+=gcPopulation(live,`Capitals: <b>${caps}</b>, one per region`);
+      html+=`<div class="gc-rise"><div class="gc-rise-head"><h3>On the rise</h3><span class="gc-yr">${gcEsc(year)}</span></div><div class="gc-stats">${
+        GC_RISE.map(([k,lab])=>`<div class="gc-stat"><b>${risen(live,k).length}</b><span>${lab}</span></div>`).join('')}</div><div>
+        <div class="gc-list-head"><span>Around the continent</span></div>${
+        regs.map(x=>`<button type="button" class="gc-row" data-gc="region" data-rid="${gcEsc(x.r.id)}"><span class="gc-nm"><i class="gc-sq" style="background:${TINT[x.r.id]||'var(--ink)'}"></i>${gcEsc(gcLabel(x.r))}</span><span class="gc-tag">${gcCountLine(x.list)}</span></button>`).join('')}
+        </div></div><div class="gc-foot">${shows(live)} act sighting${shows(live)===1?'':'s'}${year?' in '+gcEsc(year):''}</div>`;
+      geoCard.setAttribute('aria-label','Guitarlandria continent card');
+    }
+    geoCard.innerHTML=html;geoCard.classList.add('open');
+  }
+  function openRegionCard(rid){gc={kind:'region',rid,view:'areas'};renderGeoCard();geoCard.scrollTop=0;}
+  function openContinentCard(){gc={kind:'continent'};renderGeoCard();geoCard.scrollTop=0;}
+  function closeGeoCard(){gc=null;renderGeoCard();}
+  geoCard.addEventListener('click',e=>{
+    const b=e.target.closest('[data-gc]'); if(!b||!gc)return;
+    if(b.dataset.gc==='close')closeGeoCard();
+    else if(b.dataset.gc==='region')openRegionCard(b.dataset.rid);
+    else if(b.dataset.gc==='view'){gc.view=(gc.view===b.dataset.view)?'areas':b.dataset.view;renderGeoCard();}
+  });
+  const plateFoot=document.getElementById('plateFoot');
+  plateFoot.addEventListener('click',openContinentCard);
+  plateFoot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openContinentCard();}});
+
   // toggles. features: labels (region hulls and labels plus geo names - one box for every
   // map-feature label layer) and routes. settlements: names and unvisited. "maplabels" is
   // the feature box; "names" is the settlement one - two different "labels", kept apart here.
@@ -1663,8 +1853,10 @@
       if(wl){const under=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el!==wl&&el.closest&&el.closest('.stl'));
         if(under)tgt=under; else {paintReach(wl,true);return;}}   // a tap on the name itself: hold the reach until the next press
       const g=tgt.closest&&tgt.closest('.stl');
+      const rlab=!g&&tgt.closest&&tgt.closest('.region-label');
       if(g&&tgt.closest('text.lbl'))openSettlementCard(g);
       else if(g){g.classList.toggle('pinlabel');if(g._readout)g._readout();}
+      else if(rlab&&rlab.dataset.rid)openRegionCard(rlab.dataset.rid);   // a region's name opens its card
     }
     pan=null;dragS=null;dragL=null;downAt=null;stage.classList.remove('panning');
   });
@@ -1695,6 +1887,7 @@
     // dismissing the card does not also wipe the labels the reader just set up.
     const am=document.getElementById('artistModal');
     if(am&&am.classList.contains('open')){closeArtistModal();return;}
+    if(geoCard.classList.contains('open')){closeGeoCard();return;}
     if(selRoute){selRoute=null;drawThoroughfares();drawHandles();return;}
     if(reachFor){clearReach();return;}
     document.querySelectorAll('.stl.pinlabel').forEach(g=>g.classList.remove('pinlabel'));
