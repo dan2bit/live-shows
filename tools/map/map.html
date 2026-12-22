@@ -179,7 +179,8 @@
   /* A region's flag: beside the settlement name on the plate, beside the region name on its card. */
   .rflag{flex:none;display:block;width:36px;height:24px;border:1px solid var(--ink);}
   #readout .name-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
-  #readout .name-row .rflag{margin-top:1px;}
+  #readout .name-row .rflag{margin-top:1px;cursor:pointer;}
+  #readout .name-row .rflag:hover,#readout .name-row .rflag:focus-visible{outline:2px solid var(--gold);outline-offset:1px;}
   #readout .where{font-family:'Special Elite',monospace;font-size:11.5px;letter-spacing:.06em;margin-top:2px;}
   #readout .stats{font-size:12.5px;margin-top:5px;line-height:1.5;}
   #readout.idle .name{opacity:.55;font-weight:400;font-size:14px;}
@@ -537,7 +538,7 @@
   const TINT={delta_coast:'var(--coast)',amplified_range:'var(--range)',slide_foothills:'var(--foothills)',
               heartland:'var(--heart)',river_port:'var(--port)',quiet_woods:'var(--woods)',outer_isles:'var(--isles)'};
   const S=new Map(data.settlements.map(s=>[s.name,s]));
-  const flagSvg=rid=>document.getElementById('flag-'+rid)?`<svg class="rflag" viewBox="0 0 300 200" aria-hidden="true"><use href="#flag-${rid}"/></svg>`:'';
+  const flagSvg=(rid,link)=>document.getElementById('flag-'+rid)?`<svg class="rflag" viewBox="0 0 300 200" ${link?`data-rid="${rid}" role="button" tabindex="0" aria-label="Open the ${String(RLABEL[rid]||'region').replace(/<[^>]+>/g,' ')} card"><title>Open the region card</title>`:'aria-hidden="true">'}<use href="#flag-${rid}"/></svg>`:'';
   let LBL={regions:{},islands:{},waters:{}};
   try{ LBL=await loadEdit('labels.json'); }catch(e){}
   // pins.json is position truth - render it live, don't wait for the rebuild bot
@@ -1255,7 +1256,7 @@
       readout.classList.remove('idle');
       const seen=s.times_seen?`seen ${s.times_seen}\u00d7${s.vip?` \u00b7 VIP ${s.vip}`:''}`:'never seen \u2014 a rumor on the map';
       readoutFor=g;
-      readout.innerHTML=`<div class="name-row"><div class="name am-open" title="Open the artist card">${s.name}</div>${flagSvg(s.region)}</div>
+      readout.innerHTML=`<div class="name-row"><div class="name am-open" title="Open the artist card">${s.name}</div>${flagSvg(s.region,true)}</div>
         <div class="where">${RLABEL[s.region]||s.region} \u2014 ${s.size}</div>
         <div class="stats">${seen}<br>${s.tier||''} ${flags?'\u00b7 '+flags:''}${s.src?`<br><span style="font-family:'Special Elite';font-size:10.5px;opacity:.8">${s.src}</span>`:''}</div>`;
       document.getElementById('shadedName').textContent=s.name;
@@ -1889,6 +1890,11 @@
   // off, and gives touch a route: tap the dot, then tap the name on the plate.
   readout.addEventListener('click',e=>{
     if(e.target.closest('.name.am-open')&&readoutFor)openSettlementCard(readoutFor);
+    const fl=e.target.closest('.rflag[data-rid]'); if(fl)openRegionCard(fl.dataset.rid);
+  });
+  readout.addEventListener('keydown',e=>{
+    const fl=(e.key==='Enter'||e.key===' ')&&e.target.closest('.rflag[data-rid]');
+    if(fl){e.preventDefault();openRegionCard(fl.dataset.rid);}
   });
   // Finder: Enter on exactly one match opens its card, after the input handler has zoomed to it.
   finder.addEventListener('keydown',e=>{
