@@ -29,7 +29,7 @@ Josh Okeefe kept; Hannah Cohen, Dale Ann Bradley and Jon Wilks declined.
 | # | Artist | Why now | Tracks | Verdict |
 |---|---|---|---|---|
 | 1 | Della Mae | flagged to hear first (2026-12-14); Hamilton Live date is a Choose | 3 | |
-| 2 | Sister Sparrow & The Dirty Birds | active, reviewed 2026-11-30 | 3 | |
+| 2 | Sister Sparrow & The Dirty Birds | active, reviewed 2026-11-30 | 3 | promoted + fast track (2026-12-22) |
 | 3 | Indiara Sfair | active, reviewed 2026-11-30 | 1 | |
 | 4 | Janiva Magness | active, reviewed 2026-11-30 | 3 | |
 | 5 | Lance Lopez | active, reviewed 2026-11-30 | 3 | |
