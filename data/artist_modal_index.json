@@ -1,6 +1,6 @@
 {
 "schema_version":1,
-"generated_at":"2026-12-22T14:41:24Z",
+"generated_at":"2026-12-22T15:05:55Z",
 "aliases":{
 "albert castiglia tour schedule page":"albert castiglia",
 "allman betts family revival a decade of revival":"allman betts band",
@@ -29,6 +29,7 @@
 "robert randolph band":"robert randolph",
 "robert randolph the family band":"robert randolph",
 "shaw davis":"shaw davis the black ties",
+"sister sparrow":"sister sparrow the dirty birds",
 "taj mahal and the phantom blues band":"taj mahal",
 "tommy castro":"tommy castro the painkillers",
 "tommy emmanuel cgp":"tommy emmanuel",
@@ -59867,18 +59868,24 @@
 "tranche":"niche",
 "raw":2848
 },
-"tier":null,
+"tier":{
+"label":"Medium",
+"rank":2
+},
 "seen":{
 "count":0,
 "first":null,
 "recent":null,
 "show_log":[]
 },
-"fast_track":false,
-"affinity":null,
+"fast_track":true,
+"affinity":{
+"score":0.289,
+"band":"low"
+},
 "purchases":null,
 "badges":{
-"hat":"absent",
+"hat":"not_yet",
 "book":"absent",
 "book_detail":{
 "aps":{
@@ -59921,8 +59928,8 @@
 },
 {
 "name":"sister sparrow",
-"in_tracker":false,
-"slug":null
+"in_tracker":true,
+"slug":"sister-sparrow-the-dirty-birds"
 },
 {
 "name":"Mingo Fishtrap",
