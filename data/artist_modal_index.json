@@ -1,6 +1,6 @@
 {
 "schema_version":1,
-"generated_at":"2026-12-22T15:05:55Z",
+"generated_at":"2026-12-22T20:29:49Z",
 "aliases":{
 "albert castiglia tour schedule page":"albert castiglia",
 "allman betts family revival a decade of revival":"allman betts band",
@@ -30130,7 +30130,10 @@
 "tranche":"emerging",
 "raw":48304
 },
-"tier":null,
+"tier":{
+"label":"Medium",
+"rank":2
+},
 "seen":{
 "count":0,
 "first":null,
@@ -30138,10 +30141,13 @@
 "show_log":[]
 },
 "fast_track":false,
-"affinity":null,
+"affinity":{
+"score":0.158,
+"band":"low"
+},
 "purchases":null,
 "badges":{
-"hat":"absent",
+"hat":"not_yet",
 "book":"absent",
 "book_detail":{
 "aps":{
