@@ -1412,11 +1412,58 @@ function renderShows(){
 }
 
 // ── Potential rendering ──────────────────────────────
+// ── Pass ledger ──────────────────────────────────
+// Pass rows are a record of what was ruled out, not a worklist, so they render as
+// a by-month count that opens into one compact line per show. Reason icons come
+// from the tags in Watching For (validate_potential.py check 7 keeps that cell to
+// this vocabulary on Pass rows). Open months survive the re-render after a save.
+var PASS_REASONS={block:['📅','calendar block'],distance:['🚗','distance'],density:['🥵','density'],repeat:['🔁','repeat or other date']};
+var _passOpen={},_passSectionOpen=false;
+var _MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],_DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function _passReasonHtml(r){
+  var tags=(r['Watching For']||'').trim().split(/\s+/).filter(function(t){return PASS_REASONS[t];});
+  if(!tags.length)return'<span class="pl-why"></span>';
+  var why=tags.map(function(t){return PASS_REASONS[t][1];}).join(', ');
+  return'<span class="pl-why" role="img" aria-label="'+esc(why)+'" title="'+esc(why)+'">'+tags.map(function(t){return PASS_REASONS[t][0];}).join('')+'</span>';
+}
+function _passRowHtml(r,gi){
+  var iso=(r['Date']||'').slice(0,10),p=iso.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);
+  var day=isNaN(d)?esc(iso):_DAYS[d.getDay()]+' '+d.getDate();
+  var notes=[r['Availability Notes'],r['Notes']].map(function(x){return(x||'').trim();}).filter(function(x){return x&&x!=='-';}).join(' ');
+  var act=authed?'<button type="button" class="pl-restore" onclick="handlePassRestore('+gi+',this)" title="Move back to Choose">&#8617; restore</button><span class="save-indicator" id="save-'+gi+'"></span>':'';
+  // The line is the summary: a click on it opens the row's notes underneath.
+  return'<details class="pl-row"><summary><div class="pl-line"><span class="pl-day">'+day+'</span>'
+    +'<span class="pl-what">'+artistLink(r['Artist'])+'<span class="pl-venue"> &middot; '+esc(r['Venue']||'')+'</span></span>'
+    +_passReasonHtml(r)+'<span class="pl-act">'+act+'</span></div></summary>'
+    +'<div class="pl-notes">'+(notes?esc(notes):'No notes on this row.')+' <button type="button" class="artist-link pl-profile" data-artist="'+esc((r['Artist']||'').trim())+'">Profile</button></div></details>';
+}
+function renderPassLedger(rows,label){
+  var keys=[],by={};
+  rows.forEach(function(r){var k=(r['Date']||'').slice(0,7);if(!by[k]){by[k]=[];keys.push(k);}by[k].push(r);});
+  var months=keys.map(function(k){
+    var rs=by[k],names=[],cnt={};
+    rs.forEach(function(r){var n=(r['Artist']||'').trim();if(!cnt[n]){cnt[n]=0;names.push(n);}cnt[n]++;});
+    var preview=names.map(function(n){return esc(n)+(cnt[n]>1?' &times;'+cnt[n]:'');}).join(', ');
+    var mi=parseInt(k.slice(5),10)-1,mlabel=(_MONTHS[mi]||k)+' '+k.slice(0,4);
+    return'<details class="pass-month"'+(_passOpen[k]?' open':'')+' ontoggle="_passOpen[\''+esc(k)+'\']=this.open">'
+      +'<summary><span class="pl-caret" aria-hidden="true"></span><span class="pl-label">'+esc(mlabel)+'</span><span class="pl-count">'+rs.length+'</span><span class="pl-preview">'+preview+'</span></summary>'
+      +'<div class="pl-rows" style="--pl-half:'+Math.ceil(rs.length/2)+'">'+rs.map(function(r){return _passRowHtml(r,potentialRows.indexOf(r));}).join('')+'</div></details>';
+  }).join('');
+  var legend=Object.keys(PASS_REASONS).map(function(t){return'<span>'+PASS_REASONS[t][0]+' '+esc(PASS_REASONS[t][1])+'</span>';}).join('');
+  return'<div class="potential-group"><details class="pass-details"'+(_passSectionOpen?' open':'')+' ontoggle="if(event.target===this)_passSectionOpen=this.open"><summary>'+label+' <span class="group-count">('+rows.length+')</span></summary>'
+    +'<div class="pass-ledger"><div class="pass-legend">'+legend+'</div>'+months+'</div></details></div>';
+}
+// Restore is the decision control fixed to Choose: same fetch, re-sort, PUT and
+// Watching For reset, so the row lands in the Choose table on the next render.
+function handlePassRestore(gi,btn){
+  if(btn){btn.disabled=true;}
+  return handleDecisionChange({dataset:{row:String(gi)},value:'Choose'});
+}
 function renderPotentialGroup(rows,groupKey,label){
   if(!rows.length)return'';
+  if(groupKey=='pass')return renderPassLedger(rows,label);
   var tbody=authed?rows.map(function(r){return renderPotentialRowAuthed(r,potentialRows.indexOf(r));}).join(''):rows.map(function(r){return renderPotentialRowBystander(r,potentialRows.indexOf(r));}).join('');
   var table='<table class="pot-table"><thead><tr><th></th><th>Date</th><th>Artist</th><th>Venue</th><th class="col-tier">Tier</th><th class="col-price">Face</th><th class="col-watching">Watching For</th><th class="col-context">Prev / Next</th><th>Notes</th></tr></thead><tbody>'+tbody+'</tbody></table>';
-  if(groupKey=='pass')return'<div class="potential-group"><details class="pass-details"><summary>'+label+' <span class="group-count">('+rows.length+')</span></summary><div class="group-table-wrap group-table-pass">'+table+'</div></details></div>';
   return'<div class="potential-group"><div class="group-header group-header-'+groupKey+'">'+label+' <span class="group-count">('+rows.length+')</span></div><div class="group-table-wrap group-table-'+groupKey+'">'+table+'</div></div>';
 }
 function renderPotential(){
