@@ -8,6 +8,8 @@ No act plays twice. 60 acts.
 Revised 2026-12-22: Shemekia Copeland in for Toronzo Cannon, The California Honeydrops in for
 St. Paul & The Broken Bones, Maggie Rose in for Caitlin Krisko & The Broadcast, Sue Foley and
 Beth Hart trade slots, Southern Avenue moves into Sunday's final two, cut list brought up to date.
+Revised 2026-12-23 for regional balance on Sunday: Rhiannon Giddens in for Carly Harvey,
+Valerie June in on Sunday, Danielle Ponder moves to Saturday in for James Hunter Six.
 
 ## Day 1 (Friday) — Blues
 
@@ -38,22 +40,22 @@ for the Keb' Mo' / Eric Gales close. Mancuso follows Farrant for the young-virtu
 | 3:30 | Whitney Mongé | 3:00 | Ariel Posen |
 | 4:30 | The War and Treaty | 4:00 | The Bros. Landreth |
 | 5:30 | The Avett Brothers | 5:00 | JJ Grey & Mofro |
-| 6:30 | Daniel Donato's Cosmic Country | 6:00 | James Hunter Six |
+| 6:30 | Daniel Donato's Cosmic Country | 6:00 | Danielle Ponder |
 | 7:30 | The Wood Brothers | 7:00 | The California Honeydrops |
 | 8:30 | **The Lone Bellow** | 8:00 | **Galactic** |
 | 9:30 | **Jon Batiste** | 9:00 | **Trombone Shorty & Orleans Avenue** |
 
 Notes: Jon Batiste headlines Main and closes the festival Saturday (9:30). Second stage back half
-is the brass/soul escalation - James Hunter Six, The California Honeydrops, Galactic,
+is the brass/soul escalation - Danielle Ponder, The California Honeydrops, Galactic,
 Trombone Shorty closing. JJ Grey & Mofro at 5:00.
 
 ## Day 3 (Sunday) — Female / Female-Led
 
 | Time | Main Stage | Time | Second Stage |
 |------|-----------|------|--------------|
-| 12:30 | Carly Harvey | 12:00 | Muireann Bradley |
-| 1:30 | Grace Bowers | 1:00 | Danielle Ponder |
-| 2:30 | Danielle Nicole | 2:00 | Maggie Rose |
+| 12:30 | Grace Bowers | 12:00 | Muireann Bradley |
+| 1:30 | Danielle Nicole | 1:00 | Valerie June |
+| 2:30 | Rhiannon Giddens | 2:00 | Maggie Rose |
 | 3:30 | Nikki Hill | 3:00 | Judith Hill |
 | 4:30 | Beth Hart | 4:00 | Lake Street Dive |
 | 5:30 | Ana Popović | 5:00 | ZZ Ward |
@@ -70,12 +72,12 @@ Allison Russell on Second, with Jackie Venson one slot ahead. Muireann Bradley o
 Favorites/anchors benched: Greensky Bluegrass, Taj Mahal, Lyle Lovett, Bonnie Raitt,
 Dave Alvin, Jimmie Dale Gilmore, SatchVai Band, Suzanne Vega, North Mississippi Allstars,
 Carolyn Wonderland; Mohini Dey, Lindsay Lou, Sunny War, Doug MacLeod, Kashus Culpepper,
-St. Paul & The Broken Bones, Caitlin Krisko & The Broadcast cut in revisions.
+St. Paul & The Broken Bones, Caitlin Krisko & The Broadcast, Carly Harvey cut in revisions.
 
 Fast track benched: Kat Riggins, Sugaray Rayford, Garret T. Willie, Jade MacRae,
 Sister Sparrow & The Dirty Birds.
 
-Seen once, benched: Eddie 9V, GA-20, John Primer.
+Seen once, benched: Eddie 9V, GA-20, John Primer, James Hunter Six.
 
 Legacy tier held out by design: Buddy Guy, Bobby Rush, Eric Clapton.
 
