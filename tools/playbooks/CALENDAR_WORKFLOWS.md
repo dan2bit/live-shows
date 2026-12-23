@@ -418,7 +418,7 @@ travel, family commitments, recovery time, or voluntary show-density limits.
 - **The block carries a note explaining the reason** in its description (e.g. "out of town",
   "Beach Week", "rest — too many recent shows"). The reason is for Dan and for the
   conversation only: the email routines never copy a block's reason or dates into a public
-  file. A calendar-conflict Pass row says `Calendar block conflict` and nothing more.
+  file. A calendar-conflict Pass row carries the `block` reason tag and nothing more.
 - Created on request from Dan. The email routines never create NO SHOWS blocks — they only
   read them during availability/conflict checks.
 

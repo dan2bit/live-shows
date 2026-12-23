@@ -606,6 +606,31 @@ The sequence for every write:
 4. Run `python3 scripts/validate_potential.py` — fix anything it reports before step 5
 5. Commit to `staging` via `create_or_update_file` with the freshly fetched `sha`
 
+### Pass reason tags
+
+On a Pass row the `Watching For` cell is not a watch. It records why the show was ruled
+out, as tags from a closed vocabulary that the site reads to show the reason at a glance:
+
+| Tag | Meaning |
+|---|---|
+| `block` | The date falls in a calendar block. |
+| `distance` | The venue is too far for this act. |
+| `density` | An adjacent night, or the same night, is already taken by a held show. |
+| `repeat` | Seen or signed already with no show-goals target left, a repeat too soon after the last show, or another date on the same tour was chosen. |
+
+- Write `-` when none applies (a taste call, a bill that does not fit, "passed at listing").
+- Several tags are separated by single spaces, each at most once, always in the order
+  `block distance density repeat` - for example `block repeat`.
+- No prose in this cell on a Pass row. A condition that would reopen the row ("only if
+  the date is confirmed", "if a closer venue is added") goes in `Notes`.
+- `block` is the whole public record of a calendar-block conflict. The conflict-wording
+  rule in `EMAIL_WORKFLOWS.md` still holds: never a block's dates or reason.
+- When a row moves into Pass, replace whatever the cell held with tags or `-`. When a
+  Pass row is restored to Choose or Buy, reset the cell to `-` and write a real watch
+  if there is one. The in-page decision control does both resets on its own.
+- `validate_potential.py` (check 7) rejects anything else, and `auto-promote` runs it,
+  so a Pass row with prose in this cell blocks promotion to `main`.
+
 **Private notes for a potential** (purchasing reminders, fee-avoidance, promo codes,
 box-office tips) go to `dan2bit/live-shows-private → potential_private.tsv`, keyed by
 `Artist` + `Date` — not a column in the public file (removed in PR #59).

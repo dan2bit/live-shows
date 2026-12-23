@@ -26,6 +26,11 @@ Checks:
      group.
   6. No leading '#' row - the in-page editor derives its header from the first
      line, so a comment block wipes every row on save.
+  7. Pass reason tags - on a Pass row, Watching For is not a watch at all: it is
+     '-' or a space-separated list of reason tags from a closed vocabulary
+     (block, distance, density, repeat), each at most once, in that order. The
+     site reads these to show why a show was ruled out, so free text there
+     would render as nothing. Anything worth saying in prose goes in Notes.
 
 A column shift is only visible where a strongly-typed column sits downstream of
 where the shift begins. Everything from Fees Notes to Box Office in this file is
@@ -47,11 +52,19 @@ EXPECTED_COLS = 19
 COL_ARTIST = 0
 COL_DATE = 2
 COL_DECISION = 3
+COL_WATCHING = 4
 COL_PREV_SHOW = 14
 COL_NEXT_SHOW = 15
 
 VALID_DECISIONS = ["Buy", "Choose", "Sell", "Pass"]
 DECISION_RANK = {d: i for i, d in enumerate(VALID_DECISIONS)}
+
+# Reason tags allowed in Watching For on a Pass row, in canonical order.
+#   block     the date falls in a calendar block
+#   distance  the venue is too far for this act
+#   density   an adjacent night, or the same night, is already taken
+#   repeat    seen or signed already, or another date on the tour was chosen
+PASS_REASONS = ["block", "distance", "density", "repeat"]
 
 # A date cell begins with an ISO date. It may carry a weekday, and may describe
 # a run of nights ("2026-09-25 Fri - 2026-09-27 Sun"), so this is a prefix test.
@@ -150,6 +163,26 @@ def main() -> int:
                         f"{wd.group(2)} but {wd.group(1)} is a {actual}"
                     )
             ordering.append((i, row_id, DECISION_RANK.get(decision, 99), m.group(1)))
+
+        # 7. Pass reason tags
+        if decision == "Pass":
+            watching = cols[COL_WATCHING].strip()
+            if watching != "-":
+                tags = watching.split(" ")
+                unknown = [t for t in tags if t not in PASS_REASONS]
+                if not watching or unknown:
+                    errors.append(
+                        f"Row {i} ({row_id}): Watching For on a Pass row must be "
+                        f"'-' or reason tags from {', '.join(PASS_REASONS)}, "
+                        f"separated by single spaces; got {watching[:60]!r}. "
+                        f"Put prose in Notes."
+                    )
+                elif tags != [t for t in PASS_REASONS if t in tags]:
+                    errors.append(
+                        f"Row {i} ({row_id}): Pass reason tags {watching!r} must "
+                        f"each appear once, in the order "
+                        f"{' '.join(PASS_REASONS)}"
+                    )
 
         # 4. Bracket columns must look like show brackets, not prose
         for idx, label in ((COL_PREV_SHOW, headers[COL_PREV_SHOW]),

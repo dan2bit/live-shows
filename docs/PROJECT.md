@@ -43,6 +43,7 @@ Financial and seat detail (Seat Info, Ticket Quantity, Face Value, Fees, Total C
 - **Decision values:** `Buy`, `Buy (paper @ [show])`, `Choose`, `Sell`, `Pass`. Never leave Decision blank — use `Choose` for undecided.
 - **Sort:** Buy → Choose → Sell → Pass (alpha within group), date ascending within each group. Re-sort the full file on every change.
 - **Prev/Next Show brackets:** reference only purchased upcoming shows (status `upcoming` in `live_shows_current.tsv`) — never potentials, never attended shows. Re-check on every purchase or move to attended.
+- **`Watching For` on a Pass row holds reason tags, not a watch:** `-`, or one or more of `block` (falls in a calendar block), `distance` (venue too far for this act), `density` (an adjacent night or the same night is already taken), `repeat` (seen or signed already, or another date on the tour was chosen) - space-separated, each once, in that order. No prose; `validate_potential.py` rejects anything else. On Buy, Choose and Sell rows the column stays free text.
 - **`Sell`** is read-only — set when a confirmed ticket is listed for resale; not editable via the index.html dropdown.
 - **Tier** uses the follows_master vocabulary (`Strong`, `Medium-Strong`, `Medium`, `Lower`/`Low`) — cross-reference `tools/research/follows/follows_master.tsv` rather than writing `TBD` for artists already tiered there.
 - **Pricing is public here by design:** what a potential ticket *costs* (Face Price, Fees Notes) is public; what was actually *spent* on purchased shows is private.

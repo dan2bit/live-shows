@@ -19,7 +19,7 @@ What is private, and where (the rule lives in tools/playbooks/EMAIL_WORKFLOWS.md
 Seat detail is private only while a show is upcoming; once it is attended,
 where the seat was is a memory and may be explicit. A Pass row may name the
 show it conflicts with - that show is already public - but a calendar block is
-only ever "Calendar block conflict".
+only ever the `block` reason tag (or the words "calendar block").
 
 Deliberately not scanned: the potentials Face Price and Fees Notes columns
 (listing prices for shows not bought), and the history YT Title column (video

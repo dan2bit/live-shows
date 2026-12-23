@@ -1455,6 +1455,10 @@ async function handleDecisionChange(select){
     var _target=potentialRows[idx];
     var _fi=rows.findIndex(function(r){return r['Artist']===_target['Artist']&&r['Date']===_target['Date'];});
     if(_fi<0)throw new Error('Row not found in file: '+(_target['Artist']||''));
+    // On a Pass row Watching For holds reason tags, not a watch, so the cell is
+    // cleared whenever a row crosses into or out of Pass (validate_potential.py, check 7).
+    var _wasPass=(rows[_fi]['Decision']||'').toLowerCase()==='pass',_isPass=newVal.toLowerCase()==='pass';
+    if(_wasPass!==_isPass){rows[_fi]['Watching For']='-';potentialRows[idx]['Watching For']='-';}
     rows[_fi]['Decision']=newVal;potentialRows[idx]['Decision']=newVal;
     rows.sort(function(a,b){var rank=function(r){var d=(r['Decision']||'').toLowerCase();return d.startsWith('buy')?0:d==='choose'?1:d==='sell'?2:3;};return rank(a)-rank(b)||(a['Date']||'').localeCompare(b['Date']||'');});
     var pat=localStorage.getItem(PAT_KEY);
