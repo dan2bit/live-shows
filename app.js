@@ -801,10 +801,17 @@ function renderUpcomingRowBystander(row,idx){
     +'<td class="cell-venue col-support">'+vh+'</td><td class="cell-seat col-seat">'+sb+'</td>'
     +'<td class="cell-notes">'+(pn?'<div class="notes-text">'+pn+'</div>':'')+'</td></tr>';
 }
+// Signed-in rows show the public note followed by the private one. The private
+// part gets its own styled span so the seam between the two is never a guess.
+function _notesWithPrivateHtml(pub,pvt){
+  pub=pub||'';pvt=(pvt||'').trim();
+  if(!pvt||pvt==='-')return esc(pub);
+  return esc(pub)+(pub?' ':'')+'<span class="notes-private" title="Private note - signed-in view only"><span class="notes-private-mark" aria-hidden="true">&#128274;</span>'+esc(pvt)+'</span>';
+}
 function renderUpcomingRowAuthed(row,idx,origIdx){
   var days=daysFromNow(row['Show Date']),cls=days<=1?'row-today':days<=7?'row-soon':'';
   var pn=row['Notes / Memories']||'',pvt=row['Private Notes']||'';
-  var fn=pvt?pn+(pn?' · ':'')+pvt:pn,fne=esc(fn);
+  var fne=_notesWithPrivateHtml(pn,pvt);
   var vh=row['Venue Event URL']?'<a href="'+esc(row['Venue Event URL'])+'" target="_blank">'+esc(row['Venue Name'])+'</a>':esc(row['Venue Name']);
   var seat=esc(row['Seat Info / GA']||'');
   var isGroup=(row['Group']||'').trim().toUpperCase()==='Y',showCount=displayOn('count',isGroup?'group':'solo');
@@ -852,7 +859,7 @@ function renderAttendedRowSearch(row,idx){
 function renderAttendedRowAuthed(row,idx,origIdx,fileKey){
   var n=normalizeRow(row),isOtd=isOtdMatch(n.showDate);
   var otdB=isOtd?' <span class="badge badge-otd">📅 On this day</span>':'';
-  var fn=n.pvtNotes&&n.pvtNotes!=='-'?n.notes+(n.notes?' · ':'')+n.pvtNotes:n.notes,fne=esc(fn);
+  var fne=_notesWithPrivateHtml(n.notes,n.pvtNotes);
   var cellId='cell-at-'+idx;
   var nh=fne?'<div class="notes-text collapsible" id="n-at-'+idx+'" onclick="toggleNote(this,\'nt-at-'+idx+'\')">'+''+fne+'</div><span class="notes-toggle" id="nt-at-'+idx+'" onclick="toggleNote(document.getElementById(\'n-at-'+idx+'\'),this)">more</span>':'';
   var editBtn=makeEditBtn(cellId,fileKey||'current',(origIdx!==undefined?origIdx:idx),'Notes / Memories','notes');
@@ -1315,8 +1322,8 @@ function renderPotentialRowBystander(r,gi){
     +'<td class="col-context cell-context">'+ctx+'</td><td class="cell-pot-notes">'+(pn?'<div>'+pn+'</div>':'')+'</td></tr>';
 }
 function renderPotentialRowAuthed(r,gi){
-  var pn=r['Notes']||'',pvt=r['Private Notes']||'',s=pvt==='-';
-  var fn=!s&&pvt?pn+(pn?' · ':'')+pvt:pn,fne=esc(fn);
+  var pn=r['Notes']||'',pvt=r['Private Notes']||'';
+  var fne=_notesWithPrivateHtml(pn,pvt);
   var vu=_url(r['Event URL'])||_url(r['Purchase URL']),vs=shortVenueName(r['Venue']||'');
   var vh=vu?'<a href="'+esc(vu)+'" target="_blank" style="color:var(--text-muted);text-decoration:none">'+esc(vs)+'</a>':esc(vs);
   var dec=r['Decision']||'',isSell=dec.toLowerCase()==='sell';

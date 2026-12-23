@@ -146,6 +146,9 @@
   .badge-interaction{font-size:11px;background:none;border:none;padding:0;margin-left:4px;}
   .notes-text{max-width:560px;color:var(--text-muted);font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .notes-text.expanded{-webkit-line-clamp:unset;overflow:visible;}
+  /* The private half of a signed-in note: tinted, italic, lock-marked. */
+  .notes-private{color:var(--yellow);font-style:italic;opacity:.85;}
+  .notes-private-mark{font-style:normal;font-size:10px;margin-right:3px;}
   .notes-toggle{font-family:var(--mono);font-size:10px;color:var(--text-dim);cursor:pointer;margin-left:4px;display:none;}
   .notes-toggle:hover{color:var(--text-muted);}
   .support{color:var(--text-muted);font-size:12px;margin-top:2px;}
