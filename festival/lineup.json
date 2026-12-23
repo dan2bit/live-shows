@@ -17,7 +17,7 @@
         {
           "stage": 2,
           "time": "12:00",
-          "artist": "Toronzo Cannon",
+          "artist": "Evan Nicole Bell",
           "favorite": false
         },
         {
@@ -29,7 +29,7 @@
         {
           "stage": 2,
           "time": "1:00",
-          "artist": "Evan Nicole Bell",
+          "artist": "Ghalia Volt",
           "favorite": false
         },
         {
@@ -41,7 +41,7 @@
         {
           "stage": 2,
           "time": "2:00",
-          "artist": "Ghalia Volt",
+          "artist": "D.K. Harrell",
           "favorite": false
         },
         {
@@ -53,7 +53,7 @@
         {
           "stage": 2,
           "time": "3:00",
-          "artist": "D.K. Harrell",
+          "artist": "Shemekia Copeland",
           "favorite": false
         },
         {
@@ -101,7 +101,11 @@
           "stage": 1,
           "time": "7:30",
           "artist": "Ally Venable",
-          "favorite": false
+          "favorite": false,
+          "display": {
+            "short": "Ally Venable",
+            "medium": "Ally Venable"
+          }
         },
         {
           "stage": 2,
@@ -262,13 +266,8 @@
         {
           "stage": 2,
           "time": "7:00",
-          "artist": "St. Paul & The Broken Bones",
-          "favorite": false,
-          "display": {
-            "short": "Broken Bones",
-            "medium": "Broken Bones",
-            "poster": "St. Paul & The Broken Bones"
-          }
+          "artist": "The California Honeydrops",
+          "favorite": false
         },
         {
           "stage": 1,
@@ -343,12 +342,8 @@
         {
           "stage": 2,
           "time": "2:00",
-          "artist": "Caitlin Krisko & The Broadcast",
-          "favorite": false,
-          "display": {
-            "medium": "Caitlin Krisko",
-            "poster": "Caitlin Krisko & The Broadcast"
-          }
+          "artist": "Maggie Rose",
+          "favorite": false
         },
         {
           "stage": 1,
@@ -365,7 +360,7 @@
         {
           "stage": 1,
           "time": "4:30",
-          "artist": "Sue Foley",
+          "artist": "Beth Hart",
           "favorite": false
         },
         {
@@ -377,7 +372,7 @@
         {
           "stage": 1,
           "time": "5:30",
-          "artist": "Southern Avenue",
+          "artist": "Ana Popović",
           "favorite": false
         },
         {
@@ -401,13 +396,13 @@
         {
           "stage": 1,
           "time": "7:30",
-          "artist": "Beth Hart",
+          "artist": "Sue Foley",
           "favorite": false
         },
         {
           "stage": 2,
           "time": "7:00",
-          "artist": "Ana Popović",
+          "artist": "Jackie Venson",
           "favorite": false
         },
         {
@@ -419,7 +414,7 @@
         {
           "stage": 2,
           "time": "8:00",
-          "artist": "Jackie Venson",
+          "artist": "Southern Avenue",
           "favorite": true
         },
         {
@@ -441,9 +436,17 @@
     "Allman Betts Family Revival: A Decade of Revival": {
       "medium": "Allman Betts Family Revival"
     },
+    "Ally Venable Band": {
+      "short": "Ally Venable",
+      "medium": "Ally Venable"
+    },
     "Alsarah & the Nubatones": {
       "short": "Nubatones",
       "medium": "Nubatones"
+    },
+    "Altered Five Blues Band": {
+      "short": "Altered Five",
+      "medium": "Altered Five Blues Band"
     },
     "Anthony Rosano and The Conqueroos": {
       "medium": "Anthony Rosano"

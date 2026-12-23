@@ -5,15 +5,18 @@ Format: 45-minute sets, 15-minute changeovers. Second stage on the hour, Main st
 (so the Main closers - Kingfish, Batiste, Larkin Poe - end each night last). All three days run
 10 slots per stage from noon. Final two acts on each stage each night are favorites-list artists.
 No act plays twice. 60 acts.
+Revised 2026-12-22: Shemekia Copeland in for Toronzo Cannon, The California Honeydrops in for
+St. Paul & The Broken Bones, Maggie Rose in for Caitlin Krisko & The Broadcast, Sue Foley and
+Beth Hart trade slots, Southern Avenue moves into Sunday's final two, cut list brought up to date.
 
 ## Day 1 (Friday) — Blues
 
 | Time | Main Stage | Time | Second Stage |
 |------|-----------|------|--------------|
-| 12:30 | Buffalo Nichols | 12:00 | Toronzo Cannon |
-| 1:30 | Taj Farrant | 1:00 | Evan Nicole Bell |
-| 2:30 | Matteo Mancuso | 2:00 | Ghalia Volt |
-| 3:30 | Selwyn Birchwood | 3:00 | D.K. Harrell |
+| 12:30 | Buffalo Nichols | 12:00 | Evan Nicole Bell |
+| 1:30 | Taj Farrant | 1:00 | Ghalia Volt |
+| 2:30 | Matteo Mancuso | 2:00 | D.K. Harrell |
+| 3:30 | Selwyn Birchwood | 3:00 | Shemekia Copeland |
 | 4:30 | Eric Johanson | 4:00 | Albert Castiglia |
 | 5:30 | Sonny Landreth | 5:00 | Mike Zito |
 | 6:30 | Tab Benoit | 6:00 | Robert Jon & The Wreck |
@@ -36,12 +39,12 @@ for the Keb' Mo' / Eric Gales close. Mancuso follows Farrant for the young-virtu
 | 4:30 | The War and Treaty | 4:00 | The Bros. Landreth |
 | 5:30 | The Avett Brothers | 5:00 | JJ Grey & Mofro |
 | 6:30 | Daniel Donato's Cosmic Country | 6:00 | James Hunter Six |
-| 7:30 | The Wood Brothers | 7:00 | St. Paul & The Broken Bones |
+| 7:30 | The Wood Brothers | 7:00 | The California Honeydrops |
 | 8:30 | **The Lone Bellow** | 8:00 | **Galactic** |
 | 9:30 | **Jon Batiste** | 9:00 | **Trombone Shorty & Orleans Avenue** |
 
 Notes: Jon Batiste headlines Main and closes the festival Saturday (9:30). Second stage back half
-is the brass/soul escalation - James Hunter Six, St. Paul & The Broken Bones, Galactic,
+is the brass/soul escalation - James Hunter Six, The California Honeydrops, Galactic,
 Trombone Shorty closing. JJ Grey & Mofro at 5:00.
 
 ## Day 3 (Sunday) — Female / Female-Led
@@ -50,30 +53,34 @@ Trombone Shorty closing. JJ Grey & Mofro at 5:00.
 |------|-----------|------|--------------|
 | 12:30 | Carly Harvey | 12:00 | Muireann Bradley |
 | 1:30 | Grace Bowers | 1:00 | Danielle Ponder |
-| 2:30 | Danielle Nicole | 2:00 | Caitlin Krisko & The Broadcast |
+| 2:30 | Danielle Nicole | 2:00 | Maggie Rose |
 | 3:30 | Nikki Hill | 3:00 | Judith Hill |
-| 4:30 | Sue Foley | 4:00 | Lake Street Dive |
-| 5:30 | Southern Avenue | 5:00 | ZZ Ward |
+| 4:30 | Beth Hart | 4:00 | Lake Street Dive |
+| 5:30 | Ana Popović | 5:00 | ZZ Ward |
 | 6:30 | Samantha Fish | 6:00 | Joanne Shaw Taylor |
-| 7:30 | Beth Hart | 7:00 | Ana Popović |
-| 8:30 | **Vanessa Collier** | 8:00 | **Jackie Venson** |
+| 7:30 | Sue Foley | 7:00 | Jackie Venson |
+| 8:30 | **Vanessa Collier** | 8:00 | **Southern Avenue** |
 | 9:30 | **Larkin Poe** | 9:00 | **Allison Russell** |
 
-Notes: Headliner swap - Vanessa Collier leads into Larkin Poe on Main; Jackie Venson leads into
-Allison Russell on Second. Muireann Bradley opens the day solo fingerstyle.
+Notes: Headliner swap - Vanessa Collier leads into Larkin Poe on Main; Southern Avenue leads into
+Allison Russell on Second, with Jackie Venson one slot ahead. Muireann Bradley opens the day solo fingerstyle.
 
 ## Cut list (tracked)
 
 Favorites/anchors benched: Greensky Bluegrass, Taj Mahal, Lyle Lovett, Bonnie Raitt,
-Dave Alvin, Jimmie Dale Gilmore, SatchVai Band, Suzanne Vega; Mohini Dey, Lindsay Lou,
-Sunny War, Doug MacLeod, Kashus Culpepper cut in revisions.
+Dave Alvin, Jimmie Dale Gilmore, SatchVai Band, Suzanne Vega, North Mississippi Allstars,
+Carolyn Wonderland; Mohini Dey, Lindsay Lou, Sunny War, Doug MacLeod, Kashus Culpepper,
+St. Paul & The Broken Bones, Caitlin Krisko & The Broadcast cut in revisions.
 
-Fast track benched: Kat Riggins, Sugaray Rayford, Garret T. Willie.
+Fast track benched: Kat Riggins, Sugaray Rayford, Garret T. Willie, Jade MacRae,
+Sister Sparrow & The Dirty Birds.
+
+Seen once, benched: Eddie 9V, GA-20, John Primer.
 
 Legacy tier held out by design: Buddy Guy, Bobby Rush, Eric Clapton.
 
-Research-queue bench: Mr. Sipp, John Primer, Ronnie Baker Brooks, Melody Angel, Jerron Paxton,
-Mathias Lattin, Eddie 9V, GA-20, Jade MacRae, J.T. Lauritsen & The Buckshot Hunters,
+Research-queue bench: Toronzo Cannon, Mr. Sipp, Ronnie Baker Brooks, Melody Angel, Jerron Paxton,
+Mathias Lattin, J.T. Lauritsen & The Buckshot Hunters,
 Fantastic Negrito, Laurence Jones, Chantel McGregor, Lance Lopez, Sugar Harp, Weary Ramblers,
 Jontavious Willis, Josh Hoyer & Soul Colossal, Derrick Dove & The Peacekeepers, Amasa Hines,
 Chastity Brown, Candice Ivory, Charly Lowry, Kyshona.
