@@ -21,103 +21,110 @@ The research writeup that goes with the evergreen Spotify playlist
 
 ## Current set
 
-Refilled 2026-12-21. 7 artists, 19 tracks, about 74 minutes.
+Refilled 2026-12-23. 7 artists, 19 tracks, about 77 minutes.
 
-Previous set (ruled 2026-12-20): Corey Harris and Jade MacRae promoted; Sugar Harp and
-Josh Okeefe kept; Hannah Cohen, Dale Ann Bradley and Jon Wilks declined.
+Previous set (ruled 2026-12-22 and 2026-12-23): Sister Sparrow & The Dirty Birds (also fast
+track), Janiva Magness, The Cold Stares and Ronnie Baker Brooks promoted; Indiara Sfair kept;
+Della Mae and Lance Lopez declined. Boston Town (Della Mae) went to the NAR bonus tracks
+playlist.
 
 | # | Artist | Why now | Tracks | Verdict |
 |---|---|---|---|---|
-| 1 | Della Mae | flagged to hear first (2026-12-14); Hamilton Live date is a Choose | 3 | declined (2026-12-22); Boston Town kept for NAR bonus tracks |
-| 2 | Sister Sparrow & The Dirty Birds | active, reviewed 2026-11-30 | 3 | promoted + fast track (2026-12-22) |
-| 3 | Indiara Sfair | active, reviewed 2026-11-30 | 1 | |
-| 4 | Janiva Magness | active, reviewed 2026-11-30 | 3 | promoted (2026-12-22) |
-| 5 | Lance Lopez | active, reviewed 2026-11-30 | 3 | |
-| 6 | The Cold Stares | active, reviewed 2026-11-30 | 3 | |
-| 7 | Ronnie Baker Brooks | active, reviewed 2026-11-30 | 3 | |
+| 1 | Jovin Webb | active, reviewed 2026-11-30 | 3 | |
+| 2 | Jerron Paxton | active, reviewed 2026-11-30 | 2 | |
+| 3 | Reverend Peyton's Big Damn Band | active, reviewed 2026-11-30 | 3 | |
+| 4 | The Cinelli Brothers | active, reviewed 2026-11-30 | 3 | |
+| 5 | DeWolff | active, reviewed 2026-11-30 | 3 | |
+| 6 | Indigenous ft. Mato Nanji | active, reviewed 2026-11-30 | 2 | |
+| 7 | Davy Knowles | active, reviewed 2026-11-30 | 3 | |
+
+No artist was flagged to hear first. The one Bandcamp wishlist row, Josh Okeefe, was heard
+and kept in the set ruled 2026-12-20, so the set starts at the oldest `reviewed` date.
 
 Tracks were taken from the top of a Spotify track search on the artist name, which
-roughly follows popularity. DMV dates below come from the repo (the NAR row and
+roughly follows popularity; collaborations credited to another lead artist and tracks
+over seven minutes were passed over. DMV dates below come from the repo (the NAR row and
 `data/live_shows_potential.tsv`); tour pages were not re-checked at this refill.
 Similar artists are the Last.fm list in `data/artist_spotify.json`, with artists already
 in `follows_master` marked by tier.
 
-### 1. Della Mae
+### 1. Jovin Webb
 
-- Signal: HFTB weekly 2026-12-12; proposed tier Strong
-- Genre: Bluegrass / Americana
-- Links: [site](https://dellamae.com) · [Bandcamp](https://dellamae.bandcamp.com) · [Spotify](https://open.spotify.com/artist/4v6KHXXFsmn8oREWFyodCh)
-- Tracks: Magic Accident (3:52) · Ain't No Ash Will Burn (4:18) · Boston Town (3:24)
-- Latest release: Magic Accident (2026-01-23, Compass Records)
-- DMV: Hamilton Live, Washington DC, Sat 2027-03-06 - in potentials as Choose, on sale
+- Signal: BMA 2025 Best Emerging Artist nominee; no proposed tier
+- Genre: Contemporary blues / soul
+- Links: [site](https://www.jovinwebb.com) · [Spotify](https://open.spotify.com/artist/7tPs43oKJNTRvGr6IQ8N9k) · no Bandcamp
+- Tracks: Gunpowder & Lead (3:11) · Drunk on Your Love (3:43) · Pray For Me (4:25)
+- Latest release: Son of a Sinner (2026-09-18)
+- DMV: none in the repo
+- Similar: Heavydrunk, Mick Clarke, Toronzo Cannon (in NAR), Sari Schorr, Eric Johanson (Strong)
+
+### 2. Jerron Paxton
+
+- Signal: BMA 2025 Acoustic Album nominee; KTBA Alaska 2025; no proposed tier
+- Genre: Pre-war blues / ragtime / old-time
+- Links: [site](https://www.jerronpaxton.com) · [Spotify](https://open.spotify.com/artist/6UjmSUS82bBSEjsybZkVc2) · no Bandcamp
+- Tracks: What's Gonna Become of Me (3:49) · So Much Weed (4:07)
+- Latest release: Things Done Changed (2024-10-18)
+- DMV: none in the repo
+- Similar: Jontavious Willis (Medium), Frank Fairfield, Frank Proffitt, Carling & Will
+- Note: two tracks because the rest of the top results are guest spots on other artists' records
+
+### 3. Reverend Peyton's Big Damn Band
+
+- Signal: KTBA XI 2026; played Rams Head On Stage 2026-04-29 (passed that time, watching for a return visit); no proposed tier
+- Genre: Country blues / roots / blues-rock
+- Links: [site](https://www.reverendpeytonsbigdamnband.com) · [Bandcamp](https://reverendpeytonsbigdamnband.bandcamp.com) · [Spotify](https://open.spotify.com/artist/6Ec85Uubz3lO7BIEvcBfZK) (listed on Spotify as "The Reverend Peyton's Big Damn Band")
+- Tracks: Poor Until Payday (3:53) · Clap Your Hands (4:29) · Pot Roast and Kisses (5:01)
+- Latest release: Honeysuckle (2025-02-21)
+- DMV: none in the repo
+- Similar: William Elliott Whitmore, Seasick Steve, Muireann Bradley (Strong), The Dead South, The Devil Makes Three (Strong)
+
+### 4. The Cinelli Brothers
+
+- Signal: KTBA XI 2026; no proposed tier
+- Genre: Blues-rock / rhythm and blues
+- Links: [site](https://www.thecinellibrothers.com) · [Bandcamp](https://thecinellibrothers.bandcamp.com) · [Spotify](https://open.spotify.com/artist/25Sjy5qO63Dpa7nqHjTTNF)
+- Tracks: Married Woman (3:55) · See About Me (3:33) · Don't Need No Favor (3:34)
+- Latest release: Fresco (2026-10-01)
+- DMV: none in the repo
+- Similar: Mud Morganfield, John Primer (Medium-Strong), Ian Siegal, Big Walter Horton's Blues Harp Band, Jimmy Burns
+- Note: London-based; the NAR row says they tour the USA but are mainly in Europe
+
+### 5. DeWolff
+
+- Signal: KTBA XII 2027 early announce; no proposed tier
+- Genre: Blues-rock / psychedelic rock / roots
+- Links: [site](https://www.dewolffmusic.com) · [Bandcamp](https://dewolff.bandcamp.com) · [Spotify](https://open.spotify.com/artist/1OHnmln4huMiBLyxBHNx0k)
+- Tracks: Full Moon Ritual (3:58) · Natural Woman (3:06) · Let's Stay Together (3:02)
+- Latest release: Fuego! (2025-12-04)
+- DMV: none in the repo
+- Similar: Blues Pills, Radio Moscow, Monster Truck, Siena Root, Colour Haze (none in follows_master)
+- Note: Dutch trio, mainly European touring; Natural Woman and Let's Stay Together share titles with soul standards and are probably covers (not checked)
+
+### 6. Indigenous ft. Mato Nanji
+
+- Signal: Hub City Vinyl 2026 calendar (2026-05-17); no proposed tier
+- Genre: Native American blues-rock
+- Links: [site](https://www.indigenousmusic.com) · [Spotify](https://open.spotify.com/artist/6NuIyLtqJr16cky7Dup4d5) (listed on Spotify as "Indigenous") · no Bandcamp
+- Tracks: Grey Skies (5:03) · Don't Let Them Drive You Away (5:46)
+- Latest release: the Spotify cache shows 3 Skulls and the Truth (2012-09-25), a collaboration; the NAR row names Hoka Hey (2019)
+- DMV: none in the repo
 - Similar: no Last.fm data cached
-- Note: female-fronted - check hat eligibility if promoted
+- Note: two tracks because the songs run long
 
-### 2. Sister Sparrow & The Dirty Birds
+### 7. Davy Knowles
 
-- Signal: Gnoosic notable (ex.8); no proposed tier
-- Genre: Soul / Funk / Rock
-- Links: [site](https://www.sistersparrow.com) · [Bandcamp](https://sistersparrow.bandcamp.com) · [Spotify](https://open.spotify.com/artist/5kah03Pzp6s8eD8vRIhdfL) (listed on Spotify as "Sister Sparrow")
-- Tracks: Mama Knows (3:32) · Sugar (3:02) · Gold (3:14)
-- Latest release: Gold (2018-10-12); the NAR row says a new album is in progress
+- Signal: Hub City Vinyl 2026 calendar (2026-09-17); no proposed tier
+- Genre: Blues-rock
+- Links: [site](https://www.davyknowles.com) · [Spotify](https://open.spotify.com/artist/4yiPHMcw2R2SKfIsMuatfB) · no Bandcamp
+- Tracks: Oxford, Ms (3:19) · Raging Sea (6:05) · Never Gonna Be the Same (2:43)
+- Latest release: Live, Vol. 1 (2026-08-14)
 - DMV: none in the repo
-- Similar: Mingo Fishtrap, JJ Grey, Love in Stockholm (none in follows_master under those names; JJ Grey & Mofro is tracked)
-
-### 3. Indiara Sfair
-
-- Signal: Gnoosic notable (ex.10); no proposed tier
-- Genre: Blues harmonica / Brazilian blues
-- Links: [teaching site](https://harmoniclass.com) · [YouTube](https://youtube.com/c/indiarasfair) · [Spotify](https://open.spotify.com/artist/5WfHQfrrbcQ3AYCcdUvPFh) · no Bandcamp
-- Tracks: Improvisation in Cm (3:19)
-- Latest release: INTO THE WIND (2026-04-17)
-- DMV: none in the repo
-- Similar: Juzzie Smith, Floyd Lee, Lloyd Spiegel, Manuel Galvin, The Bluesbones (none in follows_master)
-- Note: a harmonica player rather than a guitarist; one track because most of her Spotify catalog is guest spots
-
-### 4. Janiva Magness
-
-- Signal: Gnoosic notable (ex.4); no proposed tier
-- Genre: Blues / Soul / Americana
-- Links: [site](https://www.janivamagness.com) · [Bandcamp](https://janiva-magness.bandcamp.com) · [Spotify](https://open.spotify.com/artist/3igRFmvurYBLvQ4aYliwXg)
-- Tracks: Walkin' In The Sun (3:56) · Masterpiece, with Joe Bonamassa (3:36) · You Were Never Mine (4:36)
-- Latest release: Truth In The Room - The Clearmountain Sessions (Live) (2026-08-07)
-- DMV: none in the repo
-- Similar: Ruthie Foster (Strong), Danielle Nicole (Strong), Mike Zito (Strong), Joanne Shaw Taylor (Strong), Shemekia Copeland (Strong) - all five already followed
-- Note: female artist - check hat eligibility if promoted
-
-### 5. Lance Lopez
-
-- Signal: Gnoosic notable (ex.4); no proposed tier
-- Genre: Texas blues-rock
-- Links: [site](https://www.lancelopezguitarist.com) · [Bandcamp](https://lancelopez.bandcamp.com) · [Spotify](https://open.spotify.com/artist/76NkugbfY4BcWwrdxsahhm)
-- Tracks: Easy To Leave (4:32) · One Half Hour (4:18) · Hard Time (4:13)
-- Latest release: Two Wolf (2025-06-06)
-- DMV: none in the repo
-- Similar: Stoney Curtis Band, Michael Katon, Blindside Blues Band, Buddaheads, Craig Erickson (none in follows_master)
-
-### 6. The Cold Stares
-
-- Signal: KTBA Alaska 2025; no proposed tier
-- Genre: Blues-rock (two-piece)
-- Links: [site](https://www.thecoldstares.com) · [Bandcamp](https://thecoldstares.bandcamp.com) · [Spotify](https://open.spotify.com/artist/0hLLs7dOw0Z1XBFFrLSDln)
-- Tracks: Eula Mae (4:12) · In The Night Time (3:08) · Heavy Shoes (3:11)
-- Latest release: Texas (2026-05-01)
-- DMV: Jammin' Java, Vienna VA, Sat 2027-04-24 - in potentials as Pass (added 2026-12-19)
-- Similar: Tyler Bryant & The Shakedown (in NAR), Goodbye June, Jared James Nichols (Medium), Kenny Wayne Shepherd Band (Strong), Robert Jon & the Wreck (Strong)
-
-### 7. Ronnie Baker Brooks
-
-- Signal: BMA 2025 winner, Contemporary Blues Male + Album; no proposed tier
-- Genre: Electric blues / Chicago blues
-- Links: [Spotify](https://open.spotify.com/artist/1R61o55489TKal84OYdcnI) · no Bandcamp · the Official Site cell in NAR (`ronniebakerbrownsmusic.com`) looks misspelled and needs checking
-- Tracks: Doing Too Much, with Big Head Todd Mohr (4:18) · Times Have Changed, with Al Kapone (5:18) · Show Me, with Steve Cropper (3:59)
-- Latest release: Blues In My DNA (2024-10-11)
-- DMV: none in the repo
-- Similar: Scott Holt, Bill Perry, Craig Erickson, Wes Jeans, Hitman Blues Band (none in follows_master)
-- Note: brother Wayne Baker Brooks is also in NAR (pending-review)
+- Similar: When Rivers Meet, Bernard Allison, Joanne Shaw Taylor (Strong), Walter Trout (Strong), Danny Bryant
 
 ## Next in the queue
 
-By the same order, the next refill starts with: Jovin Webb, Jerron Paxton, Reverend
-Peyton's Big Damn Band, The Cinelli Brothers, DeWolff (all `active`, reviewed
-2026-11-30). Our Native Daughters is owned on Bandcamp and is ruled on without a listen.
+By the same order, the next refill starts with: Matt Schofield, Toronzo Cannon, Melody
+Angel, Kyshona (all `active`, reviewed 2026-11-30), then the `active` rows that have no
+`reviewed` stamp yet, oldest source first. Our Native Daughters is owned on Bandcamp and is
+ruled on without a listen.
