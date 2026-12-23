@@ -783,12 +783,12 @@ apply the calendar conflict rule before creating an on-sale reminder (Step 4).
 
 - **Timed show already booked:** skip silently.
 - **All-day `NO SHOWS` block:**
-  - Strong tier → add Pass row with `Watching For` = `Calendar block conflict`
+  - Strong tier → add Pass row with `Watching For` = `block`
   - Medium or lower → skip silently.
 - **Date open:** proceed.
 
 **Conflict wording in public files (hard rule):** a Pass row for a calendar block records
-the generic conflict only - `Calendar block conflict`. Never write a block's dates or its
+the generic conflict only - the `block` reason tag. Never write a block's dates or its
 reason (travel, a family event, rest) into any public column. The same holds for every
 other public note: say "falls in a calendar block" or "clear", and never describe a
 neighbouring block. Block dates and reasons live on the calendar only; they say when the
@@ -854,6 +854,11 @@ list shows, for every Buy/Choose row, both URLs and where each came from. Any li
 still missing is a numbered question to Dan in that list, not a silent `-`. Write
 the fallbacks (calendar `Event URL`, `-` `Purchase URL`) only after he has had the
 chance to answer. A Pass row needs neither link.
+
+**Tag every Pass row with its reason.** On a Pass row `Watching For` holds reason tags
+(`block`, `distance`, `density`, `repeat`) or `-`, never prose - see
+`DATA_WRITE_PROTOCOLS.md` → Pass reason tags. Show the proposed tags in the confirmation
+list alongside the row.
 
 **Write the reason, not the status (#440).** When the confirmed row is written, its
 `Notes` and `Availability Notes` carry why - fit, bill, source, and any collision named
