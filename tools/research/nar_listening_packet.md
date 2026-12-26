@@ -124,7 +124,21 @@ in `follows_master` marked by tier.
 
 ## Next in the queue
 
-By the same order, the next refill starts with: Matt Schofield, Toronzo Cannon, Melody
-Angel, Kyshona (all `active`, reviewed 2026-11-30), then the `active` rows that have no
-`reviewed` stamp yet, oldest source first. Our Native Daughters is owned on Bandcamp and is
-ruled on without a listen.
+Checked 2026-12-26 against the NAR file, by the selection order above. Nobody is flagged
+to hear first. The only Bandcamp wishlist row, Josh Okeefe, was heard and kept on
+2026-12-20, so he is not packeted again. The next refill, in order:
+
+1. Matt Schofield (`active`, reviewed 2026-11-30)
+2. Toronzo Cannon (`active`, reviewed 2026-11-30)
+3. Melody Angel (`active`, reviewed 2026-11-30)
+4. Kyshona (`active`, reviewed 2026-11-30)
+5. Weary Ramblers (`active`, no `reviewed` stamp; source 2026-07-03)
+6. J.T. Lauritsen & The Buckshot Hunters (`active`, no stamp; source 2026-07-03)
+7. Candice Ivory (`active`, no stamp; source 2026-07-03)
+8. Doug MacLeod (`active`, no stamp; source 2026-07-03)
+
+The set stops wherever about 75 minutes lands, so 7 and 8 may slip to the refill after.
+Then: Bill Kirchen and Charlie Parr (source 2026-07-30); Anthony Gomes, Nick Moss Band and
+Turnpike Troubadours (2026-09-13); Aynsley Lister (2026-09-21); then the strongest
+`pending-review` signals. Our Native Daughters is owned on Bandcamp and is ruled on without
+a listen.
