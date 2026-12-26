@@ -30,11 +30,11 @@ playlist.
 
 | # | Artist | Why now | Tracks | Verdict |
 |---|---|---|---|---|
-| 1 | Jovin Webb | active, reviewed 2026-11-30 | 3 | |
-| 2 | Jerron Paxton | active, reviewed 2026-11-30 | 2 | |
-| 3 | Reverend Peyton's Big Damn Band | active, reviewed 2026-11-30 | 3 | |
-| 4 | The Cinelli Brothers | active, reviewed 2026-11-30 | 3 | |
-| 5 | DeWolff | active, reviewed 2026-11-30 | 3 | |
+| 1 | Jovin Webb | active, reviewed 2026-11-30 | 3 | promoted (2026-12-26) |
+| 2 | Jerron Paxton | active, reviewed 2026-11-30 | 2 | kept, reviewed 2026-12-26 |
+| 3 | Reverend Peyton's Big Damn Band | active, reviewed 2026-11-30 | 3 | promoted (2026-12-26) |
+| 4 | The Cinelli Brothers | active, reviewed 2026-11-30 | 3 | declined (2026-12-26) |
+| 5 | DeWolff | active, reviewed 2026-11-30 | 3 | declined (2026-12-26); Natural Woman kept for NAR bonus tracks |
 | 6 | Indigenous ft. Mato Nanji | active, reviewed 2026-11-30 | 2 | |
 | 7 | Davy Knowles | active, reviewed 2026-11-30 | 3 | |
 
