@@ -21,124 +21,124 @@ The research writeup that goes with the evergreen Spotify playlist
 
 ## Current set
 
-Refilled 2026-12-23. 7 artists, 19 tracks, about 77 minutes.
+Refilled 2026-12-28. 7 artists, 19 tracks, about 78 minutes.
 
-Previous set (ruled 2026-12-22 and 2026-12-23): Sister Sparrow & The Dirty Birds (also fast
-track), Janiva Magness, The Cold Stares and Ronnie Baker Brooks promoted; Indiara Sfair kept;
-Della Mae and Lance Lopez declined. Boston Town (Della Mae) went to the NAR bonus tracks
-playlist.
+Previous set (ruled 2026-12-26 and 2026-12-28): Jovin Webb, Reverend Peyton's Big Damn Band
+and Davy Knowles promoted; Jerron Paxton and Indigenous ft. Mato Nanji kept; The Cinelli
+Brothers and DeWolff declined. Natural Woman (DeWolff) went to the NAR bonus tracks playlist.
+Toronzo Cannon was pulled ahead of the queue on 2026-12-26, heard with that set and promoted
+on 2026-12-28.
 
 | # | Artist | Why now | Tracks | Verdict |
 |---|---|---|---|---|
-| 1 | Jovin Webb | active, reviewed 2026-11-30 | 3 | promoted (2026-12-26) |
-| 2 | Jerron Paxton | active, reviewed 2026-11-30 | 2 | kept, reviewed 2026-12-26 |
-| 3 | Reverend Peyton's Big Damn Band | active, reviewed 2026-11-30 | 3 | promoted (2026-12-26) |
-| 4 | The Cinelli Brothers | active, reviewed 2026-11-30 | 3 | declined (2026-12-26) |
-| 5 | DeWolff | active, reviewed 2026-11-30 | 3 | declined (2026-12-26); Natural Woman kept for NAR bonus tracks |
-| 6 | Indigenous ft. Mato Nanji | active, reviewed 2026-11-30 | 2 | |
-| 7 | Davy Knowles | active, reviewed 2026-11-30 | 3 | |
+| 1 | Matt Schofield | active, reviewed 2026-11-30 | 3 | |
+| 2 | Melody Angel | active, reviewed 2026-11-30 | 3 | |
+| 3 | Kyshona | active, reviewed 2026-11-30 | 2 | |
+| 4 | Weary Ramblers | active, no stamp; source 2026-07-03 | 2 | |
+| 5 | J.T. Lauritsen & The Buckshot Hunters | active, no stamp; source 2026-07-03 | 3 | |
+| 6 | Candice Ivory | active, no stamp; source 2026-07-03 | 3 | |
+| 7 | Doug MacLeod | active, no stamp; source 2026-07-03 | 3 | |
 
-No artist was flagged to hear first. The one Bandcamp wishlist row, Josh Okeefe, was heard
-and kept in the set ruled 2026-12-20, so the set starts at the oldest `reviewed` date.
+No artist was flagged to hear first, and no Bandcamp wishlist row is waiting, so the set
+is the written queue from the last refill in order, less Toronzo Cannon.
 
 Tracks were taken from the top of a Spotify track search on the artist name, which
-roughly follows popularity; collaborations credited to another lead artist and tracks
-over seven minutes were passed over. DMV dates below come from the repo (the NAR row and
-`data/live_shows_potential.tsv`); tour pages were not re-checked at this refill.
-Similar artists are the Last.fm list in `data/artist_spotify.json`, with artists already
-in `follows_master` marked by tier.
+roughly follows popularity; collaborations credited to another lead artist, seasonal
+tracks, live duplicates and tracks over seven minutes were passed over. DMV dates below
+come from the repo (the NAR row and `data/live_shows_potential.tsv`); tour pages were not
+re-checked at this refill. Similar artists are the Last.fm list in
+`data/artist_spotify.json`, with artists already in `follows_master` marked by tier.
 
-### 1. Jovin Webb
+### 1. Matt Schofield
 
-- Signal: BMA 2025 Best Emerging Artist nominee; no proposed tier
-- Genre: Contemporary blues / soul
-- Links: [site](https://www.jovinwebb.com) · [Spotify](https://open.spotify.com/artist/7tPs43oKJNTRvGr6IQ8N9k) · no Bandcamp
-- Tracks: Gunpowder & Lead (3:11) · Drunk on Your Love (3:43) · Pray For Me (4:25)
-- Latest release: Son of a Sinner (2026-09-18)
+- Signal: Hub City Vinyl 2026 calendar (2026-08-13); no proposed tier
+- Genre: British blues-rock
+- Links: [site](https://www.mattschofield.com) · [Spotify](https://open.spotify.com/artist/2X84rq2QtQimpEoY6Ms7JE) · no Bandcamp
+- Tracks: Can't Catch My Breath (5:38) · Anything But Time (3:38) · Don't Know What I'd Do (4:12)
+- Latest release: Many Moons, Vol. 1 (2025-05-18)
 - DMV: none in the repo
-- Similar: Heavydrunk, Mick Clarke, Toronzo Cannon (in NAR), Sari Schorr, Eric Johanson (Strong)
+- Similar: Oli Brown, Scott McKeon, Matt Schofield Trio, Buddy Whittington, Chris Duarte (in NAR)
+- Note: his longer cuts (Black Cat Bone, Lay It Down, Every Day I Have The Blues) run over seven minutes and were passed over
 
-### 2. Jerron Paxton
+### 2. Melody Angel
 
-- Signal: BMA 2025 Acoustic Album nominee; KTBA Alaska 2025; no proposed tier
-- Genre: Pre-war blues / ragtime / old-time
-- Links: [site](https://www.jerronpaxton.com) · [Spotify](https://open.spotify.com/artist/6UjmSUS82bBSEjsybZkVc2) · no Bandcamp
-- Tracks: What's Gonna Become of Me (3:49) · So Much Weed (4:07)
-- Latest release: Things Done Changed (2024-10-18)
+- Signal: Spotify playlist; Chicago Blues Festival headliner (3x); Big Blues Bender; no proposed tier
+- Genre: Electric blues / blues-rock / soul
+- Links: [site](https://melodyangelmusic.com) · [Spotify](https://open.spotify.com/artist/2dQw847lCmOlCnVCo3qegi) · no Bandcamp
+- Tracks: Watch Me (3:58) · I'm Alright (4:15) · Your Person (2:48)
+- Latest release: Dreamcatcher (2026-08-22)
 - DMV: none in the repo
-- Similar: Jontavious Willis (Medium), Frank Fairfield, Frank Proffitt, Carling & Will
-- Note: two tracks because the rest of the top results are guest spots on other artists' records
+- Similar: Mika Mimura, Mike Freeman ZonaVibe, Winnie Dahlgren, Paul Gargiulo Band, Florian Poser (a thin Last.fm match; treat as noise)
 
-### 3. Reverend Peyton's Big Damn Band
+### 3. Kyshona
 
-- Signal: KTBA XI 2026; played Rams Head On Stage 2026-04-29 (passed that time, watching for a return visit); no proposed tier
-- Genre: Country blues / roots / blues-rock
-- Links: [site](https://www.reverendpeytonsbigdamnband.com) · [Bandcamp](https://reverendpeytonsbigdamnband.bandcamp.com) · [Spotify](https://open.spotify.com/artist/6Ec85Uubz3lO7BIEvcBfZK) (listed on Spotify as "The Reverend Peyton's Big Damn Band")
-- Tracks: Poor Until Payday (3:53) · Clap Your Hands (4:29) · Pot Roast and Kisses (5:01)
-- Latest release: Honeysuckle (2025-02-21)
+- Signal: Spotify playlist; collaborators include Ruthie Foster and Keb' Mo'; no proposed tier
+- Genre: Roots / folk / R&B / soul
+- Links: [site](https://kyshona.com) · [Spotify](https://open.spotify.com/artist/6W2VAlwJmXUkGwOmtFCFUA) · no Bandcamp
+- Tracks: The Echo (4:15) · Worried Mind (2:43)
+- Latest release: We The People (Acoustic), single (2026-09-17)
 - DMV: none in the repo
-- Similar: William Elliott Whitmore, Seasick Steve, Muireann Bradley (Strong), The Dead South, The Devil Makes Three (Strong)
+- Similar: Joy Clark, Lilli Lewis, Puneet Gabriel McCorrison, Tre Burt, Dom Flemons
+- Note: two tracks to hold the set near 75 minutes; her top search results are mostly guest spots on other artists' tracks
 
-### 4. The Cinelli Brothers
+### 4. Weary Ramblers
 
-- Signal: KTBA XI 2026; no proposed tier
-- Genre: Blues-rock / rhythm and blues
-- Links: [site](https://www.thecinellibrothers.com) · [Bandcamp](https://thecinellibrothers.bandcamp.com) · [Spotify](https://open.spotify.com/artist/25Sjy5qO63Dpa7nqHjTTNF)
-- Tracks: Married Woman (3:55) · See About Me (3:33) · Don't Need No Favor (3:34)
-- Latest release: Fresco (2026-10-01)
+- Signal: 2026 IBC Solo/Duo winner and Best Solo/Duo Guitarist (Chad Elliott); Bender 2026; no proposed tier
+- Genre: Americana / acoustic blues / folk duo
+- Links: [site](https://www.wearyramblers.com) · [Spotify](https://open.spotify.com/artist/0IdBS2pDWcnNYVIaj1m76g) · no Bandcamp
+- Tracks: Memphis, You & Me (4:03, with Sam Bush) · Tall Virginia Tree (3:52)
+- Latest release: Driftwood (2025-10-31)
 - DMV: none in the repo
-- Similar: Mud Morganfield, John Primer (Medium-Strong), Ian Siegal, Big Walter Horton's Blues Harp Band, Jimmy Burns
-- Note: London-based; the NAR row says they tour the USA but are mainly in Europe
+- Similar: AJ Lee & Blue Summit, Valley Flower, Chatham Rabbits, Tray Wellington, The Foreign Landers
+- Note: two tracks for an emerging act
 
-### 5. DeWolff
+### 5. J.T. Lauritsen & The Buckshot Hunters
 
-- Signal: KTBA XII 2027 early announce; no proposed tier
-- Genre: Blues-rock / psychedelic rock / roots
-- Links: [site](https://www.dewolffmusic.com) · [Bandcamp](https://dewolff.bandcamp.com) · [Spotify](https://open.spotify.com/artist/1OHnmln4huMiBLyxBHNx0k)
-- Tracks: Full Moon Ritual (3:58) · Natural Woman (3:06) · Let's Stay Together (3:02)
-- Latest release: Fuego! (2025-12-04)
+- Signal: BMA 2026 International Blues Album winner (Still Be Friends); Tampa Bay 2027; no proposed tier
+- Genre: Blue-eyed soul / blues (accordion, harmonica, B3)
+- Links: [site](https://www.jtlauritsen.com) · [Spotify](https://open.spotify.com/artist/2Krddkkhkhg2FSbqQbKmp6) · no Bandcamp
+- Tracks: How Come My Bulldog Don't Bark (4:01) · Still Be Friends (5:25) · More Days Like This (4:26, with Mike Farris)
+- Latest release: LIVE FROM NOTODDEN 2026 (2026-10-30)
+- DMV: none in the repo; the NAR row calls US dates rare, with cruise and festival bookings the realistic catch
+- Similar: Reidar Larsen, B.B. & The Blues Shacks, Mississippi Heat, Rita Engedalen, Kjell Gustavsson
+- Note: studio versions chosen over the live duplicates of the same songs
+
+### 6. Candice Ivory
+
+- Signal: BMA 2026 two-time nominee (Soul Blues Female; Instrumentalist - Vocals); no proposed tier
+- Genre: Avant soul / blues / jazz vocalist
+- Links: [site](https://candiceivory.com) · [Spotify](https://open.spotify.com/artist/3LvvxwFohFRBZ3iS3ocKmp) · [Bandcamp](https://candiceivory.bandcamp.com)
+- Tracks: When The Levee Breaks (3:35) · Foolish Pleasure (4:42) · Me and My Chauffeur (3:33, with Charlie Hunter)
+- Latest release: New Southern Vintage (2025-08-29)
 - DMV: none in the repo
-- Similar: Blues Pills, Radio Moscow, Monster Truck, Siena Root, Colour Haze (none in follows_master)
-- Note: Dutch trio, mainly European touring; Natural Woman and Let's Stay Together share titles with soul standards and are probably covers (not checked)
+- Similar: Chris O'Leary, Bob Corritore, The Dig 3, Jontavious Willis (Medium), D.K. Harrell (Strong)
+- Note: the NAR row marks her hat eligible
 
-### 6. Indigenous ft. Mato Nanji
+### 7. Doug MacLeod
 
-- Signal: Hub City Vinyl 2026 calendar (2026-05-17); no proposed tier
-- Genre: Native American blues-rock
-- Links: [site](https://www.indigenousmusic.com) · [Spotify](https://open.spotify.com/artist/6NuIyLtqJr16cky7Dup4d5) (listed on Spotify as "Indigenous") · no Bandcamp
-- Tracks: Grey Skies (5:03) · Don't Let Them Drive You Away (5:46)
-- Latest release: the Spotify cache shows 3 Skulls and the Truth (2012-09-25), a collaboration; the NAR row names Hoka Hey (2019)
+- Signal: BMA 2026 Acoustic Album winner (Between Somewhere and Goodbye); twice in the Last.fm graph; no proposed tier
+- Genre: Acoustic blues / storyteller
+- Links: [site](https://www.doug-macleod.com) · [Spotify](https://open.spotify.com/artist/74TtiqgtscsnZGa84SHolz) · no Bandcamp
+- Tracks: I'm Gone (3:12) · One Rib Short (4:03) · Between Somewhere and Goodbye (5:13)
+- Latest release: Between Somewhere and Goodbye (2025-06-27)
 - DMV: none in the repo
-- Similar: no Last.fm data cached
-- Note: two tracks because the songs run long
-
-### 7. Davy Knowles
-
-- Signal: Hub City Vinyl 2026 calendar (2026-09-17); no proposed tier
-- Genre: Blues-rock
-- Links: [site](https://www.davyknowles.com) · [Spotify](https://open.spotify.com/artist/4yiPHMcw2R2SKfIsMuatfB) · no Bandcamp
-- Tracks: Oxford, Ms (3:19) · Raging Sea (6:05) · Never Gonna Be the Same (2:43)
-- Latest release: Live, Vol. 1 (2026-08-14)
-- DMV: none in the repo
-- Similar: When Rivers Meet, Bernard Allison, Joanne Shaw Taylor (Strong), Walter Trout (Strong), Danny Bryant
+- Similar: Blues Company, Hans Theessink, Rory Block (in NAR), Eric Bibb (Medium), John Campbell
 
 ## Next in the queue
 
-Checked 2026-12-26 against the NAR file, by the selection order above. Nobody is flagged
-to hear first. The only Bandcamp wishlist row, Josh Okeefe, was heard and kept on
-2026-12-20, so he is not packeted again. The next refill, in order:
+Checked 2026-12-28 against the NAR file, by the selection order above. Nobody is flagged
+to hear first and no Bandcamp wishlist row is waiting. Every `active` row with a `reviewed`
+stamp older than this month is now in the current set or ruled, so the next refill starts
+with the `active` rows that have never been stamped, oldest source first:
 
-1. Matt Schofield (`active`, reviewed 2026-11-30)
-2. Toronzo Cannon (`active`, reviewed 2026-11-30)
-3. Melody Angel (`active`, reviewed 2026-11-30)
-4. Kyshona (`active`, reviewed 2026-11-30)
-5. Weary Ramblers (`active`, no `reviewed` stamp; source 2026-07-03)
-6. J.T. Lauritsen & The Buckshot Hunters (`active`, no stamp; source 2026-07-03)
-7. Candice Ivory (`active`, no stamp; source 2026-07-03)
-8. Doug MacLeod (`active`, no stamp; source 2026-07-03)
+1. Bill Kirchen (source 2026-07-30)
+2. Charlie Parr (source 2026-07-30)
+3. Anthony Gomes (source 2026-09-13)
+4. Nick Moss Band (source 2026-09-13)
+5. Turnpike Troubadours (source 2026-09-13)
+6. Aynsley Lister (source 2026-09-21)
+7. Skip Castro Band (source 2026-12-12)
 
-The set stops wherever about 75 minutes lands, so 7 and 8 may slip to the refill after.
-Then: Bill Kirchen and Charlie Parr (source 2026-07-30); Anthony Gomes, Nick Moss Band and
-Turnpike Troubadours (2026-09-13); Aynsley Lister (2026-09-21); then the strongest
+The set stops wherever about 75 minutes lands. After those come the strongest
 `pending-review` signals. Our Native Daughters is owned on Bandcamp and is ruled on without
 a listen.
