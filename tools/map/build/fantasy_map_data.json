@@ -575,7 +575,7 @@
   }
  ],
  "meta": {
-  "generated_from": "2026-12-27",
+  "generated_from": "2026-12-28",
   "seed": 2026,
   "rise_year": "2026",
   "excluded": [
@@ -2804,16 +2804,11 @@
    "id": "heartland:d1",
    "region": "heartland",
    "members": [
-    "Chelsey Green",
-    "Maggie Rose",
-    "Margo Price",
-    "The Hip Snacks",
-    "The War and Treaty",
-    "Tiera Kennedy",
-    "Yola (DJ)"
+    "Charly Lowry",
+    "Valerie June"
    ],
-   "seat": "The War and Treaty",
-   "suggested_name": "Treaty Fields"
+   "seat": "Valerie June",
+   "suggested_name": "June Fields"
   },
   {
    "id": "heartland:d10",
@@ -2843,6 +2838,21 @@
    "id": "heartland:d2",
    "region": "heartland",
    "members": [
+    "Chelsey Green",
+    "Maggie Rose",
+    "Margo Price",
+    "The Hip Snacks",
+    "The War and Treaty",
+    "Tiera Kennedy",
+    "Yola (DJ)"
+   ],
+   "seat": "The War and Treaty",
+   "suggested_name": "Treaty Prairie"
+  },
+  {
+   "id": "heartland:d3",
+   "region": "heartland",
+   "members": [
     "Alison Krauss",
     "Hayes Carll",
     "Lindsay Lou",
@@ -2851,17 +2861,7 @@
     "The Wood Brothers"
    ],
    "seat": "Shovels & Rope",
-   "suggested_name": "Rope Prairie"
-  },
-  {
-   "id": "heartland:d3",
-   "region": "heartland",
-   "members": [
-    "Charly Lowry",
-    "Valerie June"
-   ],
-   "seat": "Valerie June",
-   "suggested_name": "June Crossing"
+   "suggested_name": "Rope Crossing"
   },
   {
    "id": "heartland:d4",
@@ -3215,7 +3215,6 @@
     "Oliver Wood",
     "Phoenix",
     "The Family Crest",
-    "The North Country",
     "Weyes Blood"
    ],
    "seat": null,
@@ -3252,8 +3251,8 @@
     "The Dip",
     "The James Hunter Six"
    ],
-   "seat": "St. Paul & The Broken Bones",
-   "suggested_name": "Bones Parade"
+   "seat": "Oh He Dead",
+   "suggested_name": "Dead Parade"
   },
   {
    "id": "river_port:d3",
@@ -3632,7 +3631,7 @@
    "id": 12,
    "name": "Alison Krauss",
    "region": "heartland",
-   "district": "heartland:d2",
+   "district": "heartland:d3",
    "size": "waystation",
    "auto_size": "waystation",
    "score": 0.5,
@@ -5070,7 +5069,7 @@
    "id": 83,
    "name": "Charly Lowry",
    "region": "heartland",
-   "district": "heartland:d3",
+   "district": "heartland:d1",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -5114,7 +5113,7 @@
    "id": 85,
    "name": "Chelsey Green",
    "region": "heartland",
-   "district": "heartland:d1",
+   "district": "heartland:d2",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -6832,7 +6831,7 @@
    "id": 169,
    "name": "Hayes Carll",
    "region": "heartland",
-   "district": "heartland:d2",
+   "district": "heartland:d3",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -8666,7 +8665,7 @@
    "id": 258,
    "name": "Lindsay Lou",
    "region": "heartland",
-   "district": "heartland:d2",
+   "district": "heartland:d3",
    "size": "town",
    "auto_size": "town",
    "score": 8.2,
@@ -8907,7 +8906,7 @@
    "id": 272,
    "name": "Maggie Rose",
    "region": "heartland",
-   "district": "heartland:d1",
+   "district": "heartland:d2",
    "size": "town",
    "auto_size": "town",
    "score": 11.1,
@@ -9026,7 +9025,7 @@
    "district": "quiet_woods:d7",
    "size": "town",
    "auto_size": "town",
-   "score": 8.5,
+   "score": 11.5,
    "xy": [
     336.5,
     333.3
@@ -9039,7 +9038,7 @@
    "src": "history pass: seen as support",
    "times_seen": 2,
    "vip": 0,
-   "tier": null,
+   "tier": "Strong",
    "rise": {
     "kind": "founded",
     "shows": 2
@@ -9049,7 +9048,7 @@
    "id": 278,
    "name": "Margo Price",
    "region": "heartland",
-   "district": "heartland:d1",
+   "district": "heartland:d2",
    "size": "village",
    "auto_size": "town",
    "score": 6.0,
@@ -10742,7 +10741,7 @@
    "id": 367,
    "name": "Shovels & Rope",
    "region": "heartland",
-   "district": "heartland:d2",
+   "district": "heartland:d3",
    "size": "city",
    "auto_size": "city",
    "score": 14.1,
@@ -11927,7 +11926,7 @@
    "name": "The Hip Snacks",
    "label": "Hip Snacks",
    "region": "heartland",
-   "district": "heartland:d1",
+   "district": "heartland:d2",
    "size": "town",
    "auto_size": "town",
    "score": 6.0,
@@ -12078,7 +12077,7 @@
    "name": "The North Country",
    "label": "North Country",
    "region": "quiet_woods",
-   "district": "quiet_woods:outskirts",
+   "district": "quiet_woods:pinned",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -12196,7 +12195,7 @@
    "name": "The Secret Sisters",
    "label": "Secret Sisters",
    "region": "heartland",
-   "district": "heartland:d2",
+   "district": "heartland:d3",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -12345,7 +12344,7 @@
    "name": "The War and Treaty",
    "label": "War and Treaty",
    "region": "heartland",
-   "district": "heartland:d1",
+   "district": "heartland:d2",
    "size": "city",
    "auto_size": "city",
    "score": 14.1,
@@ -12396,7 +12395,7 @@
    "name": "The Wood Brothers",
    "label": "Wood Brothers",
    "region": "heartland",
-   "district": "heartland:d2",
+   "district": "heartland:d3",
    "size": "city",
    "auto_size": "city",
    "score": 17.3,
@@ -12449,7 +12448,7 @@
    "id": 411,
    "name": "Tiera Kennedy",
    "region": "heartland",
-   "district": "heartland:d1",
+   "district": "heartland:d2",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
@@ -12697,7 +12696,7 @@
    "id": 423,
    "name": "Valerie June",
    "region": "heartland",
-   "district": "heartland:d3",
+   "district": "heartland:d1",
    "size": "town",
    "auto_size": "town",
    "score": 11.3,
@@ -13001,7 +13000,7 @@
    "id": 442,
    "name": "Yola (DJ)",
    "region": "heartland",
-   "district": "heartland:d1",
+   "district": "heartland:d2",
    "size": "hamlet",
    "auto_size": "hamlet",
    "score": 3.0,
