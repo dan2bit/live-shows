@@ -126,18 +126,21 @@ re-checked at this refill. Similar artists are the Last.fm list in
 
 ## Next in the queue
 
-Checked 2026-12-28 against the NAR file, by the selection order above. Nobody is flagged
-to hear first and no Bandcamp wishlist row is waiting. Every `active` row with a `reviewed`
-stamp older than this month is now in the current set or ruled, so the next refill starts
-with the `active` rows that have never been stamped, oldest source first:
+Checked 2026-12-28 against the NAR file, by the selection order above. Chris Duarte is
+flagged to hear first (flagged 2026-12-28): his row was stamped `reviewed 2026-12-19`
+without a packet listen, and he shares a bill with Indigenous at The Recher on 2027-06-05,
+which is in potentials. No Bandcamp wishlist row is waiting. Every `active` row with a
+`reviewed` stamp older than this month is now in the current set or ruled, so after him the
+next refill takes the `active` rows that have never been stamped, oldest source first:
 
-1. Bill Kirchen (source 2026-07-30)
-2. Charlie Parr (source 2026-07-30)
-3. Anthony Gomes (source 2026-09-13)
-4. Nick Moss Band (source 2026-09-13)
-5. Turnpike Troubadours (source 2026-09-13)
-6. Aynsley Lister (source 2026-09-21)
-7. Skip Castro Band (source 2026-12-12)
+1. Chris Duarte (flagged to hear first)
+2. Bill Kirchen (source 2026-07-30)
+3. Charlie Parr (source 2026-07-30)
+4. Anthony Gomes (source 2026-09-13)
+5. Nick Moss Band (source 2026-09-13)
+6. Turnpike Troubadours (source 2026-09-13)
+7. Aynsley Lister (source 2026-09-21)
+8. Skip Castro Band (source 2026-12-12)
 
 The set stops wherever about 75 minutes lands. After those come the strongest
 `pending-review` signals. Our Native Daughters is owned on Bandcamp and is ruled on without
