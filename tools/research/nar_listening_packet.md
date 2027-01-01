@@ -31,11 +31,11 @@ on 2026-12-28.
 
 | # | Artist | Why now | Tracks | Verdict |
 |---|---|---|---|---|
-| 1 | Matt Schofield | active, reviewed 2026-11-30 | 3 | |
-| 2 | Melody Angel | active, reviewed 2026-11-30 | 3 | |
-| 3 | Kyshona | active, reviewed 2026-11-30 | 2 | |
-| 4 | Weary Ramblers | active, no stamp; source 2026-07-03 | 2 | |
-| 5 | J.T. Lauritsen & The Buckshot Hunters | active, no stamp; source 2026-07-03 | 3 | |
+| 1 | Matt Schofield | active, reviewed 2026-11-30 | 3 | promoted (2027-01-01) |
+| 2 | Melody Angel | active, reviewed 2026-11-30 | 3 | kept, reviewed 2027-01-01 |
+| 3 | Kyshona | active, reviewed 2026-11-30 | 2 | kept, reviewed 2027-01-01 |
+| 4 | Weary Ramblers | active, no stamp; source 2026-07-03 | 2 | declined (2027-01-01); Tall Virginia Tree kept for NAR bonus tracks |
+| 5 | J.T. Lauritsen & The Buckshot Hunters | active, no stamp; source 2026-07-03 | 3 | promoted (2027-01-01) |
 | 6 | Candice Ivory | active, no stamp; source 2026-07-03 | 3 | |
 | 7 | Doug MacLeod | active, no stamp; source 2026-07-03 | 3 | |
 
