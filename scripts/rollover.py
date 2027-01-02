@@ -22,6 +22,17 @@ Three selection modes (exactly one required):
                photos are deliberately never linked to the show row, and those
                must not block or nag. Run monthly, or whenever curation settles.
 
+               Year-end relaxation: once a show's calendar year has ended, the
+               playlist no longer holds its row back. A blank Playlist URL and
+               an open playlist/photo issue stop blocking rows dated before the
+               current year, so history/<year>.tsv is complete when the year
+               flips even if the video backlog is not. This is safe because the
+               writers follow the row: close_playlist_issue.py falls back to
+               history/<year>.tsv when the show has left current, and the photo
+               pipeline already resolves rows across both files. The Setlist.fm
+               URL still blocks in every year. Rows migrated this way are listed
+               in the summary as "playlist pending".
+
   --show DATE  Single-show override: migrates the attended row for that date,
                bypassing the terminal checks (but never the 'attended' check).
 
@@ -278,12 +289,17 @@ def validate_date(date_str: str):
         return None
 
 
-def terminal_gaps(row: dict) -> list:
-    """The still-pending fields that keep a row out of terminal state."""
+def terminal_gaps(row: dict, year_closed: bool = False) -> list:
+    """The still-pending fields that keep a row out of terminal state.
+
+    year_closed: the show's calendar year has ended. The playlist then stops
+    blocking (see "Year-end relaxation" in the module docstring); the setlist
+    never does.
+    """
     gaps = []
     if is_blank(row.get("Setlist.fm URL")):
         gaps.append("Setlist.fm URL")
-    if is_blank(row.get("Playlist URL")):
+    if is_blank(row.get("Playlist URL")) and not year_closed:
         gaps.append("Playlist URL")
     return gaps
 
@@ -473,6 +489,8 @@ def run(mode: str, mode_arg, dry_run: bool, force: bool,
     skipped_blocked = []     # terminal mode: open playlist/photo issue
     skipped_out_of_scope = []  # year/show mode: row outside the selection
     skipped_bad_date = []
+    migrating_pending = []   # terminal mode: closed-year rows leaving with curation pending
+    this_year = datetime.now().year
 
     for row in current_rows:
         date_str = row.get("Show Date", "").strip()
@@ -500,15 +518,25 @@ def run(mode: str, mode_arg, dry_run: bool, force: bool,
             continue
 
         if mode == "terminal":
-            gaps = terminal_gaps(row)
+            # Year-end relaxation: a row from a year that has ended no longer
+            # waits on its playlist or on an open playlist/photo issue.
+            year_closed = dt.year < this_year
+            gaps = terminal_gaps(row, year_closed)
             if gaps:
                 skipped_not_terminal.append((row, gaps))
                 to_keep.append(row)
                 continue
-            if date_str in blocked_dates:
+            if date_str in blocked_dates and not year_closed:
                 skipped_blocked.append((row, blocked_dates[date_str]))
                 to_keep.append(row)
                 continue
+            if year_closed:
+                pending = []
+                if is_blank(row.get("Playlist URL")):
+                    pending.append("Playlist URL blank")
+                pending += blocked_dates.get(date_str, [])
+                if pending:
+                    migrating_pending.append((row, pending))
 
         to_migrate.append(row)
 
@@ -607,6 +635,17 @@ def run(mode: str, mode_arg, dry_run: bool, force: bool,
         for row, gaps in skipped_not_terminal:
             print(f"    {row.get('Show Date', '?')}  {row.get('Artist', '?')}"
                   f" — pending: {', '.join(gaps)}")
+
+    if migrating_pending:
+        print()
+        print(f"  Year-end relaxation: {len(migrating_pending)} closed-year rows "
+              "migrate with curation still pending")
+        print("  (the playlist/photo close workflows write to history/<year>.tsv "
+              "from here on):")
+        for row, reasons in migrating_pending:
+            print(f"    {row.get('Show Date', '?')}  {row.get('Artist', '?')}")
+            for reason in reasons:
+                print(f"         {reason}")
 
     if skipped_blocked:
         print()
@@ -721,7 +760,8 @@ def main() -> None:
         "--terminal",
         action="store_true",
         help="Migrate every attended row at terminal state (setlist + playlist "
-             "present, no open playlist/photo issue). The standing mode.",
+             "present, no open playlist/photo issue). Rows from a year that "
+             "has ended need only the setlist. The standing mode.",
     )
     mode_group.add_argument(
         "--show",

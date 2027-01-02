@@ -18,6 +18,14 @@ Finds the matching row in live_shows_current.tsv and writes the playlist URL
 to the Playlist URL column (col index 16, 0-based, in the 19-column public
 post-privacy-split schema).
 
+If the show has already left current, the row is looked up in
+data/history/<year>.tsv instead (Playlist URL is col index 5 of that 10-column
+schema). rollover.py stops holding a row back for its playlist once the show's
+year has ended, so a playlist filed after the year flips has to land on the
+history row. Current is searched first and history only adds candidates - the
+same "current wins" order the photo pipeline uses - and the one-row-or-error
+rule below applies across both files together.
+
 WHY ARTIST EXISTS
 
 Show Date is not unique - 2026-11-21 currently carries both Fruition at Pearl
@@ -52,11 +60,18 @@ from pathlib import Path
 from name_forms import norm, surface_forms
 
 CURRENT_PATH = Path("data/live_shows_current.tsv")
+HISTORY_DIR = Path("data/history")
 ALIASES_PATH = Path("data/recommend_aliases.tsv")
 PLAYLIST_COL = 16  # 0-based
 SHOW_DATE_COL = 3
 ARTIST_COL = 1
 EXPECTED_COLS = 19
+# history/<year>.tsv: Show Date | Artist | Supporting Acts | Venue |
+# Setlist.fm URL | Playlist URL | Photo URL | Match Type | YT Title | Notes
+HIST_PLAYLIST_COL = 5
+HIST_SHOW_DATE_COL = 0
+HIST_ARTIST_COL = 1
+HIST_EXPECTED_COLS = 10
 
 
 def _base_keys(name):
@@ -98,6 +113,13 @@ def identity_keys(name, pairs=None):
     return keys
 
 
+def _read_lines(path):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return lines
+
+
 def main() -> int:
     if len(sys.argv) not in (3, 4):
         print(
@@ -114,16 +136,15 @@ def main() -> int:
         print(f"ERROR: {CURRENT_PATH} not found", file=sys.stderr)
         return 1
 
-    lines = CURRENT_PATH.read_text(encoding="utf-8").splitlines()
-    while lines and not lines[-1].strip():
-        lines.pop()
+    lines = _read_lines(CURRENT_PATH)
     if not lines:
         print("ERROR: file is empty", file=sys.stderr)
         return 1
 
     # Pass 1 - identify the target row. Nothing is written until exactly one
-    # row is known to be the right one.
-    candidates = []  # (line_index, artist_name)
+    # row is known to be the right one. A candidate is (path, line_index,
+    # artist_name, playlist_col, full_width).
+    candidates = []
     for i, line in enumerate(lines[1:], start=2):
         cols = line.split("\t")
         if len(cols) != EXPECTED_COLS:
@@ -133,11 +154,27 @@ def main() -> int:
             )
             continue
         if cols[SHOW_DATE_COL].strip() == show_date:
-            candidates.append((i, cols[ARTIST_COL].strip()))
+            candidates.append((CURRENT_PATH, i, cols[ARTIST_COL].strip(),
+                               PLAYLIST_COL, EXPECTED_COLS))
+
+    # The show may already have rolled over into history/<year>.tsv. History
+    # rows can be short (trailing tabs stripped on the way through the API), so
+    # only the two key columns have to be present; the target row is padded
+    # back to full width when it is written.
+    history_path = HISTORY_DIR / f"{show_date[:4]}.tsv"
+    history_lines = _read_lines(history_path) if history_path.exists() else []
+    for i, line in enumerate(history_lines[1:], start=2):
+        cols = line.split("\t")
+        if len(cols) <= HIST_ARTIST_COL or len(cols) > HIST_EXPECTED_COLS:
+            continue
+        if cols[HIST_SHOW_DATE_COL].strip() == show_date:
+            candidates.append((history_path, i, cols[HIST_ARTIST_COL].strip(),
+                               HIST_PLAYLIST_COL, HIST_EXPECTED_COLS))
 
     if not candidates:
         print(
-            f"ERROR: no row found with Show Date == {show_date!r} in {CURRENT_PATH}",
+            f"ERROR: no row found with Show Date == {show_date!r} in {CURRENT_PATH}"
+            f" or {history_path}",
             file=sys.stderr,
         )
         return 1
@@ -149,22 +186,22 @@ def main() -> int:
                 f"artist was supplied. Pass the headliner as a third argument.",
                 file=sys.stderr,
             )
-            for i, name in candidates:
-                print(f"  row {i}: {name}", file=sys.stderr)
+            for path, i, name, _, _ in candidates:
+                print(f"  {path.name} row {i}: {name}", file=sys.stderr)
             return 1
 
         pairs = _alias_pairs()
         wanted = identity_keys(artist, pairs)
-        matched = [(i, name) for i, name in candidates
-                   if identity_keys(name, pairs) & wanted]
+        matched = [c for c in candidates
+                   if identity_keys(c[2], pairs) & wanted]
 
         if not matched:
             print(
                 f"ERROR: no row on {show_date!r} matches artist {artist!r}.",
                 file=sys.stderr,
             )
-            for i, name in candidates:
-                print(f"  row {i}: {name}", file=sys.stderr)
+            for path, i, name, _, _ in candidates:
+                print(f"  {path.name} row {i}: {name}", file=sys.stderr)
             return 1
         if len(matched) > 1:
             print(
@@ -172,8 +209,8 @@ def main() -> int:
                 f"Cannot choose between them.",
                 file=sys.stderr,
             )
-            for i, name in matched:
-                print(f"  row {i}: {name}", file=sys.stderr)
+            for path, i, name, _, _ in matched:
+                print(f"  {path.name} row {i}: {name}", file=sys.stderr)
             return 1
         candidates = matched
 
@@ -181,45 +218,50 @@ def main() -> int:
         # Single candidate, but an artist was given - verify rather than ignore
         # it. A mismatch means the date or the title is wrong, and writing the
         # URL anyway would put a playlist on a show it does not belong to.
-        i, name = candidates[0]
+        path, i, name, _, _ = candidates[0]
         pairs = _alias_pairs()
         if not (identity_keys(name, pairs) & identity_keys(artist, pairs)):
             print(
-                f"ERROR: row {i} on {show_date!r} is {name!r}, not {artist!r}. "
+                f"ERROR: {path.name} row {i} on {show_date!r} is {name!r}, not {artist!r}. "
                 f"Refusing to write a playlist URL to a show it may not belong to.",
                 file=sys.stderr,
             )
             return 1
 
-    target_index, target_artist = candidates[0]
+    target_path, target_index, target_artist, playlist_col, full_width = candidates[0]
+    src_lines = lines if target_path == CURRENT_PATH else history_lines
 
     # Pass 2 - write, preserving every other line byte for byte.
-    out_lines = [lines[0]]
-    for i, line in enumerate(lines[1:], start=2):
+    out_lines = [src_lines[0]]
+    for i, line in enumerate(src_lines[1:], start=2):
         if i != target_index:
             out_lines.append(line)
             continue
 
         cols = line.split("\t")
-        current_url = cols[PLAYLIST_COL].strip()
+        if len(cols) < full_width:
+            cols += [""] * (full_width - len(cols))
+        current_url = cols[playlist_col].strip()
         if current_url and current_url not in ("-", ""):
             if current_url == playlist_url:
                 print(
-                    f"Row {i} ({show_date}, {target_artist}): playlist URL already "
-                    f"set to same value. No change."
+                    f"{target_path.name} row {i} ({show_date}, {target_artist}): "
+                    f"playlist URL already set to same value. No change."
                 )
                 return 0
             print(
-                f"WARNING: row {i} ({show_date}, {target_artist}) already has playlist "
-                f"URL {current_url!r}. Overwriting with {playlist_url!r}."
+                f"WARNING: {target_path.name} row {i} ({show_date}, {target_artist}) "
+                f"already has playlist URL {current_url!r}. Overwriting with "
+                f"{playlist_url!r}."
             )
-        cols[PLAYLIST_COL] = playlist_url
+        cols[playlist_col] = playlist_url
         out_lines.append("\t".join(cols))
         print(
-            f"Updated row {i} ({show_date}, {target_artist}): playlist URL = {playlist_url}"
+            f"Updated {target_path.name} row {i} ({show_date}, {target_artist}): "
+            f"playlist URL = {playlist_url}"
         )
 
-    CURRENT_PATH.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    target_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
     return 0
 
 

@@ -421,6 +421,13 @@ Attended rows migrate out of `live_shows_current.tsv` **per show, once terminal*
 (ANALYSIS_WORKFLOWS Workflow 1 pass C). Never CI: the public repo's Actions
 deliberately hold no private-repo credential.
 
+**Year-end relaxation:** once a show's calendar year has ended, its row needs only
+the setlist to migrate - a blank Playlist URL and an open playlist/photo issue no
+longer hold it back, so `history/<year>.tsv` is complete when the year flips even if
+the video backlog is not. The writers follow the row: `close_playlist_issue.py`
+falls back to `data/history/<year>.tsv` when the show has left current, and the
+photo pipeline already resolves rows across both files.
+
 - **Public half:** rows convert to the 10-col history schema (`Show Date | Artist |
   Supporting Acts | Venue | Setlist.fm URL | Playlist URL | Photo URL | Match Type |
   YT Title | Notes / Memories`) and append to `data/history/<year>.tsv` → commit to

@@ -110,7 +110,9 @@ jobs:
           print(f"artist={artist!r}" + ("" if artist else "  (falling back to date-only match)"))
           PYEOF
 
-      - name: Update playlist URL in live_shows_current.tsv
+      # The script writes to live_shows_current.tsv, or to
+      # data/history/<year>.tsv when the show has already rolled over.
+      - name: Update playlist URL on the show row
         run: |
           python scripts/close_playlist_issue.py \
             "${{ steps.extract.outputs.show_date }}" \
@@ -119,9 +121,9 @@ jobs:
 
       - name: Commit updated TSV to staging
         run: |
-          git add data/live_shows_current.tsv
+          git add data/live_shows_current.tsv data/history
           if git diff --cached --quiet; then
-            echo "data/live_shows_current.tsv unchanged - nothing to commit."
+            echo "show row unchanged - nothing to commit."
           else
             mkdir -p "$HOME/.ssh"
             printf '%s\n' "${{ secrets.PROMOTE_DEPLOY_KEY }}" > "$HOME/.ssh/promote_key"
@@ -136,7 +138,7 @@ jobs:
             for attempt in 1 2 3 4 5; do
               git fetch promote staging
               git rebase promote/staging || {
-                echo "rebase conflict on staging - another commit changed the same lines of data/live_shows_current.tsv while this run was working. Nothing was pushed."
+                echo "rebase conflict on staging - another commit changed the same lines of the show file while this run was working. Nothing was pushed."
                 exit 1
               }
               if git push promote HEAD:staging; then
@@ -156,4 +158,4 @@ jobs:
         run: |
           gh issue close ${{ github.event.issue.number }} \
             --repo ${{ github.repository }} \
-            --comment "Playlist URL written to live_shows_current.tsv automatically."
+            --comment "Playlist URL written to the show row automatically."
